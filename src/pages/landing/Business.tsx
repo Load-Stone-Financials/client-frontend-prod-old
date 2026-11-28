@@ -6,6 +6,7 @@ import FundingEstimator from "@/components/site/FundingEstimator";
 import HowItWorks from "@/components/site/home/HowItWorks";
 import CtaBand from "@/components/site/CtaBand";
 import { ButtonLink, Container, SectionHeading, TextLink } from "@/components/site/ui";
+import Aurora from "@/components/site/Aurora";
 
 const reasons = [
   {
@@ -98,7 +99,8 @@ export default function Business() {
         </Container>
       </section>
 
-      <section className="bg-brand-surface py-24 sm:py-32" aria-labelledby="options-title">
+      <section className="relative isolate overflow-hidden bg-brand-surface py-24 sm:py-32" aria-labelledby="options-title">
+        <Aurora />
         <Container>
           <SectionHeading
             id="options-title"
@@ -111,7 +113,7 @@ export default function Business() {
           />
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {options.map((o, i) => (
-              <article key={o.id} className="flex flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-brand-line/70" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+              <article key={o.id} className="glass flex flex-col rounded-[1.75rem] p-7" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
                 <h3 className="font-display text-2xl font-bold text-brand-ink">{o.name}</h3>
                 <dl className="mt-6 flex-1 space-y-5">
                   <div>

@@ -19,7 +19,7 @@ export default function NewsCard({
   imageAlt?: string;
 }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-brand-line/70 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(23_11_54/0.35)]" data-reveal="">
+    <article className="glass group relative flex flex-col overflow-hidden rounded-[1.75rem] transition-transform duration-500 hover:-translate-y-1" data-reveal="">
       <div className="aspect-[16/10] overflow-hidden bg-brand-surface">
         {image && (
           <img

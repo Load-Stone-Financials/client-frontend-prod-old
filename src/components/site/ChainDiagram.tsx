@@ -14,7 +14,7 @@ export default function ChainDiagram() {
     <div className="relative">
       <ol className="relative grid gap-4 md:grid-cols-4 md:gap-8">
         {nodes.map((n, i) => (
-          <li key={n.title} className="relative rounded-[1.5rem] bg-white p-6 ring-1 ring-brand-line/70" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 110}ms` }}>
+          <li key={n.title} className="glass relative rounded-[1.5rem] p-6" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 110}ms` }}>
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-purple-tint" aria-hidden="true">
               <span className="h-3 w-3 rounded-full bg-brand-purple" />
             </span>
@@ -28,7 +28,7 @@ export default function ChainDiagram() {
           </li>
         ))}
       </ol>
-      <div className="mt-6 rounded-[1.5rem] bg-brand-purple p-6 text-white md:p-7" data-reveal="">
+      <div className="glass-purple mt-6 rounded-[1.5rem] p-6 text-white md:p-7" data-reveal="">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="font-display text-lg font-bold">Loadstone funds the links between them</p>
           <ul className="flex flex-wrap gap-2 text-sm font-medium">

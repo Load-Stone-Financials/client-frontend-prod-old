@@ -22,6 +22,19 @@ Committed strategy: brand purple owns whole bands (CTA band, product mockups); a
 
 Never: radial "spotlight" glows, gradient text, purple-to-blue gradients.
 
+## Glassmorphism (requested by the user)
+
+Frosted panels over the brand's colour fields. Glass only appears where there is something behind it to blur.
+
+- `.glass` (white 58%, blur 22px, saturate 170%, white hairline, inner highlight): cards on lilac/white sections, navbar at rest, floating chips, stat strip, FAQ list.
+- `.glass-strong` (white 78%): navbar when scrolled, dropdowns, mobile menu, forms (contact, funding estimator), cookie banner. Use wherever people read or type a lot.
+- `.glass-dark` (white 7% on night): story steps, promises, footer controls.
+- `.glass-ink` (night 42%): captions over photographs.
+- `.glass-purple` (purple-dark 86%): emphasis cards with white text (mission, "still wondering", chain banner).
+- `Aurora` (`src/components/site/Aurora.tsx`): three blurred brand blobs (purple, orange, yellow) drifting slowly behind glass sections; `tone="dark"` on night sections.
+- Fallbacks: no backdrop-filter support or `prefers-reduced-transparency` gives solid panels; reduced motion stops the drift.
+- Keep text contrast at AA on glass: ink on white glass, white only on `glass-purple`, `glass-ink` or night.
+
 ## Type
 
 - Display: Montserrat (`font-display`), bold, tracking -0.02 to -0.03em, `text-wrap: balance`.

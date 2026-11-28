@@ -3,6 +3,7 @@ import LandingLayout from "../../components/_shared/LandingLayout";
 import { Link } from "react-router-dom";
 import CtaBand from "@/components/site/CtaBand";
 import { Container } from "@/components/site/ui";
+import Aurora from "@/components/site/Aurora";
 
 const paragraphs = [
   "Following the August U.S inflation report which revealed that prices grew faster than expected, Bitcoin and crypto assets greatly fell in value on Tuesday, on high indication that the Federal Reserve will likely raise interest rates by another 0.75% the following week.",
@@ -22,6 +23,7 @@ export default function BlogMain() {
       <title>97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value · Loadstone</title>
       <article>
         <header className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-12 sm:pt-40">
+          <Aurora />
           <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_70%)]" aria-hidden="true" />
           <Container className="max-w-[860px]">
             <nav aria-label="Breadcrumb">

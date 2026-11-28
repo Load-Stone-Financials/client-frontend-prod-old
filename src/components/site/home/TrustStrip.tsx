@@ -23,10 +23,10 @@ function Icon({ i }: { i: number }) {
 
 export default function TrustStrip() {
   return (
-    <section aria-label="Why businesses trust Loadstone" className="border-y border-brand-line bg-white">
-      <ul className="mx-auto grid max-w-[1200px] grid-cols-1 gap-px bg-brand-line sm:grid-cols-2 lg:grid-cols-5">
+    <section aria-label="Why businesses trust Loadstone" className="relative isolate bg-brand-surface px-5 pb-16 sm:px-8">
+      <ul className="relative mx-auto grid max-w-[1200px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {items.map((item, i) => (
-          <li key={item.title} className="flex gap-3 bg-white px-6 py-6" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}>
+          <li key={item.title} className="glass flex gap-3 rounded-2xl px-5 py-5" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}>
             <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-purple-tint text-brand-purple">
               <Icon i={i} />
             </span>

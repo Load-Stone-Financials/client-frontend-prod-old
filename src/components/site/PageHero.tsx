@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "./ui";
+import Aurora from "./Aurora";
 
 /** Shared hero for inner pages: headline and action on the left, a real image or product visual on the right. */
 export default function PageHero({
@@ -17,6 +18,7 @@ export default function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-20 sm:pt-40 sm:pb-24">
+      <Aurora />
       <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" aria-hidden="true" />
       <Container className={`grid items-center gap-14 ${media || aside ? "lg:grid-cols-[1.1fr_1fr]" : ""}`}>
         <div className={media || aside ? "" : "max-w-3xl"}>
@@ -37,7 +39,7 @@ export default function PageHero({
         </div>
         {media && (
           <div className="relative" data-reveal="" style={{ ["--reveal-delay" as string]: "160ms" }}>
-            <div className="absolute -inset-3 -z-10 rotate-[-3deg] rounded-[2.5rem] bg-brand-purple" aria-hidden="true" />
+            <div className="glass absolute -inset-4 -z-10 rotate-[-3deg] rounded-[2.5rem]" aria-hidden="true" />
             <img
               src={media.src}
               alt={media.alt}

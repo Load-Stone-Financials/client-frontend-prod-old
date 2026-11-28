@@ -53,8 +53,8 @@ export default function WhoWeFund() {
                 decoding="async"
                 className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
               />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-night via-brand-night/55 to-transparent" aria-hidden="true" />
-              <figcaption>
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-night/60 via-transparent to-transparent" aria-hidden="true" />
+              <figcaption className="glass-ink rounded-2xl p-5">
                 <p className="text-sm font-medium text-brand-yellow">{p.who}</p>
                 <h3 className="mt-1 font-display text-2xl font-bold">{p.title}</h3>
                 <p className="mt-2 leading-relaxed text-white/80">{p.body}</p>

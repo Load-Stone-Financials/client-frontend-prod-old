@@ -38,7 +38,7 @@ export default function Finance() {
 
       <nav aria-label="Jump to a product" className="sticky top-[5.5rem] z-30 -mt-7 mb-0">
         <Container>
-          <ul className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_12px_30px_-12px_rgb(23_11_54/0.3)] ring-1 ring-brand-line">
+          <ul className="glass-strong mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full p-1.5">
             {jumps.map((j) => (
               <li key={j.id}>
                 <a href={`#${j.id}`} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-purple-tint hover:text-brand-purple">
@@ -61,6 +61,7 @@ export default function Finance() {
           </p>
         }
         points={["Restock fast-moving goods before you run out", "Cover operating costs between sales", "No collateral and no long forms"]}
+        badge="Restock before you run out"
         action={
           <ButtonLink to={SIGNUP_LINK} arrow>
             Apply for working capital
@@ -82,6 +83,7 @@ export default function Finance() {
           </p>
         }
         points={["Take on larger contracts with confidence", "Your supplier is paid against the purchase order", "Deliver in full and on time"]}
+        badge="Supplier paid against the order"
         action={
           <ButtonLink to={SIGNUP_LINK} arrow>
             Fund a purchase order
@@ -101,6 +103,7 @@ export default function Finance() {
           </p>
         }
         points={["Cash against invoices you’ve already issued", "Keep stock moving while customers pay on terms", "Apply in a few clicks from your phone"]}
+        badge="Cash before the due date"
         action={
           <ButtonLink to={SIGNUP_LINK} arrow>
             Get paid sooner

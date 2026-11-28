@@ -5,6 +5,7 @@ import PhoneFrame from "../PhoneFrame";
 import { CountUp, RotatingWords } from "../motion";
 import { ButtonLink, Container } from "../ui";
 import { formatNaira } from "@/lib/format";
+import Aurora from "../Aurora";
 
 const products = [
   { id: "restock", label: "Restock", hint: "Working capital for stock you sell fast." },
@@ -91,7 +92,7 @@ function LoanRequest() {
 
 function Activity({ title, detail, amount, className = "" }: { title: string; detail: string; amount?: string; className?: string }) {
   return (
-    <div className={`flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-start shadow-[0_18px_40px_-18px_rgb(23_11_54/0.4)] ring-1 ring-brand-line/60 backdrop-blur ${className}`}>
+    <div className={`glass flex items-center gap-3 rounded-2xl px-4 py-3 text-start ${className}`}>
       <span className="relative inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 text-emerald-500 live-dot" aria-hidden="true" />
       <span>
         <span className="block text-[13px] font-semibold text-brand-ink">{title}</span>
@@ -105,6 +106,7 @@ function Activity({ title, detail, amount, className = "" }: { title: string; de
 export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-20 sm:pt-36 lg:pb-36" aria-labelledby="hero-title">
+      <Aurora />
       <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" aria-hidden="true" />
       <Container className="grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
         <div>
@@ -138,7 +140,7 @@ export default function Hero() {
             </ButtonLink>
           </div>
 
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-brand-line pt-6" data-reveal="" style={{ ["--reveal-delay" as string]: "320ms" }}>
+          <dl className="glass mt-12 grid max-w-lg grid-cols-3 gap-4 rounded-3xl p-5" data-reveal="" style={{ ["--reveal-delay" as string]: "320ms" }}>
             <div>
               <dt className="text-[13px] text-brand-body">Funding up to</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-brand-ink sm:text-3xl">

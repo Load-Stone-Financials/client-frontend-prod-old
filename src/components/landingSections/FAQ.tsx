@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, ButtonLink } from "../site/ui";
+import Aurora from "../site/Aurora";
 
 type QA = { q: string; a: string };
 type Group = { title: string; items: QA[] };
@@ -71,7 +72,7 @@ function Item({ qa, open, onToggle, level = 3 }: { qa: QA; open: boolean; onTogg
   const id = useId();
   const H = level === 2 ? "h2" : "h3";
   return (
-    <li className="border-b border-brand-line">
+    <li className="border-b border-brand-line/70 last:border-b-0">
       <H className="m-0">
         <button
           type="button"
@@ -119,7 +120,8 @@ export default function FAQSection({ asPageTitle = false }: { asPageTitle?: bool
   const items = asPageTitle ? faqGroups[group].items : faqGroups[0].items.slice(0, 5).concat(faqGroups[2].items[1]);
 
   return (
-    <section id="faq" className={`bg-brand-surface ${asPageTitle ? "pt-36 pb-24" : "py-24 sm:py-32"}`} aria-labelledby="faq-title">
+    <section id="faq" className={`relative isolate overflow-hidden bg-brand-surface ${asPageTitle ? "pt-36 pb-24" : "py-24 sm:py-32"}`} aria-labelledby="faq-title">
+      <Aurora />
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <div>
           <Heading id="faq-title" className="font-display text-[2rem] font-bold leading-[1.1] text-brand-ink sm:text-[2.5rem] lg:text-[3rem]" data-reveal="">
@@ -155,16 +157,16 @@ export default function FAQSection({ asPageTitle = false }: { asPageTitle?: bool
             </div>
           )}
 
-          <div className="mt-10 rounded-[1.75rem] bg-brand-night p-7 text-white" data-reveal="">
+          <div className="glass-purple mt-10 rounded-[1.75rem] p-7 text-white" data-reveal="">
             <p className="font-display text-xl font-bold">Still wondering about something?</p>
-            <p className="mt-2 text-white/70">Our team is available 24/7 and happy to talk it through.</p>
+            <p className="mt-2 text-white/90">Our team is available 24/7 and happy to talk it through.</p>
             <ButtonLink to="/contact-us" variant="light" className="mt-5" arrow>
               Talk to us
             </ButtonLink>
           </div>
         </div>
 
-        <ul className="border-t border-brand-line" role={asPageTitle ? "tabpanel" : undefined} aria-label={asPageTitle ? faqGroups[group].title : undefined}>
+        <ul className="glass self-start rounded-[2rem] px-6 py-2 sm:px-8" role={asPageTitle ? "tabpanel" : undefined} aria-label={asPageTitle ? faqGroups[group].title : undefined}>
           {items.map((qa, i) => (
             <Item key={qa.q} qa={qa} level={asPageTitle ? 2 : 3} open={openIndex === i} onToggle={() => setOpenIndex(openIndex === i ? null : i)} />
           ))}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Container, SectionHeading } from "../ui";
+import Aurora from "../Aurora";
 
 function Card({
   title,
@@ -21,11 +22,11 @@ function Card({
 }) {
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-line/70 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(23_11_54/0.35)] sm:p-7 ${className}`}
+      className={`glass group relative flex flex-col overflow-hidden rounded-[1.75rem] p-6 transition-transform duration-500 hover:-translate-y-1 sm:p-7 ${className}`}
       data-reveal=""
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
     >
-      <div className="relative mb-6 min-h-[150px] flex-1 rounded-2xl bg-brand-surface p-4" aria-hidden="true">
+      <div className="relative mb-6 min-h-[150px] flex-1 rounded-2xl bg-white/50 p-4" aria-hidden="true">
         {children}
       </div>
       <h3 className="font-display text-xl font-bold text-brand-ink">{title}</h3>
@@ -107,7 +108,8 @@ function InvoiceVisual() {
 
 export default function ProductBento() {
   return (
-    <section className="bg-brand-surface py-24 sm:py-32" aria-labelledby="products-title">
+    <section className="relative isolate overflow-hidden bg-brand-surface py-24 sm:py-32" aria-labelledby="products-title">
+      <Aurora />
       <Container>
         <SectionHeading
           id="products-title"

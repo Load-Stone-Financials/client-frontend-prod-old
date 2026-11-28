@@ -1,5 +1,6 @@
 import { SIGNUP_LINK } from "@/types/onboarding";
 import { ButtonLink, Container, SectionHeading } from "../ui";
+import Aurora from "../Aurora";
 
 const steps = [
   {
@@ -58,7 +59,8 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-white py-24 sm:py-32" aria-labelledby="how-title">
+    <section id="how-it-works" className="relative isolate overflow-hidden bg-white py-24 sm:py-32" aria-labelledby="how-title">
+      <Aurora />
       <Container>
         <SectionHeading
           id="how-title"
@@ -73,10 +75,10 @@ export default function HowItWorks() {
           <span className="absolute left-0 right-0 top-[1.4rem] hidden h-px bg-brand-line lg:block" aria-hidden="true" />
           {steps.map((s, i) => (
             <li key={s.title} className="relative" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 120}ms` }}>
-              <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-purple font-display text-base font-bold text-white ring-8 ring-white">
+              <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-purple font-display text-base font-bold text-white ring-8 ring-white/70">
                 {i + 1}
               </span>
-              <div className="mt-6 rounded-[1.75rem] bg-brand-surface p-6">
+              <div className="glass mt-6 rounded-[1.75rem] p-6">
                 <div aria-hidden="true">{s.visual}</div>
                 <h3 className="mt-6 font-display text-xl font-bold text-brand-ink">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-brand-body">{s.body}</p>
