@@ -123,7 +123,7 @@ export default function FundingEstimator({ id = "estimate" }: { id?: string }) {
               <span className="tabular-nums">{formatNaira(amount)}</span> of {active.label.toLowerCase()} for{" "}
               {months} {months === 1 ? "month" : "months"}, to {active.use}.
             </p>
-            <p className="mt-2 text-sm text-brand-body">No collateral. Funds can land in about six hours once approved.</p>
+            <p className="mt-2 text-sm text-brand-body">No collateral. Funds can land within 24 hours once approved.</p>
           </div>
 
           <ButtonLink to={SIGNUP_LINK} className="mt-6 w-full" arrow>

@@ -19,7 +19,7 @@ export default function Finance() {
   return (
     <LandingLayout>
       <title>Business loans · Loadstone</title>
-      <meta name="description" content="Up to ₦10M in about six hours, with no collateral: working capital, LPO financing and invoice discounting." />
+      <meta name="description" content="Up to ₦10M within 24 hours, with no collateral: working capital, LPO financing and invoice discounting." />
 
       <PageHero
         title={
@@ -27,7 +27,7 @@ export default function Finance() {
             Three ways to fund the trade. <span className="text-brand-purple">Zero collateral.</span>
           </>
         }
-        intro="Skip the delays and the paperwork. Get up to ₦10M, often in about six hours, for a restock, a purchase order or an invoice your customer hasn’t paid yet."
+        intro="Skip the delays and the paperwork. Get up to ₦10M within 24 hours for a restock, a purchase order or an invoice your customer hasn’t paid yet."
         actions={
           <ButtonLink to={SIGNUP_LINK} arrow>
             Get funded

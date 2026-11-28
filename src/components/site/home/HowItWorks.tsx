@@ -43,7 +43,7 @@ const steps = [
   },
   {
     title: "Apply and get funded",
-    body: "Choose working capital, LPO or invoice financing and the amount you need. No collateral; funds can land in about six hours.",
+    body: "Choose working capital, LPO or invoice financing and the amount you need. No collateral; funds can land within 24 hours.",
     visual: (
       <div className="rounded-2xl bg-brand-purple p-4 text-white">
         <p className="text-[11px] text-white/70">Funds sent</p>

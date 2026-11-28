@@ -74,7 +74,7 @@ function LoanRequest() {
 
       <ul className="mt-4 grid grid-cols-2 gap-2 text-[11.5px] font-medium text-brand-ink">
         <li className="rounded-xl bg-brand-surface px-3 py-2">No collateral</li>
-        <li className="rounded-xl bg-brand-surface px-3 py-2">Funds in ~6 hours</li>
+        <li className="rounded-xl bg-brand-surface px-3 py-2">Funds in 24 hours</li>
       </ul>
 
       <Link
@@ -128,8 +128,7 @@ export default function Hero() {
             style={{ ["--reveal-delay" as string]: "160ms" }}
           >
             Loadstone funds the stock, the purchase orders and the unpaid invoices
-            behind your business. Up to ₦10M with no collateral, often in about six
-            hours, for retailers and distributors across Nigeria.
+            behind your business. Up to ₦10M with no collateral, within 24 hours, for retailers and distributors across Nigeria.
           </p>
           <div className="mt-9 flex flex-wrap gap-3" data-reveal="" style={{ ["--reveal-delay" as string]: "240ms" }}>
             <ButtonLink to={SIGNUP_LINK} arrow>
@@ -150,7 +149,7 @@ export default function Hero() {
             <div>
               <dt className="text-[13px] text-brand-body">Time to funds</dt>
               <dd className="mt-1 font-display text-2xl font-bold text-brand-ink sm:text-3xl">
-                ~<CountUp value={6} /> hrs
+                <CountUp value={24} /> hrs
               </dd>
             </div>
             <div>
