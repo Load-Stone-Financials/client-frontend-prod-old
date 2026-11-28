@@ -1,178 +1,120 @@
-import BaseDirectories from "../../baseDir/baseDirectories";
-import { FaLinkedin, FaInstagram, FaTwitter, FaFacebook } from "react-icons/fa";
 import { Link } from "react-router-dom";
-// import Button from "../ui/Button";
+import { Container } from "../site/ui";
+import { Logo } from "./Navbar";
+
+const columns = [
+  {
+    title: "Products",
+    links: [
+      { label: "Working capital", to: "/finance#working-capital" },
+      { label: "LPO financing", to: "/finance#lpo" },
+      { label: "Invoice discounting", to: "/finance#invoice" },
+      { label: "Savings & investment", to: "/Saving-Investment" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About us", to: "/about-us" },
+      { label: "For businesses", to: "/business" },
+      { label: "News", to: "/blog" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { label: "Contact us", to: "/contact-us" },
+      { label: "FAQ", to: "/faq" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms and conditions", to: "/T&C" },
+      { label: "Privacy policy", to: "/privacy-policy" },
+      { label: "Cookie policy", to: "/cookie-policy" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="lg:h-[797px text-white bottom-0 left-0">
-      {/* Newsletter Section */}
-      {/* <div className="bg-brand-purple-light  w-full lg:h-[248px] py-10 px-4 text-white text-center">
-        <div className="lg:h-[200px} max-w-[1250px] mx-auto pt-37px">
-          <h2 className="text-2xl  font-semibold fw-600 text-[40px] mb-2">
-            Subscribe to our Newsletter
-          </h2>
-          <p className="mb-4 text-[24px] fw-500 ">
-            Subscribe to our newsletter to receive updates, exclusive offers,
-            news, and more.
-          </p>
-          <div className="flex justify-center items-center gap-2 flex-wrap">
-            <div className="relative">
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <img loading="lazy" decoding="async"
-                  src={`${BaseDirectories.ICONS_DIR}/Mail.png`}
-                  alt=""
-                />
-              </span>
-
-              <input
-                type="email"
-                placeholder="Email address"
-                aria-label="Email address for newsletter"
-                autoComplete="email"
-                className="bg-white pl-4 pr-3 py-2  lg:w-[393px] rounded border border-gray-300 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:border-brand-purple"
-              />
-            </div>
-            <Button
-              classes="primary-btn btn-sm !py-5 "
-              content="Subscribe"
-              onClick={() => {}}
-            />
-          </div>
-        </div>
-      </div> */}
-      {/* Main Footer Content */}
-      <div className="bg-brand-purple w-full py-10 px-4  fw-500 text-[20px]">
-        <div className="max-w lg:max-w-[1250px] mx-auto">
-          <div className="pt-20 pb-10 mx-auto flex flex-col md:flex-row justify-between gap-8">
-            {/* Left Section: Logo */}
-            <div className="w-1/5 min-w-[200px]">
-              <div className="mb-4 mx-6">
-                <img loading="lazy" decoding="async"
-                  src={`${BaseDirectories.LOGOS_DIR}/brand3.webp`}
-                  alt="Loadstone Logo"
-                  className=" size-40"
-                />
-              </div>
-              <div className="lg:w-[225px] mx-4 fw-500 text-start ">
-                <h3 className="fw-700  font-semibold ">ADDRESS</h3>
-                <h4 className=" fw-500 pt-2 ">
-                  Temidayo, Ajadi Power Line, Ologun Eru RD., Ibadan, Ido, Oyo
-                  State
-                </h4>
-
-                <h4 className="fw-400 text-white pt-2">
-                  info@loadstonefinancials.com
-                </h4>
-              </div>
-            </div>
-
-            {/* Right Section: Links */}
-            <div className=" w-4/5 text-start sm:flex flex-wrap justify-between gap-8 md:min-w-[400px]">
-              {/* Product */}
-
-              <div>
-                <h3 className=" font-semibold mt-10 md:mt-0 fw-700">PRODUCT</h3>
-                <h4 className=" pt-5">Loans</h4>
-                <h4 className=" pt-5">
-                  <Link
-                    to="/Saving-Investment"
-                    className="hover:text-brand-purple-light transition"
-                  >
-                    Savings & Investment
-                  </Link>
-                </h4>
-                <h4 className=" pt-5">FMCG</h4>
-              </div>
-              {/* Company */}
-              <div>
-                <h3 className="fw-700 mt-10 md:mt-0 font-semibold ">COMPANY</h3>
-                <h4 className="pt-5">
-                  <Link
-                    to="/about-us"
-                    className="hover:text-brand-purple-light transition"
-                  >
-                    About Us
-                  </Link>
-                </h4>
-
-                <h4 className=" pt-5">Careers</h4>
-                <h4 className=" pt-5">
-                  <Link to="/blog" className="hover:text-brand-purple-light transition">
-                    Blog
-                  </Link>
-                </h4>
-              </div>
-
-              {/* Support */}
-              <div>
-                <h3 className=" font-semibold mt-10 md:mt-0 fw-700 ">
-                  SUPPORT
-                </h3>
-                <h4 className="pt-5">
-                  {" "}
-                  <Link to="/blog" className="hover:text-brand-purple-light transition">
-                    Blog
-                  </Link>
-                </h4>
-                <h4 className=" pt-5 ">
-                  {" "}
-                  <a href="#faq" className="hover:text-brand-purple-light transition">
-                    FAQ
-                  </a>
-                </h4>
-                <h4 className=" pt-5">
-                  <Link
-                    to="/contact-us"
-                    className="hover:text-brand-purple-light transition"
-                  >
-                    Contact Us
-                  </Link>
-                </h4>
-              </div>
-
-              {/* Legal */}
-              <div>
-                <h3 className="fw-700 mt-10 md:mt-0 font-semibold">LEGAL</h3>
-                <h4 className="pt-5"> <Link to="/T&C" className="hover:text-brand-purple-light transition">
-                  Terms and Conditions
-                </Link></h4>
-                <h4 className="pt-5">
-                  <Link to="/privacy-policy" className="hover:text-brand-purple-light transition">
-                    Privacy Policy
-                  </Link>
-                </h4>
-                <h4 className=" pt-5">
-                  <Link to="/cookie-policy" className="hover:text-brand-purple-light transition">
-                    Cookies
-                  </Link>
-                </h4>
-
-              </div>
-            </div>
-          </div>
-          {/* Bottom Section */}
-          <div className="font-montserrat fw-500 text-[15px] md:text-[18px]  mt-10 border-t border-brand-mist pt-6 text-start">
-            <p>
-              All personal data & information are confidential and protected in
-              line with NDPB data privacy.
+    <footer className="relative overflow-hidden bg-brand-night text-white">
+      <Container className="pt-20 pb-10">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
+          <div className="max-w-sm">
+            <Link to="/" aria-label="Loadstone home" className="inline-block">
+              <Logo tone="light" />
+            </Link>
+            <p className="mt-5 leading-relaxed text-white/70">
+              Supply-chain finance for Nigeria’s FMCG trade. We fund the stock,
+              the orders and the invoices that keep shelves full.
             </p>
-            <div className="pt-6 flex justify-between items-center">
-              <div className="mb-4 md:mb-0">
-                <p>
-                  © {new Date().getFullYear()} All rights reserved. Loadstone
-                </p>
-              </div>
-              <div className="flex gap-4 text-2xl text-white">
-                <FaLinkedin />
-                <FaInstagram />
-                <FaTwitter />
-                <FaFacebook />
-              </div>
-            </div>
+            <address className="mt-8 space-y-3 not-italic text-sm text-white/70">
+              <p>Temidayo, Ajadi Power Line, Ologun Eru Rd., Ibadan, Ido, Oyo State</p>
+              <p>
+                <a href="mailto:info@loadstonefinancials.com" className="font-medium text-white underline-offset-4 hover:underline">
+                  info@loadstonefinancials.com
+                </a>
+              </p>
+            </address>
           </div>
+
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {columns.map((col) => (
+              <div key={col.title}>
+                <h2 className="font-display text-sm font-semibold text-brand-yellow">{col.title}</h2>
+                <ul className="mt-4 space-y-1">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={link.to}
+                        className="inline-flex min-h-10 items-center text-[15px] text-white/75 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
-      </div>
+
+        <div aria-hidden="true" className="pointer-events-none mt-16 select-none" data-reveal="">
+          <svg viewBox="0 0 1000 190" className="block w-full" role="presentation">
+            <text
+              x="0"
+              y="160"
+              textLength="1000"
+              lengthAdjust="spacingAndGlyphs"
+              className="wordmark-svg font-display"
+              fontSize="200"
+              fontWeight="900"
+            >
+              Loadstone
+            </text>
+          </svg>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Loadstone Financials. All rights reserved.</p>
+          <p className="max-w-md">
+            Personal data is kept confidential and protected in line with the
+            Nigeria Data Protection Regulation (NDPR).
+          </p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-flex min-h-10 items-center gap-2 self-start rounded-full px-4 text-white ring-1 ring-white/20 transition-colors hover:bg-white/10 sm:self-auto"
+          >
+            Back to top
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M10 16V4m-5 5 5-5 5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </Container>
     </footer>
   );
 }

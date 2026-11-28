@@ -1,48 +1,57 @@
 import { Link } from "react-router-dom";
 
 export default function NewsCard({
-  // id = "",
-  category = "Fina",
-  date = "September 14, 2025",
-  headline = "Sample headline goes here",
-  readTime = "2 min read",
-  image = "/images/money.webp",
-  bgGradient = "from-brand-purple-tint to-brand-surface",
+  category,
+  date,
+  headline,
+  excerpt,
+  readTime,
+  image,
+  imageAlt = "",
+}: {
+  id?: string;
+  category: string;
+  date: string;
+  headline: string;
+  excerpt?: string;
+  readTime: string;
+  image?: string;
+  imageAlt?: string;
 }) {
   return (
-    <Link to={`/news`} className="block">
-      <div className="bg-white text-start rounded-lg shadow-sm overflow-hidden max-w-7xl mx-auto cursor-pointer hover:shadow-lg transition">
-        <div className="flex flex-col md:flex-row md:gap-20">
-
-          {/* Left Section */}
-          <div className="flex-1 p-6 lg:w-[814px]">
-            <div className="flex items-center gap-3 text-sm text-gray-600 mb-3 pt-3">
-              <span className="md:text-[20px] font-bold text-brand-purple">{category}</span>
-              <span className="font-semibold md:text-[20px]">{date}</span>
-            </div>
-
-            <div className="flex items-center justify-center pt-5 pb-5">
-              <h2 className="md:text-[40px] font-semibold text-gray-900">{headline}</h2>
-            </div>
-
-            <div className="text-[24px] font-semibold text-brand-purple pt-5">{readTime}</div>
-          </div>
-
-          {/* Image Section */}
-          <div className="w-full max-w-[350px] h-[250px] md:h-[350px] flex-shrink-0 relative overflow-hidden mx-auto md:mx-0 mt-6 md:mt-0 pt-3 md:pr-3">
-            <div className={`h-full bg-gradient-to-br ${bgGradient} relative`}>
-              {image && (
-                <img loading="lazy" decoding="async"
-                  src={image}
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              )}
-            </div>
-          </div>
-
-        </div>
+    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-brand-line/70 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(23_11_54/0.35)]" data-reveal="">
+      <div className="aspect-[16/10] overflow-hidden bg-brand-surface">
+        {image && (
+          <img
+            loading="lazy"
+            decoding="async"
+            src={image}
+            alt={imageAlt}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        )}
       </div>
-    </Link>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="flex items-center gap-2 text-sm text-brand-body">
+          <span className="font-semibold text-brand-purple">{category}</span>
+          <span aria-hidden="true">·</span>
+          <time>{date}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readTime}</span>
+        </p>
+        <h2 className="mt-3 font-display text-xl font-bold leading-snug text-brand-ink">
+          <Link to="/news" className="after:absolute after:inset-0 after:content-['']">
+            {headline}
+          </Link>
+        </h2>
+        {excerpt && <p className="mt-3 leading-relaxed text-brand-body">{excerpt}</p>}
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-semibold text-brand-purple" aria-hidden="true">
+          Read article
+          <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </div>
+    </article>
   );
 }

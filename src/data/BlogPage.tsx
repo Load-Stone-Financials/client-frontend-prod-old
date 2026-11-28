@@ -1,43 +1,26 @@
 import NewsCard from "../components/_shared/NewsCard";
 
+// Only one article exists today. Add new posts here as they are written.
 const newsList = [
   {
-    id: "1",
+    id: "crypto-inflation-sell-off",
     category: "Finance",
-    date: "September 14, 2025",
+    date: "September 14, 2022",
     headline: "97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value",
+    excerpt:
+      "Hotter-than-expected US inflation figures sent Bitcoin and Ether tumbling, pushing the crypto market back below a trillion dollars.",
     readTime: "2 min read",
-    image: "/images/money.webp",
-    bgGradient: "from-brand-purple-tint to-brand-surface",
-  },
-  {
-    id: "2",
-    category: "Finance",
-    date: "September 14, 2025",
-    headline: "97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value",
-    readTime: "2 min read",
-    image: "/images/money.webp",
-    bgGradient: "from-brand-purple-tint to-brand-surface",
-  },
-  {
-    id: "3",
-    category: "Finance",
-    date: "September 14, 2025",
-    headline: "97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value",
-    readTime: "2 min read",
-    image: "/images/money.webp",
-    bgGradient: "from-brand-purple-tint to-brand-surface",
+    image: "/images/landing/BlogMain/IMAGE.webp",
+    imageAlt: "Hands counting banknotes",
   },
 ];
 
-
 export default function BlogPage() {
   return (
-    <div className="py-10 space-y-6 max-w-8xl mx-auto">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {newsList.map((news) => (
         <NewsCard key={news.id} {...news} />
       ))}
     </div>
   );
 }
-

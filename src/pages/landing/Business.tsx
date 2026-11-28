@@ -1,142 +1,143 @@
-import LoanCalc from "@/components/landingSections/LoanCalc";
 import LandingLayout from "../../components/_shared/LandingLayout";
-import Button from "@/components/ui/Button";
-import Download from "@/components/landingSections/Download";
-import Icon from "@mdi/react";
-import { mdiCircleSmall } from "@mdi/js";
 import BaseDirectories from "@/baseDir/baseDirectories";
 import { SIGNUP_LINK } from "@/types/onboarding";
-import FundingAccordion from "@/components/landingSections/FundingAccordion";
+import PageHero from "@/components/site/PageHero";
+import FundingEstimator from "@/components/site/FundingEstimator";
+import HowItWorks from "@/components/site/home/HowItWorks";
+import CtaBand from "@/components/site/CtaBand";
+import { ButtonLink, Container, SectionHeading, TextLink } from "@/components/site/ui";
 
+const reasons = [
+  {
+    title: "Judged on your trade, not your property",
+    body: "There’s no collateral to pledge. We look at how your business buys and sells, and fund it on that basis.",
+  },
+  {
+    title: "Money while the opportunity is still hot",
+    body: "Once you’re approved, funds can land in about six hours, so a big order or a supplier discount doesn’t slip away.",
+  },
+  {
+    title: "Sized for real businesses",
+    body: "Borrow from ₦50,000 for a quick restock up to ₦10M for a contract that moves your business up a level.",
+  },
+  {
+    title: "Connected to the whole chain",
+    body: "Beyond funding, we connect retailers to trusted distributors and manufacturers, so the goods keep coming.",
+  },
+];
 
+const options = [
+  {
+    id: "working-capital",
+    name: "Working capital",
+    bestFor: "Retailers who need to restock or cover day-to-day costs between sales.",
+    how: "Request the amount you need; once approved, funds go straight to your account.",
+  },
+  {
+    id: "lpo",
+    name: "LPO financing",
+    bestFor: "Businesses holding a purchase order that’s bigger than their cash on hand.",
+    how: "Share the purchase order; we fund it so your supplier is paid and you deliver in full.",
+  },
+  {
+    id: "invoice",
+    name: "Invoice discounting",
+    bestFor: "Suppliers and distributors waiting on customers who pay on credit.",
+    how: "Submit the invoice you’ve issued and receive cash against it now.",
+  },
+];
 
 export default function Business() {
   return (
     <LandingLayout>
-      <title>Business</title>
-      <meta name="description" content="Loadstone Business" />
-      <section className="">
-        <div
-          className=""
-          style={{
-            backgroundImage: "url('/images/landing/herobg2.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          {" "}
-          <div
-            className="px-2 flex md:flex-row flex-col pt-10 text-center justify-between gap-2 md:mx-20"
-            data-aos="fade-right"
-            data-aos-offset="70"
-            data-aos-delay="0"
+      <title>For businesses · Loadstone</title>
+      <meta name="description" content="Collateral-free working capital, LPO financing and invoice discounting for retailers, distributors and suppliers." />
 
+      <PageHero
+        title={
+          <>
+            Finance that grows with <span className="text-brand-purple">every order</span> you take.
+          </>
+        }
+        intro="Whether you run a corner shop or a distribution business, Loadstone gives you collateral-free funding built around how stock is bought and sold."
+        actions={
+          <>
+            <ButtonLink to={SIGNUP_LINK} arrow>
+              Get funded
+            </ButtonLink>
+            <ButtonLink to="#estimate" variant="secondary">
+              Shape your request
+            </ButtonLink>
+          </>
+        }
+        media={{ src: `${BaseDirectories.IMAGES_DIR}/landing/Finance/img4.webp`, alt: "Business owner in a checked shirt smiling at his desk" }}
+      />
 
-
-            data-aos-once="true"
-          >
-            <div className="text-white text-start flex flex-col mt-20 gap-6 ">
-              <h3 className="uppercase text-start text-brand-purple-light">
-                {" "}
-                Why Loadstone?
-              </h3>
-              <h1 className="text-5xl font-bold mb-4 md:max-w-lg">
-                Build Wealth and Grow Bigger with Loadstone
-              </h1>
-              <p className="text-xl md:max-w-md">
-                Across every sector, Loadstone provides tailored financing
-                solutions designed to fuel your growth and success.
-              </p>
-              <div className="mt-8">
-                <Button route={SIGNUP_LINK} content="Get Loan" classes="secondary-btn btn-sm !rounded-md" />
-              </div>
-            </div>
-            <div className="flex items-center justify-center text-white">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/business/hero.webp`}
-                alt="Illustration of cash and coins beside a shield, with badges for customer delight, speedy approvals and revenue increase"
-                className="max-w-full md:mt-16"
-              />
-            </div>
-          </div>{" "}
-        </div>
-        <div className="">
-          <h2 className="text-center text-5xl font-semibold max-w-4xl mx-auto mt-6">
-            Secure instant funding for your business with ease
-          </h2>
-          <FundingAccordion className="pb-6 mt-12" />
-        </div>
+      <section className="bg-white py-24 sm:py-32" aria-labelledby="why-title">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 id="why-title" className="font-display text-[2rem] font-bold leading-[1.1] text-brand-ink sm:text-[2.5rem] lg:text-[3rem]" data-reveal="">
+              Why owners choose <span className="marker">Loadstone</span>.
+            </h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-brand-body" data-reveal="">
+              Business finance is usually slow, paper-heavy and asks for property
+              you may not have. We built it the other way round.
+            </p>
+          </div>
+          <ul className="divide-y divide-brand-line border-y border-brand-line">
+            {reasons.map((r, i) => (
+              <li key={r.title} className="flex gap-5 py-8" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}>
+                <span className="mt-2 inline-block h-3 w-3 shrink-0 rounded-full bg-brand-orange ring-4 ring-brand-orange/15" aria-hidden="true" />
+                <div>
+                  <h3 className="font-display text-xl font-bold text-brand-ink sm:text-2xl">{r.title}</h3>
+                  <p className="mt-2 max-w-xl leading-relaxed text-brand-body">{r.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </section>
-      <div className="text-center flex flex-col justify-center items-center">
-        <div className="text-xmd text-brand-purple flex justify-center items-center font-bold mb-4">
-          {" "}
-          <Icon path={mdiCircleSmall} size={3} />{" "}
-          <span className="-ml-4 uppercase">how it works</span>{" "}
-        </div>
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-inter font-semibold mb-8 mx-2 max-w-5xl text-center">
-          Get the funding your business needs to grow
-        </h2>
-      </div>
-      <div className="max-w-xl mx-auto">
-        <LoanCalc />
-      </div>
-      <div
-        className="flex flex-col justify-center items-center px-6 py-10 gap-2"
-        data-aos="fade-right"
-        data-aos-offset="70"
-        data-aos-delay="0"
 
-
-
-        data-aos-once="true"
-      >
-        <div className="flex md:flex-row flex-col justify-between items-center gap-6">
-          <div className="flex justify-start items-center gap-2 mb-2">
-            <div className="before:content-[''] before:block before:w-2 before:h-32 before:bg-brand-purple before:mx-auto before:my-4" />
-            <div className="text-start">
-              <h2 className="text-brand-purple text-4xl font-bold mb-2">
-                Create an account
-              </h2>
-              <p className="text-md flex items-center justify-start max-w-[320px]">
-                Create an Account with Loadstone and access funding to grow your
-                business
-              </p>
-            </div>
-          </div>
-          <div className="flex justify-start items-center gap-2 mb-2">
-            <div className="before:content-[''] before:block before:w-2 before:h-32 before:bg-brand-yellow before:mx-auto before:my-4" />
-            <div className="text-start">
-              <h2 className="text-brand-yellow text-4xl font-bold mb-2">
-                Complete profile
-              </h2>
-              <p className="text-md flex items-center justify-start max-w-[320px]">
-                Complete your profile by telling about your business and
-                uploading documents to verify your business.
-              </p>
-            </div>
-          </div>
-          <div className="flex justify-start items-center gap-2 mb-2">
-            <div className="before:content-[''] before:block before:w-2 before:h-24 before:bg-brand-purple before:mx-auto before:my-4" />
-            <div className="text-start">
-              <h2 className="text-brand-purple text-4xl font-bold mb-2">
-                Apply for loan
-              </h2>
-              <p className="text-md flex items-center justify-start max-w-[320px]">
-                Apply for our lending financial solution no long forms or
-                collateral
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className=" flex items-center justify-center w-full mt-8">
-          <Button route={SIGNUP_LINK}
-            content="Take Loan"
-            classes="primary-btn btn-md w-full "
+      <section className="bg-brand-surface py-24 sm:py-32" aria-labelledby="options-title">
+        <Container>
+          <SectionHeading
+            id="options-title"
+            title={
+              <>
+                Pick the funding that fits <span className="marker">the moment</span>.
+              </>
+            }
+            intro="Three products, one account. Use whichever matches what’s happening in your business right now."
           />
-        </div>
-      </div>
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            {options.map((o, i) => (
+              <article key={o.id} className="flex flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-brand-line/70" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+                <h3 className="font-display text-2xl font-bold text-brand-ink">{o.name}</h3>
+                <dl className="mt-6 flex-1 space-y-5">
+                  <div>
+                    <dt className="text-sm font-semibold text-brand-purple">Best for</dt>
+                    <dd className="mt-1 leading-relaxed text-brand-body">{o.bestFor}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm font-semibold text-brand-purple">How it works</dt>
+                    <dd className="mt-1 leading-relaxed text-brand-body">{o.how}</dd>
+                  </div>
+                </dl>
+                <div className="mt-6 border-t border-brand-line pt-4">
+                  <TextLink to={`/finance#${o.id}`}>Learn more</TextLink>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
 
-      <Download />
+      <FundingEstimator />
+      <HowItWorks />
+      <CtaBand
+        title="Bring us your next big order."
+        body="Create your account today and have your business profile ready for the moment opportunity shows up."
+      />
     </LandingLayout>
   );
 }
