@@ -123,7 +123,7 @@ function LoginComponent({
           data-aos="zoom-out-left"
         >
           <h3 className="text-xl text-brand-white text-start font-semibold mb-6">
-            Log into Loanstone
+            Log into Loadstone
           </h3>
           {error && <p className="text-red-500 text-sm">{error}</p>}
           <div className="space-y-4 my-4">

@@ -35,7 +35,7 @@ export default function InvestmentSuccessModal({
             Your investment has been successfully created and is now active.
           </p>
           
-          <div className="bg-purple-50 rounded-lg p-4 mt-4">
+          <div className="bg-brand-purple-tint/60 rounded-lg p-4 mt-4">
             <p className="text-sm text-gray-600 mb-2">Investment Amount</p>
             <p className="text-2xl font-bold text-brand-purple">
               ₦{Number(amount).toLocaleString()}

@@ -25,7 +25,7 @@ export default function SettingMain() {
         initial={{ x: 20 }}
         transition={{ duration: 0.1 }}
         animate={{ x: 0 }}
-        className="bg-[#F3E8FF] min-h-screen"
+        className="bg-brand-purple-tint min-h-screen"
       >
 
 

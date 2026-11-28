@@ -12,6 +12,7 @@ import { paidLoanColumns } from "@/features/loanColumns";
 import type { LoanRequestForm, Loan } from "@/types/loan";
 import { mdiChevronRight } from "@mdi/js";
 import Icon from "@mdi/react";
+import { devSample } from "@/lib/utils";
 
 export default function LoanTable() {
   const [activeTab, setActiveTab] = useState(0);
@@ -20,7 +21,7 @@ export default function LoanTable() {
   const [selectedLoan, setSelectedLoan] = useState<Loan | null>(null);
 
   // Mock data for paid loans - replace with actual data from your API
-  const allLoans: Loan[] = [
+  const allLoans: Loan[] = devSample<Loan>([
     {
       id: "LN001",
       purpose: "Business Expansion",
@@ -69,7 +70,7 @@ export default function LoanTable() {
       payBackDate: "2025-08-20",
       approvedAt: "2024-11-25",
     }
-  ];
+  ]);
 
   const handleViewLoanDetails = (loan: Loan) => {
     setSelectedLoan(loan);
@@ -298,7 +299,7 @@ export default function LoanTable() {
         title=""
         maxWidth="xl"
         useBackgroundImage={false}
-        className="bg-[#F5EFF7]"
+        className="bg-brand-surface"
       >
         {selectedLoan && <LoanDetailsModal loan={selectedLoan} />}
       </Modal>

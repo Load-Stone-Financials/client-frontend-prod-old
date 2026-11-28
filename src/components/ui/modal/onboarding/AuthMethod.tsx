@@ -94,7 +94,7 @@ export default function AuthMethod({
           {value === "passkey" && (
             <div className="flex justify-center py-10">
               <div className="h-14 w-14 rounded-full bg-white/10 flex items-center justify-center">
-                <img
+                <img loading="lazy" decoding="async"
                   src={`${BaseDirectories.ICONS_DIR}/key.png`}
                   alt="Auth Key"
                 />

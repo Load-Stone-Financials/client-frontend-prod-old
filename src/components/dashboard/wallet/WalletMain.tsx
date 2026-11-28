@@ -8,6 +8,7 @@ import WalletDetailsModal from "@/components/ui/modal/wallet/WalletDetailsModal"
 import WalletTable from "./WalletTable";
 import { useState } from "react";
 import Modal from "@/components/ui/modal/Modal";
+import { devValue } from "@/lib/utils";
 
 export default function WalletMain() {
   const [isWalletDetailsModalOpen, setIsWalletDetailsModalOpen] = useState(false);
@@ -31,7 +32,7 @@ export default function WalletMain() {
             <StatCard
               title="Wallet Balance"
               icon={mdiWallet}
-              value="₦5,000,000.00"
+              value={devValue("₦5,000,000.00", "—")}
               action={
                 <Button
                   content="Wallet Details"

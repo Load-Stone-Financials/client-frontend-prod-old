@@ -21,7 +21,7 @@ export default function Verification(
     <div className="flex flex-col items-center">
       {" "}
       <div className="flex flex-col items-center mb-6 md:mt-12">
-        <img src={`${BaseDirectories.ICONS_DIR}/success.png`} alt="Auth Key" />
+        <img loading="lazy" decoding="async" src={`${BaseDirectories.ICONS_DIR}/success.png`} alt="Auth Key" />
         <h2 className="text-2xl text-gray-100 font-extrabold">Signup Successful</h2>
       </div>
       <p className="text-gray-500 mb-6 max-w-104 flex text-center">

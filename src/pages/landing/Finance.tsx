@@ -1,6 +1,7 @@
 import Button from "@/components/ui/Button";
 import LandingLayout from "../../components/_shared/LandingLayout";
 import BaseDirectories from "@/baseDir/baseDirectories";
+import { SIGNUP_LINK } from "@/types/onboarding";
 
 export default function Finance() {
   return (
@@ -14,7 +15,7 @@ export default function Finance() {
         <div
           className=""
           style={{
-            backgroundImage: "url('/images/landing/herobg2.png')",
+            backgroundImage: "url('/images/landing/herobg2.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -25,9 +26,9 @@ export default function Finance() {
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true"
           >
             <div className="text-white text-start flex flex-col mt-20 gap-6 ">
@@ -43,13 +44,13 @@ export default function Finance() {
                 just six hours.
               </p>
               <div className="mt-8">
-                <Button content="Get Loan" classes="secondary-btn btn-sm " />
+                <Button route={SIGNUP_LINK} content="Get Loan" classes="secondary-btn btn-sm " />
               </div>
             </div>
             <div className="flex items-center justify-center text-white">
               <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd1.png`}
-                alt="Hero"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd1.webp`}
+                alt="Fruit seller smiling at her phone, with a No Collateral badge"
                 className="max-w-full md:mt-16"
               />
             </div>
@@ -60,30 +61,30 @@ export default function Finance() {
           data-aos="fade-up"
           data-aos-offset="70"
           data-aos-delay="3"
-          data-aos-mirror="true"
+
         >
           <div
             className="grid md:grid-cols-2 grid-cols-1 justify-center  text-start items-center gap-8"
             data-aos="fade-down"
           >
             <div className="">
-              <h1 className="font-bold text-4xl mb-4 md:max-w-lg">
+              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
                 Power your supply chain with our tailored LPO financing
-              </h1>
+              </h2>
               <p className="text-start text-xl mb-6 md:max-w-md">
                 Looking to grow your SME and confidently handle bigger
                 contracts? Our purchase order financing empowers you to do all
                 that and more.
               </p>
-              <Button
+              <Button route={SIGNUP_LINK}
                 content="Get Funding Now"
                 classes="primary-btn btn-sm !rounded-md"
               />
             </div>
             <div className="flex items-center justify-center text-white">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd2.png`}
-                alt="Hero"
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd2.webp`}
+                alt="Trader standing in a busy market, with a Fulfil large orders badge"
                 className="max-w-full md:mt-16"
               />
             </div>
@@ -93,23 +94,23 @@ export default function Finance() {
             data-aos="fade-up"
           >
             <div className="flex items-center justify-center text-white">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd3.png`}
-                alt="Hero"
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd3.webp`}
+                alt="Shop owner on a phone call, with a Cover operating costs badge"
                 className="max-w-full md:mt-16"
               />
             </div>{" "}
             <div className="">
-              <h1 className="font-bold text-4xl mb-4 md:max-w-lg">
+              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
                 Leverage working capital for business success
-              </h1>
+              </h2>
               <p className="text-start text-xl mb-6 md:max-w-md">
                 Are you finding it challenging to manage daily expenses or
                 planning to grow your business? Our working capital solutions
                 provide the funding you need to take your business to the next
                 level.
               </p>
-              <Button
+              <Button route={SIGNUP_LINK}
                 content="Get Funding Now"
                 classes="primary-btn btn-sm !rounded-md"
               />
@@ -120,20 +121,20 @@ export default function Finance() {
             data-aos="fade-down"
           >
             <div className="">
-              <h1 className="font-bold text-4xl mb-4 md:max-w-lg">
+              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
                 Boost your cash flow with our invoice discounting
-              </h1>
+              </h2>
               <p className="text-start text-xl mb-6 md:max-w-md">
                 Waiting on customer payments slowing you down? Get the funds you
                 need to keep cash flowing and your business moving with a few
                 clicks.
               </p>
-              <Button content="Get Funding Now" classes="primary-btn btn-sm " />
+              <Button route={SIGNUP_LINK} content="Get Funding Now" classes="primary-btn btn-sm " />
             </div>
             <div className="flex items-center justify-center text-white">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd4.png`}
-                alt="Hero"
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd4.webp`}
+                alt="Two shoppers in a supermarket aisle, with an Improve cash flow badge"
                 className="max-w-full md:mt-16"
               />
             </div>

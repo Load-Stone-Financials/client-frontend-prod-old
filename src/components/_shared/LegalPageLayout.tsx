@@ -30,13 +30,13 @@ export default function LegalPageLayout({
         <div className="rounded-2xl bg-white p-8 shadow-sm sm:p-10">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5EFF7]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-surface">
                 <Icon className="h-6 w-6 text-brand-purple" />
               </div>
               <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">{title}</h1>
             </div>
             {lastUpdated && (
-              <span className="rounded-full bg-[#F5EFF7] px-4 py-1.5 text-xs font-medium text-brand-purple">
+              <span className="rounded-full bg-brand-surface px-4 py-1.5 text-xs font-medium text-brand-purple">
                 Last Updated: {lastUpdated}
               </span>
             )}
@@ -55,7 +55,7 @@ export default function LegalPageLayout({
                   <li key={entry.id}>
                     <a
                       href={`#${entry.id}`}
-                      className="block rounded-lg px-3 py-1.5 text-sm text-gray-600 transition hover:bg-[#F5EFF7] hover:text-brand-purple"
+                      className="block rounded-lg px-3 py-1.5 text-sm text-gray-600 transition hover:bg-brand-surface hover:text-brand-purple"
                     >
                       {entry.label}
                     </a>
@@ -72,7 +72,7 @@ export default function LegalPageLayout({
             <ul className="mt-3 space-y-1">
               {toc.map((entry) => (
                 <li key={entry.id}>
-                  <a href={`#${entry.id}`} className="block rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-[#F5EFF7] hover:text-brand-purple">
+                  <a href={`#${entry.id}`} className="block rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-brand-surface hover:text-brand-purple">
                     {entry.label}
                   </a>
                 </li>

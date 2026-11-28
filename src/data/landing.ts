@@ -46,7 +46,7 @@ export const productLinks = [
     icon: mdiPoll,
     text: "Saving & Investment",
     url: "/Saving-Investment",
-    description: "Save with ARM and Lend with LoadStone",
+    description: "Save with ARM and Lend with Loadstone",
     comingSoon: false,
   },
   // {

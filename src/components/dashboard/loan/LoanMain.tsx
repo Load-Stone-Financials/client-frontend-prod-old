@@ -11,6 +11,7 @@ import type { LoanRequestForm } from "@/types/loan";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
+import { devValue } from "@/lib/utils";
 
 const LoanMainSkeleton = () => (
   <div className="bg-white shadow-2xl">
@@ -80,7 +81,7 @@ export default function LoanMain() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 px-4 sm:px-6 py-4">
           <StatCard
             title="Approved Loan"
-            value="₦5,000,000.00"
+            value={devValue("₦5,000,000.00", "—")}
             titleSize="lg"
             variant="one"
           />

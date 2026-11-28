@@ -6,13 +6,13 @@ export default function Download() {
     <div>
       <div className="bg-brand-purple-light flex md:flex-row flex-col w-full text-white text-center">
         <div className="max-w-xl mx-auto flex justify-end">
-          <img
-            src={`${BaseDirectories.IMAGES_DIR}/landing/business/iphone.png`}
+          <img loading="lazy" decoding="async"
+            src={`${BaseDirectories.IMAGES_DIR}/landing/business/iphone.webp`}
             alt=""
           />
         </div>
         <div className="max-w-3xl mx-auto flex flex-col justify-center items-start">
-          <h2 className="text-6xl font-bold mb-2 max-w-xl text-start">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-2 max-w-xl text-start">
             Download Our Mobile App!
           </h2>
           <p className="text-start text-lg  max-w-[320px]">
@@ -20,11 +20,11 @@ export default function Download() {
             time.
           </p>
           <div className="flex justify-center items-center gap-2 flex-wrap">
-            <img className="cursor-pointer"
+            <img loading="lazy" decoding="async" className="cursor-pointer"
               src={`${BaseDirectories.IMAGES_DIR}/landing/business/ios.png`}
               alt=""
             />
-            <img className="cursor-pointer"
+            <img loading="lazy" decoding="async" className="cursor-pointer"
               src={`${BaseDirectories.IMAGES_DIR}/landing/business/andriod.png`}
               alt=""
             />
@@ -44,16 +44,18 @@ export default function Download() {
           <div className="flex justify-center items-center gap-2 flex-wrap">
             <div className="relative">
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <img
+                <img loading="lazy" decoding="async"
                   src={`${BaseDirectories.ICONS_DIR}/Mail.png`}
-                  alt="Mail icon"
+                  alt=""
                 />
               </span>
 
               <input
                 type="email"
                 placeholder="Email address"
-                className="bg-white pl-4 pr-3 py-2  lg:w-[393px] rounded border border-gray-300 text-black focus:outline-none"
+                aria-label="Email address for newsletter"
+                autoComplete="email"
+                className="bg-white pl-4 pr-3 py-2  lg:w-[393px] rounded border border-gray-300 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:border-brand-purple"
               />
             </div>
             <Button

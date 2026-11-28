@@ -5,6 +5,7 @@ import EmptyState from "../EmptyState";
 import Button from "@/components/ui/Button";
 import BaseDirectories from "@/baseDir/baseDirectories";
 import type { Investment } from "@/types/invest";
+import { devSample } from "@/lib/utils";
 
 // Mock data - replace with actual data from your API
 const mockInvestments: Investment[] = [
@@ -31,7 +32,7 @@ const mockInvestments: Investment[] = [
 ];
 
 export default function InvestTable() {
-  const [investments] = useState<Investment[]>(mockInvestments);
+  const [investments] = useState<Investment[]>(() => devSample(mockInvestments));
 
   const handleAddInvestment = () => {
     console.log("Add new investment");

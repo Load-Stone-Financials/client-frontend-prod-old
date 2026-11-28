@@ -48,7 +48,7 @@ export const investmentColumns: ColumnDef<Investment>[] = [
     header: "Action",
     cell: () => {
       return (
-        <button className="rounded-full bg-purple-100 px-4 py-2 text-[10px] text-purple-700">
+        <button className="rounded-full bg-brand-purple-tint px-4 py-2 text-[10px] text-brand-purple">
           View details
         </button>
       );

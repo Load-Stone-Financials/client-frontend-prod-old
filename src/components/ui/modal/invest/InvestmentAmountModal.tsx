@@ -61,9 +61,9 @@ export default function InvestmentAmountModal({
       maxWidth="md"
       useBackgroundImage={false}
     >
-      <span className="flex cursor-pointer items-start text-start" onClick={onClose}>
-        <Icon path={mdiArrowLeft} size={1} className="text-gray-500" /> Back
-      </span>
+      <button type="button" className="inline-flex min-h-11 items-center gap-1 text-start text-gray-700 hover:text-brand-purple" onClick={onClose}>
+        <Icon path={mdiArrowLeft} size={1} className="text-gray-500" aria-hidden="true" /> Back
+      </button>
      
       <div className="p-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -99,7 +99,7 @@ export default function InvestmentAmountModal({
           </div>
 
           {/* Investment Limit */}
-          <div className="bg-purple-50 rounded-lg p-4">
+          <div className="bg-brand-purple-tint/60 rounded-lg p-4">
             <h4 className="font-semibold text-gray-900 mb-3">
               Investment Limits
             </h4>
@@ -116,7 +116,7 @@ export default function InvestmentAmountModal({
                   ₦{maxAmount.toLocaleString()}
                 </span>
               </div>
-              <div className="border-t border-purple-200 pt-2 mt-2">
+              <div className="border-t border-brand-purple/20 pt-2 mt-2">
                 <div className="flex justify-between">
                   <span className="text-gray-600">Available Balance:</span>
                   <span className="font-semibold text-brand-purple">
@@ -141,7 +141,7 @@ export default function InvestmentAmountModal({
                 <button
                   key={quickAmount}
                   onClick={() => setAmount(String(quickAmount))}
-                  className="py-2 px-3 border-2 border-gray-300 rounded-lg hover:border-brand-purple hover:bg-purple-50 transition text-sm font-semibold text-gray-700"
+                  className="py-2 px-3 border-2 border-gray-300 rounded-lg hover:border-brand-purple hover:bg-brand-purple-tint/60 transition text-sm font-semibold text-gray-700"
                 >
                   ₦{(quickAmount / 1000).toFixed(0)}K
                 </button>

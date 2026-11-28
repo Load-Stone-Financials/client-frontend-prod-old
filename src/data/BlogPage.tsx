@@ -7,8 +7,8 @@ const newsList = [
     date: "September 14, 2025",
     headline: "97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value",
     readTime: "2 min read",
-    image: "/images/money.png",
-    bgGradient: "from-purple-900 via-purple-800 to-blue-900",
+    image: "/images/money.webp",
+    bgGradient: "from-brand-purple-tint to-brand-surface",
   },
   {
     id: "2",
@@ -16,8 +16,8 @@ const newsList = [
     date: "September 14, 2025",
     headline: "97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value",
     readTime: "2 min read",
-    image: "/images/money.png",
-    bgGradient: "from-purple-900 via-purple-800 to-blue-900",
+    image: "/images/money.webp",
+    bgGradient: "from-brand-purple-tint to-brand-surface",
   },
   {
     id: "3",
@@ -25,8 +25,8 @@ const newsList = [
     date: "September 14, 2025",
     headline: "97k Crypto Investors Burnt As High US Inflation Data Wipes Out $89 Billion Market Value",
     readTime: "2 min read",
-    image: "/images/money.png",
-    bgGradient: "from-purple-900 via-purple-800 to-blue-900",
+    image: "/images/money.webp",
+    bgGradient: "from-brand-purple-tint to-brand-surface",
   },
 ];
 

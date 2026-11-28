@@ -63,46 +63,64 @@ const Button: FC<Props> = (props) => {
           onClick();
         }}
         disabled={disabled || loading}
+        aria-busy={loading || undefined}
         title={title}
         style={style}
         {...otherProps}
       >
         {loading ? (
-          <div className="h-12 w-12 animate-spin rounded-full border-4 border-solid border-brand-purple border-t-transparent"></div>
+          <>
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-solid border-current border-t-transparent" aria-hidden="true"></span>
+            <span className="sr-only">Loading</span>
+          </>
         ) : (
           <>
-            {icon && <i className={`icon-${icon}`}></i>}
+            {icon && <i className={`icon-${icon}`} aria-hidden="true"></i>}
             {content}
           </>
         )}
-        {url && <Link to={url} />}
-        {route && <Link to={route} />}
       </button>
     );
   }
 
-  // If no onClick handler, render a simple button
+  // Navigation: render a real link styled as a button, so it is announced as
+  // a link, works with middle-click, and actually navigates.
+  const to = route ?? url;
+  if (to && !disabled && !loading) {
+    return (
+      <Link
+        to={to}
+        className={'btn' + (classes ? ' ' + classes : '')}
+        title={title}
+        style={style}
+      >
+        {icon && <i className={`icon-${icon}`} aria-hidden="true"></i>}
+        {content}
+      </Link>
+    );
+  }
 
   return (
     <button
       type={type || "button"}
       className={'btn' + (classes ? ' ' + classes : '')}
-      onClick={onClick}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       title={title}
       style={style}
       {...otherProps}
     >
       {loading ? (
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-solid border-brand-purple border-t-transparent"></div>
+        <>
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-solid border-current border-t-transparent" aria-hidden="true"></span>
+          <span className="sr-only">Loading</span>
+        </>
       ) : (
         <>
-          {icon && <i className={`icon-${icon}`}></i>}
+          {icon && <i className={`icon-${icon}`} aria-hidden="true"></i>}
           {content}
         </>
       )}
-      {url && <Link to={url} />}
-      {route && <Link to={route} />}
     </button>
   );
 };

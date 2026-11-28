@@ -38,9 +38,9 @@ export default function Header({
         </button>
         <div className="">
           {" "}
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/brand.png`}
-            alt="LoadStone logo"
+            alt="Loadstone logo"
             className="h-8"
           />
         </div>

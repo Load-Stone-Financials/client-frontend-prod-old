@@ -1,7 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { onValue, ref, set } from "firebase/database";
-import { auth, database } from "../../firebase/Firebase";
+import { getDatabase, onValue, ref, set } from "firebase/database";
+import { app, auth } from "../../firebase/Firebase";
+
+// Realtime Database is only needed for sign-in/out bookkeeping, so it is
+// initialised here (and bundled with the login flow) rather than at startup.
+const database = getDatabase(app);
 import { authStore } from "../../mobx_stores/RootStore";
 import { BrowserLogger } from "../../common/logger/Logger";
 

@@ -7,7 +7,7 @@ const TESTIMONIALS = [
     name: "Ponfa Miner",
     company: "Dornan Enterprises",
     testimony:
-      "Load Stone has transformed the way I manage my business finances. The loan application process was quick and straightforward, allowing me to access the funds I needed to meet customer demands.",
+      "Loadstone has transformed the way I manage my business finances. The loan application process was quick and straightforward, allowing me to access the funds I needed to meet customer demands.",
     // author: "- Aisha M., Lagos",
   },
   {
@@ -15,7 +15,7 @@ const TESTIMONIALS = [
     name: "Chinedu O.",
     company: "Unipolar Education consults",
     testimony:
-      "As a small business owner, finding reliable financing options has always been a challenge. Load Stone provided me with a hassle-free solution that helped me expand my operations and take on larger orders.",
+      "As a small business owner, finding reliable financing options has always been a challenge. Loadstone provided me with a hassle-free solution that helped me expand my operations and take on larger orders.",
     // author: "- Chinedu O., Abuja",
   },
   {
@@ -23,7 +23,7 @@ const TESTIMONIALS = [
     name: "Chinedu O.",
     company: "Business Owner",
     testimony:
-      "As a small business owner, finding reliable financing options has always been a challenge. Load Stone provided me with a hassle-free solution that helped me expand my operations and take on larger orders.",
+      "As a small business owner, finding reliable financing options has always been a challenge. Loadstone provided me with a hassle-free solution that helped me expand my operations and take on larger orders.",
     // author: "- Chinedu O., Abuja",
   },
 ];
@@ -64,7 +64,7 @@ export default function Testimonial() {
             <SwiperSlide key={i}>
               <div className="flex flex-col px-6 py-10 gap-4 bg-white rounded-lg shadow-md h-full min-h-[350px]">
                 <div className="flex gap-2 mb-4">
-                  <img src={item.img} alt={item.name} className="w-14 h-14" />
+                  <img loading="lazy" decoding="async" src={item.img} alt={item.name} className="w-14 h-14" />
                   
                   <div>
                     <h4 className="text-xl font-bold">{item.name}</h4>

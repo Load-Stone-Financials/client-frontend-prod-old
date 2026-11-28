@@ -14,13 +14,13 @@ export default function Blog() {
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true">
-            <h2 className="text-xl md:text-[70px] font-bold md:w-full">
+            <h1 className="text-4xl md:text-[70px] font-bold md:w-full">
               Search your favourite blog
-            </h2>
+            </h1>
 
             <div className="mt-6 w-full max-w-xl">
 
@@ -29,8 +29,9 @@ export default function Blog() {
 
                 <input
                   type="text"
-                  placeholder="Default"
-                  className="w-full border border-gray-300 rounded-full pl-12 pr-4 py-3 placeholder:text-black focus:outline-none"
+                  placeholder="Search articles"
+                  aria-label="Search articles"
+                  className="w-full border border-gray-300 rounded-full pl-12 pr-4 py-3 placeholder:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:border-brand-purple"
                 />
               </div>
 
@@ -41,9 +42,9 @@ export default function Blog() {
         <div className="" data-aos="fade-right"
           data-aos-offset="70"
           data-aos-delay="0"
-          data-aos-duration="1000"
-          data-aos-easing="ease-in-out"
-          data-aos-mirror="true"
+
+
+
           data-aos-once="true">
           <BlogPage />
         </div>

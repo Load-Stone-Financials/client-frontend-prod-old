@@ -33,7 +33,7 @@ export default function InvestmentTypeModal({
       type: "basic" as const,
       title: "Basic lend Invest",
       description: "The Basic Lend investment plan ranges between",
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-brand-purple-tint text-brand-purple",
       percent: "8%",
       duration: "6 months",
       priceRange: "₦50,000 - ₦500,000",
@@ -45,7 +45,7 @@ export default function InvestmentTypeModal({
 
       title: "Classic lend Invest",
       description: "Fixed income securities with lower risk",
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-brand-purple-tint text-brand-purple",
       percent: "10%",
       duration: "12 months",
       priceRange: "₦100,000 - ₦1,000,000",
@@ -57,7 +57,7 @@ export default function InvestmentTypeModal({
 
       title: "Elite lend Invest",
       description: "Property investment with steady returns",
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-brand-purple-tint text-brand-purple",
       percent: "12%",
       duration: "18 months",
       priceRange: "₦200,000 - ₦2,000,000",
@@ -69,7 +69,7 @@ export default function InvestmentTypeModal({
 
       title: "Diamond lend Invest",
       description: "Diversified portfolio managed by experts",
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-brand-purple-tint text-brand-purple",
       percent: "15%",
       duration: "24 months",
       priceRange: "₦500,000 - ₦5,000,000",
@@ -85,9 +85,9 @@ export default function InvestmentTypeModal({
       maxWidth="lg"
       useBackgroundImage={false}
     >
-         <span className="flex cursor-pointer items-start text-start" onClick={onClose}>
-              <Icon path={mdiArrowLeft} size={1} className="text-gray-500" /> Back
-            </span>
+         <button type="button" className="inline-flex min-h-11 items-center gap-1 text-start text-gray-700 hover:text-brand-purple" onClick={onClose}>
+        <Icon path={mdiArrowLeft} size={1} className="text-gray-500" aria-hidden="true" /> Back
+      </button>
       <div className="p-6">
         <h4 className="text-2xl text-start font-bold text-gray-900 mb-2">
           Lending Plans
@@ -106,7 +106,7 @@ export default function InvestmentTypeModal({
                 <Icon
                   path={mdiFlowerTulipOutline}
                   size={1.2}
-                  className="bg-purple-100 text-purple-600"
+                  className="bg-brand-purple-tint text-brand-purple"
                 />
               </div>
               <h3 className="font-bold text-brand-purple mb-2 text-md group-hover:text-brand-purple transition">

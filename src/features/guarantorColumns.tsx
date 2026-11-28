@@ -47,7 +47,7 @@ export const guarantorColumns = (
         <div className="flex items-center gap-2">
           <button
             onClick={() => onView?.(row.original)}
-            className="p-2 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 transition"
+            className="p-2 rounded-full bg-brand-purple-tint hover:bg-brand-purple/15 text-brand-purple transition"
             title="View details"
           >
             <Icon path={mdiEye} size={0.8} />

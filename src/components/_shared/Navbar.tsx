@@ -1,13 +1,24 @@
 import { navLink, productLinks, supportLinks } from "../../data/landing";
 import { Link, NavLink, useSearchParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import BaseDirectories from "../../baseDir/baseDirectories";
 import Dropdown from "../ui/Dropdown";
 import Button from "../ui/Button";
 import Modal from "../ui/modal/Modal";
-import Login from "../../pages/auth/Login";
-import Signup from "../../pages/auth/Signup";
 import type { SignupStep } from "@/types/onboarding";
+
+// Auth flows (and the Firebase pieces they need) load only when opened.
+const Login = lazy(() => import("../../pages/auth/Login"));
+const Signup = lazy(() => import("../../pages/auth/Signup"));
+
+function ModalFallback() {
+  return (
+    <div className="flex min-h-48 items-center justify-center" role="status">
+      <span className="h-8 w-8 animate-spin rounded-full border-4 border-brand-purple border-t-transparent" aria-hidden="true" />
+      <span className="sr-only">Loading</span>
+    </div>
+  );
+}
 import { SIGNUP_FLOW } from "@/types/onboarding";
 
 const ONBOARDING_STEP_PARAM = "step";
@@ -88,7 +99,7 @@ export default function Navbar() {
         <Link to={'/'} className="text-white font-bold z-50">
           <img
             src={`${BaseDirectories.LOGOS_DIR}/brand.png`}
-            alt="LoadStone"
+            alt="Loadstone"
             className="h-10"
           />
         </Link>
@@ -146,7 +157,7 @@ export default function Navbar() {
 
         {/* Hamburger Menu Button */}
         <button
-          className="lg:hidden z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus:outline-none"
+          className="lg:hidden z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
           onClick={toggleMobileMenu}
           aria-label="Toggle menu"
         >
@@ -257,11 +268,14 @@ export default function Navbar() {
         onClose={() => setIsLoginModalOpen(false)}
         title=""
         maxWidth="lg"
+        ariaLabel="Log in"
       >
-        <Login
-          onSwitchToSignup={handleSwitchToSignup}
-          onClose={() => setIsLoginModalOpen(false)}
-        />
+        <Suspense fallback={<ModalFallback />}>
+          <Login
+            onSwitchToSignup={handleSwitchToSignup}
+            onClose={() => setIsLoginModalOpen(false)}
+          />
+        </Suspense>
       </Modal>
 
       {/* Signup Modal */}
@@ -270,12 +284,15 @@ export default function Navbar() {
         onClose={handleCloseSignup}
         title=""
         maxWidth="lg"
+        ariaLabel="Create an account"
       >
-        <Signup
-          onSwitchToLogin={handleSwitchToLogin}
-          onClose={handleCloseSignup}
-          initialStep={initialSignupStep}
-        />
+        <Suspense fallback={<ModalFallback />}>
+          <Signup
+            onSwitchToLogin={handleSwitchToLogin}
+            onClose={handleCloseSignup}
+            initialStep={initialSignupStep}
+          />
+        </Suspense>
       </Modal>
     </section>
   );

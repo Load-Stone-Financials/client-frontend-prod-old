@@ -1,7 +1,6 @@
 import type { FirebaseOptions } from "firebase/app";
 import  { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, type Unsubscribe, type User } from "firebase/auth";
-import { getDatabase } from "firebase/database";
 import { getFunctions } from "firebase/functions";
 
 
@@ -21,7 +20,6 @@ export const firebaseConfig: FirebaseOptions = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth();
-export const database = getDatabase(app);
 
 export const functions = getFunctions(app)
 

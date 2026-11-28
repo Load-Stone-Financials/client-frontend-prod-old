@@ -11,7 +11,7 @@ export default function HowItWorks() {
           <Icon path={mdiCircleSmall} size={3} />{" "}
           <span className="-ml-4 uppercase">how it works</span>{" "}
         </div>
-        <h2 className="text-6xl font-inter font-extrabold mb-8 mx-2 max-w-5xl text-center">
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-inter font-extrabold mb-8 mx-2 max-w-5xl text-center">
           Unlock tailored financial solutions for your business
         </h2>
       </div>
@@ -20,13 +20,13 @@ export default function HowItWorks() {
         data-aos="fade-right"
         data-aos-offset="70"
         data-aos-delay="0"
-        data-aos-duration="1000"
-        data-aos-easing="ease-in-out"
-        data-aos-mirror="true"
+
+
+
         data-aos-once="true"
       >
-        <img
-          src={`${BaseDirectories.IMAGES_DIR}/landing/hiw.png`}
+        <img loading="lazy" decoding="async"
+          src={`${BaseDirectories.IMAGES_DIR}/landing/hiw.webp`}
           alt="How It Works"
           className="w-full h-full"
         />
@@ -38,9 +38,9 @@ export default function HowItWorks() {
           data-aos="fade-right"
           data-aos-offset="70"
           data-aos-delay="0"
-          data-aos-duration="1000"
-          data-aos-easing="ease-in-out"
-          data-aos-mirror="true"
+
+
+
           data-aos-once="true"
         >
           <div className="flex justify-start items-center gap-2 mb-2">
@@ -50,15 +50,15 @@ export default function HowItWorks() {
                 Create an account
               </h2>
               <p className="text-md flex items-center justify-start max-w-[320px]">
-                Create an Account with LoadStone and access funding to grow
+                Create an Account with Loadstone and access funding to grow
                 your business
               </p>
             </div>
           </div>
           <div className="flex justify-start items-center gap-2 mb-2">
-            <div className="before:content-[''] before:block before:w-2 before:h-32 before:bg-[#EAA942] before:mx-auto before:my-4" />
+            <div className="before:content-[''] before:block before:w-2 before:h-32 before:bg-brand-yellow before:mx-auto before:my-4" />
             <div className="text-start">
-              <h2 className="text-[#EAA942] text-4xl font-bold mb-2">
+              <h2 className="text-brand-yellow text-4xl font-bold mb-2">
                 Complete profile
               </h2>
               <p className="text-md flex items-center justify-start max-w-[320px]">
@@ -80,10 +80,9 @@ export default function HowItWorks() {
             </div>
           </div>
           <div className=" flex items-start justify-start w-full mt-8">
-            <Button
+            <Button route={SIGNUP_LINK}
               content="Take Loan"
               classes="primary-btn btn-md w-full "
-              onClick={() => toast.success("Coming soon")}
             />
           </div>
         </div>

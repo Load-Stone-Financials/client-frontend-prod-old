@@ -31,7 +31,7 @@ export default function LoanCalc() {
               name="loanType"
               defaultValue="Monthly"
               id="type"
-              className="outline-purple-300 border rounded-md p-2 text-gray-500"
+              className="outline-brand-purple/40 border rounded-md p-2 text-gray-500"
             >
               <option value="Monthly">Monthly</option>
             </select>
@@ -45,7 +45,7 @@ export default function LoanCalc() {
               // defaultValue={loanCategory}
               // onChange={handleInputChange}
               id="category"
-              className="outline-purple-300  border rounded-md p-2 text-gray-500"
+              className="outline-brand-purple/40  border rounded-md p-2 text-gray-500"
             >
               <option value="Working Capital">Working Capital</option>
               <option value="Purchase Order Financing">
@@ -64,7 +64,7 @@ export default function LoanCalc() {
                 name="amount"
                 // value={loanDetails.amount.toLocaleString()}
                 // onChange={handleInputChange}
-                className="outline-purple-300  border rounded-md p-2 text-gray-500"
+                className="outline-brand-purple/40  border rounded-md p-2 text-gray-500"
                 id="amount"
                 placeholder="₦50,000.00"
               />
@@ -86,7 +86,7 @@ export default function LoanCalc() {
                 // defaultValue={duration}
                 // onChange={handleInputChange}
                 id="duration"
-                className="outline-purple-300  border rounded-md p-2 text-gray-500"
+                className="outline-brand-purple/40  border rounded-md p-2 text-gray-500"
               >
                 <option value="1">1 month</option>
                 <option value="2">2 months</option>
@@ -104,7 +104,7 @@ export default function LoanCalc() {
             <input
               type="text"
               name="interest"
-              className="outline-purple-300  border rounded-md p-2 text-gray-500"
+              className="outline-brand-purple/40  border rounded-md p-2 text-gray-500"
               // value={loanDetails.interest}
               readOnly={true}
               id="interest"

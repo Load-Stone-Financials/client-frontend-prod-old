@@ -11,34 +11,34 @@ export default function MarqueeComponent() {
     <div className=" bg-brand-white">
       <Marquee speed={30} gradientColor="rgb(239, 240, 246)" pauseOnHover={true} >
         <div className="flex items-center space-x-10 px-10 py-5">
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/arm.png`}
-            alt="LoadStone"
+            alt="Loadstone"
           />
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/onek.png`}
-            alt="LoadStone"
+            alt="Loadstone"
           />
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/buffex.png`}
-            alt="LoadStone"
+            alt="Loadstone"
           />
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/farmer.png`}
-            alt="LoadStone"
+            alt="Loadstone"
           />
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/glidex.png`}
-            alt="LoadStone"
+            alt="Loadstone"
             // style={{ paddingTop: "30px" }}
           />
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/smart.png`}
-            alt="LoadStone"
+            alt="Loadstone"
           />
-          <img
+          <img loading="lazy" decoding="async"
             src={`${BaseDirectories.LOGOS_DIR}/marquee/terminal.png`}
-            alt="LoadStone"
+            alt="Loadstone"
             // style={{ width: "280px" }}
           />
          

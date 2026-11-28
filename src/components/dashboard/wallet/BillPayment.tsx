@@ -101,14 +101,15 @@ export default function BillPayment() {
     <>
       <div className="grid md:grid-cols-4 grid-cols-2 gap-6 my-4 rounded-2xl">
         {billPaymentCards.map((service, index) => (
-          <span
-            className="bg-[#F3E8FF] flex items-center gap-2 p-2 py-4 shadow-2xl rounded-lg hover:bg-gray-100 cursor-pointer justify-center"
+          <button
+            type="button"
+            className="bg-brand-purple-tint flex items-center gap-2 p-2 py-4 shadow-2xl rounded-lg hover:bg-gray-100 w-full text-start justify-center"
             key={index}
             onClick={() => handleCardClick(service.title)}
           >
             <Icon path={service.Icon} size={1} className="text-brand-purple" />
-            <h4 className="font-bold text-brand-purple">{service.title}</h4>
-          </span>
+            <span className="font-bold text-brand-purple">{service.title}</span>
+          </button>
         ))}
       </div>
 

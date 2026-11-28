@@ -3,6 +3,7 @@ import Header from "../dashboard/Header";
 import Sidebar from "../dashboard/Sidebar";
 import MobileSidebar from "../dashboard/MobileSidebar";
 import { Outlet } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { useSidebar } from "@/lib/hooks/useSidebar";
 
 
@@ -11,7 +12,8 @@ const Dashboard = () => {
   const loading = false;
 
   return (
-    <>
+    // Honour the OS "reduce motion" setting for every framer-motion animation.
+    <MotionConfig reducedMotion="user">
       {loading && <Spinner />}
 
       <div className="flex h-screen">
@@ -24,7 +26,7 @@ const Dashboard = () => {
         <MobileSidebar isOpen={isOpen} onClose={close} />
 
         {/* Main content */}
-        <div className="flex-1 flex flex-col bg-[#EFF0F7] overflow-hidden">
+        <div className="flex-1 flex flex-col bg-brand-mist overflow-hidden">
           <Header isOpen={isOpen} onClick={toggle} />
 
           <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
@@ -32,7 +34,7 @@ const Dashboard = () => {
           </main>
         </div>
       </div>
-    </>
+    </MotionConfig>
   );
 };
 
