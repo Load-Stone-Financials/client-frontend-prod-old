@@ -52,8 +52,8 @@ export default function BlogMain() {
 
         <Container className="max-w-[860px] pb-24">
           <img
-            src={`${BaseDirectories.BLOG_MAIN_DIR}/IMAGE.webp`}
-            alt="Hands counting banknotes"
+            src={`${BaseDirectories.IMAGES_DIR}/site/naira.webp`}
+            alt="Folded naira notes"
             className="-mt-2 aspect-[16/8] w-full rounded-[2rem] object-cover"
           />
           <div className="mx-auto mt-12 max-w-[60ch] space-y-6 text-lg leading-[1.75] text-brand-ink/90">

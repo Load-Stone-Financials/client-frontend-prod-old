@@ -6,22 +6,22 @@ const people = [
     title: "Retailers",
     who: "Provision stores, mini-marts and market stalls",
     body: "Keep fast-selling goods on the shelf and never turn a customer away because you ran out.",
-    img: `${BaseDirectories.IMAGES_DIR}/landing/wwd1.webp`,
-    alt: "Market trader measuring grain at her stall",
+    img: `${BaseDirectories.IMAGES_DIR}/site/retailer.webp`,
+    alt: "Shopkeeper in a blue kaftan inside his provision store, shelves packed with goods behind him",
   },
   {
     title: "Distributors",
     who: "Businesses that move stock from makers to shops",
     body: "Take on bigger orders and longer payment terms without starving the rest of your business of cash.",
-    img: `${BaseDirectories.IMAGES_DIR}/landing/wwd2.webp`,
-    alt: "Trader seated among baskets of produce at a market",
+    img: `${BaseDirectories.IMAGES_DIR}/site/distributor.webp`,
+    alt: "Trader wheeling a barrow of watermelons through Bodija Market, Ibadan",
   },
   {
     title: "Suppliers & wholesalers",
     who: "The bulk buyers behind every busy market",
     body: "Turn invoices into working cash and keep goods flowing to the retailers who depend on you.",
-    img: `${BaseDirectories.IMAGES_DIR}/landing/wwd3.webp`,
-    alt: "Shopkeeper in an apron standing in front of stocked shelves",
+    img: `${BaseDirectories.IMAGES_DIR}/site/wholesale.webp`,
+    alt: "Wholesale market hall stacked with baskets of fresh tomatoes",
   },
 ];
 

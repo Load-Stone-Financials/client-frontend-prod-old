@@ -9,7 +9,6 @@ const columns = [
       { label: "Working capital", to: "/finance#working-capital" },
       { label: "LPO financing", to: "/finance#lpo" },
       { label: "Invoice discounting", to: "/finance#invoice" },
-      { label: "Savings & investment", to: "/Saving-Investment" },
     ],
   },
   {

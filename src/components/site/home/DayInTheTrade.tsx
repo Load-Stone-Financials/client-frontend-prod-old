@@ -91,23 +91,6 @@ const moments: Moment[] = [
       </Screen>
     ),
   },
-  {
-    time: "8:00 pm",
-    title: "Shutters down. The profit goes to work.",
-    body: "What’s left of the day’s takings goes into a Loadstone savings plan. It stays flexible, ready for the next big order.",
-    link: { label: "Explore savings and investment", to: "/Saving-Investment" },
-    screen: (
-      <Screen title="Savings plan" status="Growing">
-        <p className="font-display text-3xl font-bold text-brand-ink tabular-nums">₦418,500</p>
-        <div className="flex h-24 items-end gap-1.5 pt-2" aria-hidden="true">
-          {[28, 36, 34, 48, 55, 61, 74, 86].map((h, i) => (
-            <span key={i} className="flex-1 rounded-t-md bg-brand-purple" style={{ height: `${h}%`, opacity: 0.35 + i * 0.08 }} />
-          ))}
-        </div>
-        <Row label="Withdrawals" value="Flexible" />
-      </Screen>
-    ),
-  },
 ];
 
 export default function DayInTheTrade() {
@@ -135,8 +118,8 @@ export default function DayInTheTrade() {
             One busy day, and <span className="marker marker-on-dark">every naira</span> keeps moving.
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70" data-reveal="">
-            Follow Bisi, who runs a provision store in Bodija Market, Ibadan, from
-            opening time to closing time.
+            Follow Bisi, who runs a provision store in Bodija Market, Ibadan,
+            through one trading day.
           </p>
           <p className="mt-2 text-sm text-white/65">Illustrative story. Names and amounts are examples.</p>
         </div>

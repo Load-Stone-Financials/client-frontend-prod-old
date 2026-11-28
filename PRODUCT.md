@@ -32,6 +32,7 @@ Financing built around the FMCG supply chain rather than general consumer lendin
 - Products: operating/working capital financing, LPO financing, invoice discounting; savings plans with flexible saving and withdrawal; investment (lend with Loadstone) from ₦5,000 depending on plan; savings with ARM; insurance tiers by business size and loan type (FAQ only, no product page).
 - Claims allowed in copy (confirmed: only what the site already states): up to ₦10M in funding, funding in about six hours, zero collateral, B2B/FMCG focus, loans from ₦50,000, investing from ₦5,000, 24/7 support, licensed financial services provider that operates digitally (not a bank).
 - The dashboard is out of scope for the public-site redesign.
+- Savings & investment is hidden from the public site for now (user decision): no nav, footer, home or FAQ mentions, and `/Saving-Investment` redirects to `/finance`. The page component is kept for later.
 
 ## Brand Commitments
 

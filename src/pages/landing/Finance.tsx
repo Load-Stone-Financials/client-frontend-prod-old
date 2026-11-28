@@ -7,7 +7,7 @@ import HowItWorks from "@/components/site/home/HowItWorks";
 import CtaBand from "@/components/site/CtaBand";
 import { ButtonLink, Container } from "@/components/site/ui";
 
-const img = (p: string) => `${BaseDirectories.IMAGES_DIR}/landing/${p}`;
+const img = (p: string) => `${BaseDirectories.IMAGES_DIR}/site/${p}`;
 
 const jumps = [
   { id: "working-capital", label: "Working capital" },
@@ -33,7 +33,7 @@ export default function Finance() {
             Get funded
           </ButtonLink>
         }
-        media={{ src: img("Finance/img1.webp"), alt: "Woman celebrating as she fans out naira notes" }}
+        media={{ src: img("finance-hero.webp"), alt: "Hand holding a fan of ₦1,000 notes" }}
       />
 
       <nav aria-label="Jump to a product" className="sticky top-[5.5rem] z-30 -mt-7 mb-0">
@@ -66,7 +66,7 @@ export default function Finance() {
             Apply for working capital
           </ButtonLink>
         }
-        media={{ src: img("Finance/onion-man.webp"), alt: "Trader sorting red onions at his market stall" }}
+        media={{ src: img("working-capital.webp"), alt: "Two shoppers browsing well-stocked supermarket shelves" }}
       />
 
       <FeatureSplit
@@ -87,7 +87,7 @@ export default function Finance() {
             Fund a purchase order
           </ButtonLink>
         }
-        media={{ src: img("Finance/prd2.webp"), alt: "Trader standing in a busy market, with a Fulfil large orders badge" }}
+        media={{ src: img("lpo.webp"), alt: "Traders selling tomatoes at Bodija Market, Ibadan" }}
       />
 
       <FeatureSplit
@@ -106,7 +106,7 @@ export default function Finance() {
             Get paid sooner
           </ButtonLink>
         }
-        media={{ src: img("Finance/prd4.webp"), alt: "Two shoppers in a supermarket aisle, with an Improve cash flow badge" }}
+        media={{ src: img("invoice.webp"), alt: "Business owner reviewing her accounts on a laptop" }}
       />
 
       <HowItWorks />

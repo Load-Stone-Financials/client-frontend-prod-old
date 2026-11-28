@@ -17,7 +17,6 @@ const icons = {
   restock: "M4 7h16M4 7l1.5 11h13L20 7M4 7l2-3h12l2 3M9 11v3m6-3v3",
   order: "M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v4h4M9 12h6M9 16h4",
   invoice: "M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 6h6m-6 4h6",
-  savings: "M12 3v3m0 12v3M5 12H3m18 0h-2M7 7l-1.5-1.5M17 7l1.5-1.5M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z",
   about: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0",
   news: "M4 5h13v14H6a2 2 0 0 1-2-2V5Zm13 4h3v8a2 2 0 0 1-2 2M8 9h5m-5 4h5",
   contact: "M4 6h16v12H4zM4 7l8 6 8-6",
@@ -31,7 +30,6 @@ const menus: Menu[] = [
       { label: "Working capital", to: "/finance#working-capital", description: "Restock before the shelves run dry.", icon: "restock" },
       { label: "LPO financing", to: "/finance#lpo", description: "Fund the purchase order, deliver in full.", icon: "order" },
       { label: "Invoice discounting", to: "/finance#invoice", description: "Cash today for invoices due later.", icon: "invoice" },
-      { label: "Savings & investment", to: "/Saving-Investment", description: "Save with flexibility, invest from ₦5,000.", icon: "savings" },
     ],
   },
   { label: "Business", to: "/business" },
@@ -46,7 +44,7 @@ const menus: Menu[] = [
     label: "Support",
     items: [
       { label: "Contact us", to: "/contact-us", description: "Talk to a person, any time.", icon: "contact" },
-      { label: "FAQ", to: "/faq", description: "Quick answers about loans and savings.", icon: "faq" },
+      { label: "FAQ", to: "/faq", description: "Quick answers about loans and how we work.", icon: "faq" },
     ],
   },
 ];

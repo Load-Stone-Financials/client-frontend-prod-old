@@ -6,7 +6,7 @@ import { Container } from "../site/ui";
 
 const EMAIL = "info@loadstonefinancials.com";
 
-const topics = ["Loans", "Savings & investment", "Insurance", "My account", "Something else"];
+const topics = ["Loans", "Insurance", "My account", "Something else"];
 
 export default function ContactUs() {
   const [topic, setTopic] = useState(topics[0]);
@@ -30,7 +30,7 @@ export default function ContactUs() {
   return (
     <LandingLayout>
       <title>Contact us · Loadstone</title>
-      <meta name="description" content="Questions about loans, savings, investments or insurance? Talk to the Loadstone team, available 24/7." />
+      <meta name="description" content="Questions about loans, insurance or your account? Talk to the Loadstone team, available 24/7." />
 
       <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-24 sm:pt-40">
         <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_20%_20%,black,transparent_70%)]" aria-hidden="true" />
@@ -40,15 +40,15 @@ export default function ContactUs() {
               Talk to a person, <span className="text-brand-purple">any time</span>.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-brand-body" data-reveal="">
-              Questions about loans, savings, investments or insurance? Our support
+              Questions about loans, insurance or your account? Our support
               team is available 24/7 and happy to help.
             </p>
 
             <div className="mt-10 overflow-hidden rounded-[2rem] bg-brand-night text-white" data-reveal="">
               <img
-                src={`${BaseDirectories.CONTACT_US_DIR}/businesswoman.webp`}
-                alt="Smiling woman on a phone call"
-                className="h-56 w-full object-cover object-top"
+                src={`${BaseDirectories.IMAGES_DIR}/site/contact.webp`}
+                alt="Smiling woman taking a call at her desk"
+                className="h-56 w-full object-cover"
               />
               <div className="p-7">
                 <p className="text-sm text-white/60">Email us</p>

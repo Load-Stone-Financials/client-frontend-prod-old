@@ -49,6 +49,11 @@ Never: radial "spotlight" glows, gradient text, purple-to-blue gradients.
 - Signature moments: rotating phrase in the hero headline; the live funding slider; the sticky phone that swaps screens as the day's story scrolls; money pulses along the supply-chain diagram; footer wordmark stroke drawing in.
 - `prefers-reduced-motion` turns every one of these off.
 
+## Imagery
+
+- Real photography of Nigerian traders, shops and markets, high resolution, cropped per slot and stored as WebP in `public/images/site/` (credits in `CREDITS.md` there).
+- Avoid photos with baked-in badges, visible third-party logos, or repeated subjects on one page.
+
 ## Content rules
 
 - Copy states only what the product already promises (see PRODUCT.md). Demonstration UI and the Bisi story are labelled as examples.

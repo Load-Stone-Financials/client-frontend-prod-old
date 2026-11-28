@@ -6,12 +6,27 @@ import ChainDiagram from "@/components/site/ChainDiagram";
 import CtaBand from "@/components/site/CtaBand";
 import { ButtonLink, Container, SectionHeading } from "@/components/site/ui";
 
-const values = [
-  { name: "Professionalism", line: "We listen closely and treat your business with the care it deserves." },
-  { name: "Innovation", line: "We keep looking for better ways to work, so financing feels simpler every time." },
-  { name: "Service", line: "We go beyond the ask to meet what your business actually needs." },
-  { name: "Excellence", line: "We set ambitious goals and care deeply about people, process and product." },
-  { name: "Speed", line: "In trade, time is money. We move quickly so you can too." },
+const promises = [
+  {
+    title: "We judge your trade, not your property.",
+    body: "There’s no collateral on working capital, LPO or invoice financing. How your business buys and sells does the talking.",
+    proof: "₦0 collateral",
+  },
+  {
+    title: "An answer while the order is still open.",
+    body: "Once you’re approved, funds can land in about six hours, so a good deal doesn’t expire while you wait.",
+    proof: "Funds in ~6 hours",
+  },
+  {
+    title: "Funding that grows as you do.",
+    body: "Start small with a quick restock and come back for more as your orders get bigger.",
+    proof: "₦50,000 to ₦10M",
+  },
+  {
+    title: "A real person, whenever you need one.",
+    body: "Our support team is on hand around the clock to answer questions in plain language, not jargon.",
+    proof: "Support 24/7",
+  },
 ];
 
 function AfricaMap() {
@@ -101,22 +116,41 @@ export default function AboutUs() {
         </Container>
       </section>
 
-      <section className="bg-brand-surface py-24 sm:py-32" aria-labelledby="values-title">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <h2 id="values-title" className="font-display text-[2rem] font-bold leading-[1.1] text-brand-ink sm:text-[2.5rem] lg:text-[3rem]" data-reveal="">
-              What we <span className="marker">stand for</span>.
+      <section className="relative overflow-hidden bg-brand-night py-24 text-white sm:py-32" aria-labelledby="promises-title">
+        <svg className="pointer-events-none absolute -right-24 top-10 hidden h-[34rem] text-white/[0.04] lg:block" viewBox="0 0 200 400" fill="currentColor" aria-hidden="true">
+          <circle cx="60" cy="110" r="52" />
+          <circle cx="140" cy="110" r="52" />
+          <circle cx="60" cy="200" r="52" />
+          <circle cx="140" cy="200" r="52" />
+          <circle cx="60" cy="290" r="52" />
+          <circle cx="140" cy="290" r="52" />
+        </svg>
+        <Container>
+          <div className="max-w-3xl">
+            <h2 id="promises-title" className="font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.5rem] lg:text-[3rem]" data-reveal="">
+              Promises you can <span className="marker marker-on-dark">hold us to</span>.
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-brand-body" data-reveal="">
-              Five values that decide how we treat every customer, every application
-              and every naira.
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70" data-reveal="">
+              Values are easy to print on a wall. These are the commitments that show
+              up in every application we handle.
             </p>
           </div>
-          <ul className="divide-y divide-brand-line border-y border-brand-line">
-            {values.map((v, i) => (
-              <li key={v.name} className="grid gap-2 py-7 sm:grid-cols-[14rem_1fr] sm:gap-8" data-reveal="" style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}>
-                <h3 className="font-display text-2xl font-bold text-brand-purple">{v.name}</h3>
-                <p className="text-lg leading-relaxed text-brand-body">{v.line}</p>
+          <ul className="mt-14 grid gap-5 md:grid-cols-2">
+            {promises.map((p, i) => (
+              <li
+                key={p.title}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-white/[0.06] p-7 ring-1 ring-white/10 transition-colors duration-500 hover:bg-white/[0.09] sm:p-9"
+                data-reveal=""
+                style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
+              >
+                <div>
+                  <h3 className="font-display text-2xl font-bold leading-snug sm:text-[1.75rem]">{p.title}</h3>
+                  <p className="mt-3 max-w-md leading-relaxed text-white/70">{p.body}</p>
+                </div>
+                <p className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-brand-yellow px-4 py-2 text-sm font-bold text-brand-night">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-night" aria-hidden="true" />
+                  {p.proof}
+                </p>
               </li>
             ))}
           </ul>

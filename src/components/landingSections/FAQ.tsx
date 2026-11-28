@@ -40,19 +40,6 @@ const faqGroups: Group[] = [
     ],
   },
   {
-    title: "Savings & investing",
-    items: [
-      {
-        q: "How do I save with Loadstone?",
-        a: "Join one of our savings plans from your account. Plans come with competitive interest and flexible saving and withdrawal.",
-      },
-      {
-        q: "What’s the minimum I can invest?",
-        a: "You can start investing from ₦5,000, depending on the plan you choose.",
-      },
-    ],
-  },
-  {
     title: "Insurance",
     items: [
       {
@@ -129,7 +116,7 @@ export default function FAQSection({ asPageTitle = false }: { asPageTitle?: bool
   const Heading = asPageTitle ? "h1" : "h2";
   const [group, setGroup] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const items = asPageTitle ? faqGroups[group].items : faqGroups[0].items.slice(0, 5).concat(faqGroups[3].items[1]);
+  const items = asPageTitle ? faqGroups[group].items : faqGroups[0].items.slice(0, 5).concat(faqGroups[2].items[1]);
 
   return (
     <section id="faq" className={`bg-brand-surface ${asPageTitle ? "pt-36 pb-24" : "py-24 sm:py-32"}`} aria-labelledby="faq-title">
@@ -143,7 +130,7 @@ export default function FAQSection({ asPageTitle = false }: { asPageTitle?: bool
             )}
           </Heading>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-brand-body" data-reveal="">
-            Straight answers about borrowing, saving and how Loadstone works.
+            Straight answers about borrowing and how Loadstone works.
           </p>
 
           {asPageTitle && (
