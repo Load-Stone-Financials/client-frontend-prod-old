@@ -26,36 +26,35 @@ export default function LegalPageLayout({
 }: LegalPageLayoutProps) {
   return (
     <LandingLayout>
-      <div className="mx-auto max-w-[1150px] px-4 py-16 text-left sm:px-8">
-        <div className="rounded-2xl bg-white p-8 shadow-sm sm:p-10">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-surface">
-                <Icon className="h-6 w-6 text-brand-purple" />
-              </div>
-              <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">{title}</h1>
-            </div>
+      <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-16 sm:pt-40">
+        <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_70%)]" aria-hidden="true" />
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-purple ring-1 ring-brand-line">
+              <Icon className="h-6 w-6" aria-hidden="true" />
+            </span>
             {lastUpdated && (
-              <span className="rounded-full bg-brand-surface px-4 py-1.5 text-xs font-medium text-brand-purple">
-                Last Updated: {lastUpdated}
+              <span className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-brand-body ring-1 ring-brand-line">
+                Last updated {lastUpdated}
               </span>
             )}
           </div>
-          {intro && <p className="mt-6 text-gray-700 leading-relaxed">{intro}</p>}
+          <h1 className="mt-6 font-display text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] text-brand-ink sm:text-[3.25rem]">{title}</h1>
+          {intro && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-brand-body">{intro}</p>}
         </div>
+      </section>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr]">
+      <div className="mx-auto max-w-[1200px] px-5 pb-24 sm:px-8">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr]">
           <nav className="hidden lg:block">
-            <div className="sticky top-28 rounded-2xl bg-white p-5 shadow-sm">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                On this page
-              </p>
+            <div className="sticky top-28 rounded-2xl bg-brand-surface p-5">
+              <p className="mb-3 text-sm font-semibold text-brand-ink">On this page</p>
               <ul className="space-y-1">
                 {toc.map((entry) => (
                   <li key={entry.id}>
                     <a
                       href={`#${entry.id}`}
-                      className="block rounded-lg px-3 py-1.5 text-sm text-gray-600 transition hover:bg-brand-surface hover:text-brand-purple"
+                      className="block rounded-lg px-3 py-1.5 text-sm text-brand-body transition hover:bg-white hover:text-brand-purple"
                     >
                       {entry.label}
                     </a>
@@ -65,7 +64,7 @@ export default function LegalPageLayout({
             </div>
           </nav>
 
-          <details className="rounded-2xl bg-white p-5 shadow-sm lg:hidden">
+          <details className="rounded-2xl bg-brand-surface p-5 lg:hidden">
             <summary className="cursor-pointer text-sm font-semibold text-brand-purple">
               On this page
             </summary>
@@ -80,7 +79,7 @@ export default function LegalPageLayout({
             </ul>
           </details>
 
-          <article className="min-w-0 rounded-2xl bg-white p-8 shadow-sm sm:p-10 [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28">
+          <article className="min-w-0 max-w-[62ch] [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28">
             {children}
           </article>
         </div>

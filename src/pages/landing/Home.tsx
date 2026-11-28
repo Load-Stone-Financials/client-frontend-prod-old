@@ -1,27 +1,36 @@
 import LandingLayout from "../../components/_shared/LandingLayout";
 import FAQ from "../../components/landingSections/FAQ";
-// import GetLoan from "../../components/landingSections/GetLoan";
-import Hero from "../../components/landingSections/Hero";
-import HowItWorks from "../../components/landingSections/HowItWorks";
-// import MarqueeComponent from "../../components/landingSections/MarqueeComponent";
-import Testimonial from "../../components/landingSections/Testimonial";
-import WhatWeDo from "../../components/landingSections/WhatWeDo";
-import Blank from "./Blank";
+import Hero from "../../components/site/home/Hero";
+import TrustStrip from "../../components/site/home/TrustStrip";
+import DayInTheTrade from "../../components/site/home/DayInTheTrade";
+import ProductBento from "../../components/site/home/ProductBento";
+import WhoWeFund from "../../components/site/home/WhoWeFund";
+import HowItWorks from "../../components/site/home/HowItWorks";
+import CtaBand from "../../components/site/CtaBand";
 
 export default function Home() {
   return (
     <LandingLayout>
-      <title> Home - Loadstone Financial</title>
-      <meta name="description" content="Welcome to Loadstone" />
+      <title>Loadstone · Collateral-free financing for Nigeria’s FMCG trade</title>
+      <meta
+        name="description"
+        content="Working capital, LPO financing and invoice discounting for retailers and distributors. Up to ₦10M, no collateral, funds in about six hours."
+      />
       <Hero />
-      {/* <MarqueeComponent /> */}
-      <WhatWeDo />
-      {/* <GetLoan /> */}
-      <Blank height="40px" />
+      <TrustStrip />
+      <DayInTheTrade />
+      <ProductBento />
+      <WhoWeFund />
       <HowItWorks />
-      {/* <Blank height="50px" /> */}
-      <Testimonial />
       <FAQ />
+      <CtaBand
+        title={
+          <>
+            Your next restock is one application away.
+          </>
+        }
+        body="Open your account, complete your business profile and apply from your phone. No collateral, no branch visit."
+      />
     </LandingLayout>
   );
 }

@@ -1,146 +1,119 @@
-import Button from "@/components/ui/Button";
 import LandingLayout from "../../components/_shared/LandingLayout";
 import BaseDirectories from "@/baseDir/baseDirectories";
 import { SIGNUP_LINK } from "@/types/onboarding";
+import PageHero from "@/components/site/PageHero";
+import FeatureSplit from "@/components/site/FeatureSplit";
+import HowItWorks from "@/components/site/home/HowItWorks";
+import CtaBand from "@/components/site/CtaBand";
+import { ButtonLink, Container } from "@/components/site/ui";
+
+const img = (p: string) => `${BaseDirectories.IMAGES_DIR}/landing/${p}`;
+
+const jumps = [
+  { id: "working-capital", label: "Working capital" },
+  { id: "lpo", label: "LPO financing" },
+  { id: "invoice", label: "Invoice discounting" },
+];
 
 export default function Finance() {
   return (
     <LandingLayout>
-      <title>Finance - Loadstone Financial</title>
-      <meta
-        name="description"
-        content="Explore financial solutions with Loadstone Financial"
+      <title>Business loans · Loadstone</title>
+      <meta name="description" content="Up to ₦10M in about six hours, with no collateral: working capital, LPO financing and invoice discounting." />
+
+      <PageHero
+        title={
+          <>
+            Three ways to fund the trade. <span className="text-brand-purple">Zero collateral.</span>
+          </>
+        }
+        intro="Skip the delays and the paperwork. Get up to ₦10M, often in about six hours, for a restock, a purchase order or an invoice your customer hasn’t paid yet."
+        actions={
+          <ButtonLink to={SIGNUP_LINK} arrow>
+            Get funded
+          </ButtonLink>
+        }
+        media={{ src: img("Finance/img1.webp"), alt: "Woman celebrating as she fans out naira notes" }}
       />
-      <section className="">
-        <div
-          className=""
-          style={{
-            backgroundImage: "url('/images/landing/herobg2.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          {" "}
-          <div
-            className="px-2 flex pt-10 text-center justify-between gap-2 md:mx-20"
-            data-aos="fade-right"
-            data-aos-offset="70"
-            data-aos-delay="0"
 
+      <nav aria-label="Jump to a product" className="sticky top-[5.5rem] z-30 -mt-7 mb-0">
+        <Container>
+          <ul className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_12px_30px_-12px_rgb(23_11_54/0.3)] ring-1 ring-brand-line">
+            {jumps.map((j) => (
+              <li key={j.id}>
+                <a href={`#${j.id}`} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-purple-tint hover:text-brand-purple">
+                  {j.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
 
+      <FeatureSplit
+        id="working-capital"
+        title="Working capital for the day-to-day."
+        body={
+          <p>
+            Stock, rent, transport, salaries: the costs don’t wait for sales to come in.
+            Working capital keeps your business running smoothly through the slow days
+            and gives you room to grow on the busy ones.
+          </p>
+        }
+        points={["Restock fast-moving goods before you run out", "Cover operating costs between sales", "No collateral and no long forms"]}
+        action={
+          <ButtonLink to={SIGNUP_LINK} arrow>
+            Apply for working capital
+          </ButtonLink>
+        }
+        media={{ src: img("Finance/onion-man.webp"), alt: "Trader sorting red onions at his market stall" }}
+      />
 
-            data-aos-once="true"
-          >
-            <div className="text-white text-start flex flex-col mt-20 gap-6 ">
-              <h3 className="uppercase text-start text-brand-purple-light">
-                {" "}
-                finance
-              </h3>
-              <h1 className="text-5xl font-bold mb-4 md:max-w-lg">
-                Unlock instant loans for your business
-              </h1>
-              <p className="text-xl md:max-w-md">
-                Skip the delays, collateral and get up to ₦10M in funding in
-                just six hours.
-              </p>
-              <div className="mt-8">
-                <Button route={SIGNUP_LINK} content="Get Loan" classes="secondary-btn btn-sm " />
-              </div>
-            </div>
-            <div className="flex items-center justify-center text-white">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd1.webp`}
-                alt="Fruit seller smiling at her phone, with a No Collateral badge"
-                className="max-w-full md:mt-16"
-              />
-            </div>
-          </div>{" "}
-        </div>
-        <section
-          className="grid  grid-rows-1 px-2  items-center gap-2  md:mx-16"
-          data-aos="fade-up"
-          data-aos-offset="70"
-          data-aos-delay="3"
+      <FeatureSplit
+        id="lpo"
+        tone="surface"
+        reverse
+        title="LPO financing for the order that changes everything."
+        body={
+          <p>
+            A big purchase order is only good news if you can fulfil it. We fund the
+            order so your supplier gets paid, you deliver in full, and bigger buyers
+            learn they can count on you.
+          </p>
+        }
+        points={["Take on larger contracts with confidence", "Your supplier is paid against the purchase order", "Deliver in full and on time"]}
+        action={
+          <ButtonLink to={SIGNUP_LINK} arrow>
+            Fund a purchase order
+          </ButtonLink>
+        }
+        media={{ src: img("Finance/prd2.webp"), alt: "Trader standing in a busy market, with a Fulfil large orders badge" }}
+      />
 
-        >
-          <div
-            className="grid md:grid-cols-2 grid-cols-1 justify-center  text-start items-center gap-8"
-            data-aos="fade-down"
-          >
-            <div className="">
-              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
-                Power your supply chain with our tailored LPO financing
-              </h2>
-              <p className="text-start text-xl mb-6 md:max-w-md">
-                Looking to grow your SME and confidently handle bigger
-                contracts? Our purchase order financing empowers you to do all
-                that and more.
-              </p>
-              <Button route={SIGNUP_LINK}
-                content="Get Funding Now"
-                classes="primary-btn btn-sm !rounded-md"
-              />
-            </div>
-            <div className="flex items-center justify-center text-white">
-              <img loading="lazy" decoding="async"
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd2.webp`}
-                alt="Trader standing in a busy market, with a Fulfil large orders badge"
-                className="max-w-full md:mt-16"
-              />
-            </div>
-          </div>
-          <div
-            className="grid md:grid-cols-2 grid-cols-1 justify-center  text-start items-center gap-8 mt-6"
-            data-aos="fade-up"
-          >
-            <div className="flex items-center justify-center text-white">
-              <img loading="lazy" decoding="async"
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd3.webp`}
-                alt="Shop owner on a phone call, with a Cover operating costs badge"
-                className="max-w-full md:mt-16"
-              />
-            </div>{" "}
-            <div className="">
-              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
-                Leverage working capital for business success
-              </h2>
-              <p className="text-start text-xl mb-6 md:max-w-md">
-                Are you finding it challenging to manage daily expenses or
-                planning to grow your business? Our working capital solutions
-                provide the funding you need to take your business to the next
-                level.
-              </p>
-              <Button route={SIGNUP_LINK}
-                content="Get Funding Now"
-                classes="primary-btn btn-sm !rounded-md"
-              />
-            </div>
-          </div>
-          <div
-            className="grid md:grid-cols-2 grid-cols-1 justify-center  text-start items-center gap-8 my-6"
-            data-aos="fade-down"
-          >
-            <div className="">
-              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
-                Boost your cash flow with our invoice discounting
-              </h2>
-              <p className="text-start text-xl mb-6 md:max-w-md">
-                Waiting on customer payments slowing you down? Get the funds you
-                need to keep cash flowing and your business moving with a few
-                clicks.
-              </p>
-              <Button route={SIGNUP_LINK} content="Get Funding Now" classes="primary-btn btn-sm " />
-            </div>
-            <div className="flex items-center justify-center text-white">
-              <img loading="lazy" decoding="async"
-                src={`${BaseDirectories.IMAGES_DIR}/landing/Finance/prd4.webp`}
-                alt="Two shoppers in a supermarket aisle, with an Improve cash flow badge"
-                className="max-w-full md:mt-16"
-              />
-            </div>
-          </div>
-        </section>
-      </section>
+      <FeatureSplit
+        id="invoice"
+        title="Invoice discounting for when customers pay later."
+        body={
+          <p>
+            You’ve delivered the goods, but your customer pays on credit. Invoice
+            discounting turns that invoice into cash now, so you can keep buying and
+            selling while you wait. It takes a few clicks to apply.
+          </p>
+        }
+        points={["Cash against invoices you’ve already issued", "Keep stock moving while customers pay on terms", "Apply in a few clicks from your phone"]}
+        action={
+          <ButtonLink to={SIGNUP_LINK} arrow>
+            Get paid sooner
+          </ButtonLink>
+        }
+        media={{ src: img("Finance/prd4.webp"), alt: "Two shoppers in a supermarket aisle, with an Improve cash flow badge" }}
+      />
+
+      <HowItWorks />
+      <CtaBand
+        title="Ready when the next order lands."
+        body="Set up your account now, so funding is a few taps away the moment you need it."
+      />
     </LandingLayout>
   );
 }

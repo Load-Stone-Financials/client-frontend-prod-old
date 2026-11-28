@@ -137,6 +137,13 @@ html {
   --color-brand-mist: #eff0f7;
   --color-brand-orange: #f1582e;
   --color-brand-yellow: #eaa942;
+  --color-brand-night: #170b36;
+  --color-brand-night-2: #22114f;
+
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer utilities {
@@ -378,4 +385,225 @@ h3 {
   .ripple {
     display: none;
   }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Public site design system                                           */
+/* ------------------------------------------------------------------ */
+
+.site {
+  font-family: var(--font-body);
+  color: var(--color-brand-ink);
+  text-align: start;
+  background: #fff;
+}
+.site h1,
+.site h2,
+.site h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.site p {
+  text-wrap: pretty;
+}
+
+/* Yellow marker under a key phrase in a heading. */
+.marker {
+  background-image: linear-gradient(
+    transparent 62%,
+    color-mix(in oklab, var(--color-brand-yellow) 55%, transparent) 62%,
+    color-mix(in oklab, var(--color-brand-yellow) 55%, transparent) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 900ms var(--ease-out-expo) 250ms;
+  padding-inline: 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.is-revealed .marker,
+.marker.is-revealed {
+  background-size: 100% 100%;
+}
+.marker-on-dark {
+  background-image: linear-gradient(
+    transparent 62%,
+    color-mix(in oklab, var(--color-brand-orange) 70%, transparent) 62%,
+    color-mix(in oklab, var(--color-brand-orange) 70%, transparent) 92%,
+    transparent 92%
+  );
+}
+
+/* Scroll reveal: content is visible by default; JS opts elements in. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Rotating phrase in the hero headline. */
+.rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: clip;
+}
+.rotator > span {
+  grid-area: 1 / 1;
+  transition:
+    transform 700ms var(--ease-out-expo),
+    opacity 500ms var(--ease-out-expo);
+}
+.rotator > span[data-state="out"] {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.rotator > span[data-state="next"] {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* Floating activity chips around the hero phone. */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow { animation: float-y 6s ease-in-out infinite; }
+.float-slower { animation: float-y 8s ease-in-out infinite; }
+
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ping-soft 2s var(--ease-out-expo) infinite;
+}
+
+/* Trust ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker 40s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+
+/* Range input styled in brand colours */
+.range-brand {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-brand-purple) 0 var(--fill, 50%),
+    var(--color-brand-purple-tint) var(--fill, 50%) 100%
+  );
+  cursor: pointer;
+}
+.range-brand::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 6px solid var(--color-brand-purple);
+  box-shadow: 0 2px 8px rgb(96 47 204 / 0.35);
+}
+.range-brand::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 6px solid var(--color-brand-purple);
+  box-shadow: 0 2px 8px rgb(96 47 204 / 0.35);
+}
+
+/* Outlined footer wordmark; the stroke draws in once it scrolls into view. */
+.wordmark-svg {
+  fill: transparent;
+  stroke: color-mix(in oklab, var(--color-brand-purple-light) 60%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 2600;
+  stroke-dashoffset: 0;
+}
+.reveal-ready footer .wordmark-svg {
+  stroke-dashoffset: 2600;
+  transition: stroke-dashoffset 3.2s var(--ease-out-expo);
+}
+.reveal-ready footer [data-reveal].is-revealed .wordmark-svg {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marker { transition: none; background-size: 100% 100%; }
+  .rotator > span { transition: none; }
+  .float-slow, .float-slower, .ticker-track { animation: none; }
+  .live-dot::after { animation: none; }
+}
+
+.site [id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Soft dotted ground used behind heroes */
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-brand-purple) 16%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Money pulse travelling along a supply-chain link */
+.chain-link { overflow: visible; }
+.chain-pulse {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 7px;
+  width: 7px;
+  border-radius: 9999px;
+  background: var(--color-brand-orange);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand-orange) 25%, transparent);
+  animation: chain-pulse 2.4s var(--ease-out-expo) infinite;
+}
+@keyframes chain-pulse {
+  0% { transform: translateX(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0; }
+}
+
+/* Pulsing location dots on the Africa map */
+@keyframes map-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.map-ping::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-brand-orange);
+  animation: map-ping 2.2s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chain-pulse, .map-ping::before { animation: none; }
 }
