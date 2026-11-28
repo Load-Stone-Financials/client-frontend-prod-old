@@ -33,6 +33,9 @@ const GuarantorDetails = lazy(() => import("@/components/dashboard/guarantor/Gua
 const AddGuarantorForm = lazy(() => import("@/components/dashboard/guarantor/AddGuarantorForm"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const VerifyEmailSuccessful = lazy(() => import("@/pages/auth/VerifyEmailSuccessful"));
+const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
+const SignupPage = lazy(() => import("@/pages/auth/SignupPage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
 
 function RouteFallback() {
   return (
@@ -59,6 +62,10 @@ export default function MainRoutes() {
     <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/verify-email" element={<VerifyEmailSuccessful />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/signup/:step" element={<SignupPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<AboutUs />} />

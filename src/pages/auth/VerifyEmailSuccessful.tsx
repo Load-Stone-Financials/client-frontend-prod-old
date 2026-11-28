@@ -16,7 +16,7 @@ export default function VerifyEmailSuccessful() {
 
   const handleClose = () => {
     setIsOpen(false);
-    navigate({ pathname: "/", search: "?step=phoneVerification" }, { replace: true });
+    navigate("/signup/continue", { replace: true });
   };
 
   if (!isOpen) return null;

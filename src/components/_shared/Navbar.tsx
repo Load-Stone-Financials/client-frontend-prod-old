@@ -1,14 +1,18 @@
-import { Link, NavLink, useLocation, useSearchParams } from "react-router-dom";
-import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useId, useRef, useState } from "react";
 import BaseDirectories from "../../baseDir/baseDirectories";
-import Modal from "../ui/modal/Modal";
-import { SIGNUP_FLOW, type SignupStep } from "@/types/onboarding";
 
-// Auth flows (and the Firebase pieces they need) load only when opened.
-const Login = lazy(() => import("../../pages/auth/Login"));
-const Signup = lazy(() => import("../../pages/auth/Signup"));
-
-const ONBOARDING_STEP_PARAM = "step";
+// Old links (emails, bookmarks) used ?step=<signup step> to open the signup
+// modal. Sign-up and login are pages now, so send those links there.
+const LEGACY_STEP_ROUTES: Record<string, string> = {
+  account: "/signup",
+  password: "/signup",
+  verification: "/signup/verify-email",
+  phoneVerification: "/signup/continue",
+  otpVerification: "/signup/continue",
+  bvnVerification: "/signup/continue",
+  pinSetup: "/signup/continue",
+};
 
 type MenuItem = { label: string; to: string; description: string; icon: keyof typeof icons };
 type Menu = { label: string; items: MenuItem[] } | { label: string; to: string };
@@ -54,15 +58,6 @@ function Glyph({ d, className = "h-5 w-5" }: { d: string; className?: string }) 
     <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <path d={d} />
     </svg>
-  );
-}
-
-function ModalFallback() {
-  return (
-    <div className="flex min-h-48 items-center justify-center" role="status">
-      <span className="h-8 w-8 animate-spin rounded-full border-4 border-brand-purple border-t-transparent" aria-hidden="true" />
-      <span className="sr-only">Loading</span>
-    </div>
   );
 }
 
@@ -129,44 +124,19 @@ function DesktopMenu({ menu, open, onOpen, onClose }: { menu: Extract<Menu, { it
 }
 
 export default function Navbar() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
-  const [initialSignupStep, setInitialSignupStep] = useState<SignupStep | undefined>(undefined);
   const navRef = useRef<HTMLElement>(null);
+  const navigate = useNavigate();
 
-  const openSignup = () => {
-    setInitialSignupStep(undefined);
-    setIsLoginModalOpen(false);
-    setIsSignupModalOpen(true);
-    setMobileOpen(false);
-  };
-  const openLogin = () => {
-    setIsSignupModalOpen(false);
-    setIsLoginModalOpen(true);
-    setMobileOpen(false);
-  };
-  const handleCloseSignup = () => {
-    setIsSignupModalOpen(false);
-    setInitialSignupStep(undefined);
-  };
-
-  // Any public link with ?step=<signup step> opens the signup flow at that step.
   useEffect(() => {
-    const step = searchParams.get(ONBOARDING_STEP_PARAM) as SignupStep | null;
-    if (!step || !SIGNUP_FLOW.includes(step)) return;
-    const id = window.setTimeout(() => {
-      setIsSignupModalOpen(true);
-      setInitialSignupStep(step);
-      setSearchParams({}, { replace: true });
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [searchParams, setSearchParams]);
+    const step = searchParams.get("step");
+    if (step && LEGACY_STEP_ROUTES[step]) navigate(LEGACY_STEP_ROUTES[step], { replace: true });
+  }, [searchParams, navigate]);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -247,23 +217,21 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-1 lg:flex">
-          <button
-            type="button"
-            onClick={openLogin}
+          <Link
+            to="/login"
             className="inline-flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold text-brand-ink transition-colors hover:text-brand-purple"
           >
             Log in
-          </button>
-          <button
-            type="button"
-            onClick={openSignup}
+          </Link>
+          <Link
+            to="/signup"
             className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-purple px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-purple-dark"
           >
             Get started
             <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </button>
+          </Link>
         </div>
 
         <button
@@ -329,26 +297,15 @@ export default function Navbar() {
           )}
         </ul>
         <div className="mt-4 grid gap-2">
-          <button type="button" onClick={openSignup} className="min-h-12 rounded-full bg-brand-purple font-semibold text-white">
+          <Link to="/signup" onClick={() => setMobileOpen(false)} className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-purple font-semibold text-white">
             Get started
-          </button>
-          <button type="button" onClick={openLogin} className="min-h-12 rounded-full font-semibold text-brand-ink ring-1 ring-brand-line">
+          </Link>
+          <Link to="/login" onClick={() => setMobileOpen(false)} className="inline-flex min-h-12 items-center justify-center rounded-full font-semibold text-brand-ink ring-1 ring-brand-line">
             Log in
-          </button>
+          </Link>
         </div>
       </div>
 
-      <Modal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} title="" maxWidth="lg" ariaLabel="Log in">
-        <Suspense fallback={<ModalFallback />}>
-          <Login onSwitchToSignup={openSignup} onClose={() => setIsLoginModalOpen(false)} />
-        </Suspense>
-      </Modal>
-
-      <Modal isOpen={isSignupModalOpen} onClose={handleCloseSignup} title="" maxWidth="lg" ariaLabel="Create an account">
-        <Suspense fallback={<ModalFallback />}>
-          <Signup onSwitchToLogin={openLogin} onClose={handleCloseSignup} initialStep={initialSignupStep} />
-        </Suspense>
-      </Modal>
     </header>
   );
 }
