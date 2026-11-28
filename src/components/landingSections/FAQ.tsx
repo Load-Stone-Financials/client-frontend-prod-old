@@ -62,7 +62,7 @@ const faqGroups: Group[] = [
       },
       {
         q: "Is Loadstone a bank?",
-        a: "No. Loadstone is a licensed financial services provider that operates fully online.",
+        a: "No. Loadstone is a digital financial services company that operates fully online, providing working-capital loans to businesses.",
       },
     ],
   },
