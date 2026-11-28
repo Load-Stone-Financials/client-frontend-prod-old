@@ -17,6 +17,8 @@ import Pin from "@/components/ui/modal/onboarding/Pin";
 import { StoreContext } from "@/mobx_stores/RootStore";
 import { useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
+import { WALLET_ENABLED } from "@/lib/features";
+import { auth } from "@/firebase/Firebase";
 
 function getInitialStepIndex(initialStep: SignupStep | undefined): number {
   if (!initialStep) return 0;
@@ -152,7 +154,26 @@ function SignupComponent({
           )}
           {step === "bvnVerification" && (
             <Bvn
-              onNext={() => goToStep("pinSetup")}
+              onNext={() => {
+                if (WALLET_ENABLED) return goToStep("pinSetup");
+                // No wallet yet, so no transaction PIN: go finish the
+                // lending profile (business, payout account, ID + selfie).
+                // The dashboard needs a verified email, so check it first.
+                void (async () => {
+                  await auth.currentUser?.reload().catch(() => undefined);
+                  onClose();
+                  if (auth.currentUser?.emailVerified) {
+                    window.sessionStorage.setItem("userStatus", "true");
+                    authStore.setIsActiveUser(true);
+                    authStore.notifySuccess("Account created. Let's finish your profile.");
+                    navigate("/dashboard/onboarding", { replace: true });
+                  } else {
+                    authStore.notifySuccess(
+                      "Account created. Verify your email from the link we sent, then log in to finish your profile."
+                    );
+                  }
+                })();
+              }}
               onBack={() => goToStep("otpVerification")}
             />
           )}

@@ -29,9 +29,7 @@ function BvnComponent({ onNext, onBack }: BvnProps) {
 
     if (result && result.error === false) {
       await authStore.checkBvnLivenessStatus();
-      authStore.notifySuccess(
-        "BVN verified. Proceeding to create your PIN."
-      );
+      authStore.notifySuccess("BVN verified.");
       onNext();
       return;
     }
