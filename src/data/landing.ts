@@ -1,3 +1,4 @@
+import { WALLET_ENABLED } from "@/lib/features";
 import {
   mdiAccountDetails,
   mdiAccountGroup,
@@ -101,16 +102,26 @@ export const sideBar = [
     url: "/dashboard/guarantors",
     icon: mdiAccountGroup,
   },
-  {
-    text: "Invest",
-    url: "/dashboard/invest",
-    icon: mdiFinance,
-  },
-  {
-    text: "Wallet",
-    url: "/dashboard/wallet",
-    icon: mdiWallet,
-  },
+  // Savings & investment is hidden for now (it pays from the wallet).
+  ...(WALLET_ENABLED
+    ? [
+        {
+          text: "Invest",
+          url: "/dashboard/invest",
+          icon: mdiFinance,
+        },
+      ]
+    : []),
+  // Wallet is hidden until the VFD wallet goes live (VITE_ENABLE_WALLET).
+  ...(WALLET_ENABLED
+    ? [
+        {
+          text: "Wallet",
+          url: "/dashboard/wallet",
+          icon: mdiWallet,
+        },
+      ]
+    : []),
   {
     text: "Settings",
     url: "/dashboard/settings",

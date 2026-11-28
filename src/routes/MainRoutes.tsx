@@ -5,6 +5,7 @@ import "aos/dist/aos.css";
 import PrivateRoute from "@/components/_shared/PrivateRoute";
 import Spinner from "@/components/ui/Spinner";
 import { authStore } from "@/mobx_stores/RootStore";
+import { WALLET_ENABLED } from "@/lib/features";
 
 // Route-level code splitting: marketing visitors no longer download the
 // dashboard, and dashboard users no longer download every landing page.
@@ -24,6 +25,7 @@ const Dashboard = lazy(() => import("@/components/_shared/Dashboard"));
 const Overview = lazy(() => import("@/pages/dashboard/Overview"));
 const Settings = lazy(() => import("@/pages/dashboard/Settings"));
 const Loans = lazy(() => import("@/pages/dashboard/Loans"));
+const Onboarding = lazy(() => import("@/pages/dashboard/Onboarding"));
 const Wallet = lazy(() => import("@/pages/dashboard/Wallet"));
 const Invest = lazy(() => import("@/pages/dashboard/Invest"));
 const Guarantors = lazy(() => import("@/pages/dashboard/Guarantors"));
@@ -80,12 +82,13 @@ export default function MainRoutes() {
           <Route path="dashboard/" element={<Dashboard />}>
             <Route index element={<Overview />} />
 
+            <Route path="onboarding" element={<Onboarding />} />
             <Route path="loans" element={<Loans />} />
             <Route path="guarantors" element={<Guarantors />} />
             <Route path="guarantors/:id" element={<GuarantorDetails />} />
             <Route path="guarantors/add" element={<AddGuarantorForm />} />
             <Route path="invest" element={<Invest />} />
-            <Route path="wallet" element={<Wallet />} />
+            {WALLET_ENABLED && <Route path="wallet" element={<Wallet />} />}
 
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<NotFound />} />
