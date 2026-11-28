@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable react-hooks/exhaustive-deps */
 import type { FC } from "react";
 import { useContext, useEffect } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -16,10 +15,13 @@ const PrivateRouteComponent: FC<Props> = ({ activeUser }) => {
   const { authStore } = useContext(StoreContext);
   const location = useLocation();
   const navigate = useNavigate();
+  // Read the store here too: this component is an observer, so it re-renders
+  // the moment login marks the session active (the prop can be stale).
+  activeUser = activeUser || authStore.isActiveUser;
 
   useEffect(() => {
     if (!activeUser) {
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
     }
   }, [activeUser, location, navigate]);
 
@@ -29,7 +31,7 @@ const PrivateRouteComponent: FC<Props> = ({ activeUser }) => {
     const handlePopState = (e: PopStateEvent) => {
       e.preventDefault();
       if (!activeUser) {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
       } else {
         window.history.pushState(null, "", window.location.href);
       }
@@ -39,7 +41,7 @@ const PrivateRouteComponent: FC<Props> = ({ activeUser }) => {
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible" && !activeUser) {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
       }
     };
 

@@ -5,7 +5,7 @@ import { formatCurrency } from "@/lib/utils";
 import { lendingStore } from "@/mobx_stores/RootStore";
 import LoanStatusBadge from "@/components/dashboard/loan/LoanStatusBadge";
 import { formatDate } from "@/lib/format";
-import type { LoanDetail, LoanSummary } from "@/types/lending";
+import { REPAYING_STATUSES, type LoanDetail, type LoanPaymentRecord, type LoanSummary } from "@/types/lending";
 import { FormAlert } from "@/components/dashboard/onboarding/fields";
 
 const TIMELINE = [
@@ -18,13 +18,20 @@ const TIMELINE = [
 function reached(loan: LoanSummary, key: (typeof TIMELINE)[number]["key"]) {
   const s = loan.status;
   if (key === "requested") return true;
-  if (key === "approved") return ["pending_disburse", "disbursed", "overdue", "defaulted", "paid", "closed"].includes(s);
-  if (key === "paid_out") return ["disbursed", "overdue", "defaulted", "paid", "closed"].includes(s);
+  if (key === "approved") return ["pending_disburse", "disbursed", "overdue", "unpaid", "defaulted", "paid", "closed"].includes(s);
+  if (key === "paid_out") return ["disbursed", "overdue", "unpaid", "defaulted", "paid", "closed"].includes(s);
   return ["paid", "closed"].includes(s);
 }
 
-export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null }) {
+const CHANNEL_LABEL: Record<LoanPaymentRecord["channel"], string> = {
+  checkout: "Paystack",
+  auto_debit: "Automatic",
+  bank_transfer: "Bank transfer",
+};
+
+export default function LoanDetailsModal({ loan, onRepay }: { loan: LoanSummary | null; onRepay?: (loan: LoanSummary) => void }) {
   const [detail, setDetail] = useState<LoanDetail | null>(null);
+  const [payments, setPayments] = useState<LoanPaymentRecord[] | null>(null);
   const [error, setError] = useState("");
 
   // The parent remounts this component per loan (key={loan.id}), so state
@@ -37,6 +44,9 @@ export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null })
       if (res.ok) setDetail(res.data);
       else setError(res.message);
     });
+    lendingStore.paymentHistory(loan.id).then((res) => {
+      if (!stale) setPayments(res.ok ? res.data : []);
+    });
     return () => {
       stale = true;
     };
@@ -45,6 +55,7 @@ export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null })
   if (!loan) return null;
   const d = detail ?? { ...loan, repayments: [] };
   const outstanding = Math.max(0, (d.totalRepayment ?? 0) - (d.totalPaidBack ?? 0));
+  const canRepay = Boolean(onRepay) && REPAYING_STATUSES.includes(d.status) && outstanding > 0;
 
   return (
     <div className="space-y-6 text-start">
@@ -55,7 +66,18 @@ export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null })
             {d.loanType} · {d.loanTenor} · requested {formatDate(d.createdAt)}
           </p>
         </div>
-        <LoanStatusBadge loan={d} />
+        <div className="flex items-center gap-3">
+          <LoanStatusBadge loan={d} />
+          {canRepay && (
+            <button
+              type="button"
+              onClick={() => onRepay?.(loan)}
+              className="inline-flex h-10 items-center rounded-full bg-brand-purple px-5 text-sm font-semibold text-white hover:bg-brand-purple/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"
+            >
+              Repay
+            </button>
+          )}
+        </div>
       </div>
 
       {error && <FormAlert>{error}</FormAlert>}
@@ -116,6 +138,7 @@ export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null })
                   <th scope="col" className="px-4 py-2 text-start font-medium">Due</th>
                   <th scope="col" className="px-4 py-2 text-end font-medium">Amount</th>
                   <th scope="col" className="px-4 py-2 text-end font-medium">Paid</th>
+                  <th scope="col" className="px-4 py-2 text-end font-medium">Left</th>
                   <th scope="col" className="px-4 py-2 text-start font-medium">Status</th>
                 </tr>
               </thead>
@@ -125,7 +148,8 @@ export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null })
                     <td className="px-4 py-2 text-gray-800">{formatDate(r.dueDate)}</td>
                     <td className="px-4 py-2 text-end text-gray-900">{formatCurrency(r.amount)}</td>
                     <td className="px-4 py-2 text-end text-gray-700">{formatCurrency(r.paid)}</td>
-                    <td className="px-4 py-2 capitalize text-gray-700">{r.status === "new" ? "upcoming" : r.status}</td>
+                    <td className="px-4 py-2 text-end text-gray-700">{formatCurrency(r.remaining ?? Math.max(0, r.amount - r.paid))}</td>
+                    <td className="px-4 py-2 capitalize text-gray-700">{r.status === "new" ? "upcoming" : r.status === "partial" ? "part paid" : r.status}</td>
                   </tr>
                 ))}
               </tbody>
@@ -135,6 +159,37 @@ export default function LoanDetailsModal({ loan }: { loan: LoanSummary | null })
           <p className="text-sm text-gray-500">Your schedule appears here once the loan is paid out.</p>
         )}
       </section>
+
+      {payments && payments.length > 0 && (
+        <section aria-labelledby="payments-heading">
+          <h3 id="payments-heading" className="mb-2 font-semibold text-gray-900">
+            Payments
+          </h3>
+          <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
+            {payments.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                <div className="min-w-0">
+                  <p className="font-medium text-gray-900">
+                    {CHANNEL_LABEL[p.channel]}
+                    {p.payerDetail && <span className="font-normal text-gray-500"> · {p.payerDetail}</span>}
+                  </p>
+                  <p className="text-xs text-gray-500">{formatDate(p.paidAt ?? p.createdAt)}</p>
+                </div>
+                <div className="text-end">
+                  <p className="font-semibold tabular-nums text-gray-900">{formatCurrency(p.amount)}</p>
+                  <p
+                    className={`text-xs font-medium ${
+                      p.status === "success" ? "text-green-700" : p.status === "failed" ? "text-red-700" : "text-yellow-700"
+                    }`}
+                  >
+                    {p.status === "success" ? "Received" : p.status === "failed" ? "Failed" : "Processing"}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

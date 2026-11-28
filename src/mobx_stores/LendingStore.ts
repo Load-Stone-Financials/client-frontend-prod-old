@@ -8,9 +8,14 @@ import type {
   LoanConfig,
   LoanDetail,
   LoanQuote,
+  LoanPaymentRecord,
   LoanSummary,
   OnboardingStatus,
+  RepaymentOption,
+  RepaymentSummary,
   ResolvedAccount,
+  SavedCard,
+  VirtualAccount,
 } from "@/types/lending";
 
 type Result<T> = { ok: true; data: T; message?: string } | { ok: false; message: string };
@@ -188,9 +193,51 @@ export class LendingStore {
     return run<LoanDetail>(() => api.get(`/loan-applications/${id}`), "Could not load this loan.");
   }
 
+  // ------------------------------------------------------------ repayments
+
+  repaymentSummary(loanId: string) {
+    return run<RepaymentSummary>(() => api.get(`/repayments/loans/${loanId}`), "Could not load your repayment details.");
+  }
+
+  /** Starts a Paystack checkout and returns the page to send the borrower to. */
+  startCheckout(loanId: string, option: RepaymentOption, amount?: number) {
+    return run<{ reference: string; amount: number; authorizationUrl: string }>(
+      () => api.post(`/repayments/loans/${loanId}/checkout`, { option, amount }),
+      "Could not start the payment.",
+    );
+  }
+
+  verifyPayment(reference: string) {
+    return run<LoanPaymentRecord>(() => api.get(`/repayments/verify/${encodeURIComponent(reference)}`), "Could not confirm this payment.");
+  }
+
+  paymentHistory(loanId?: string) {
+    return run<LoanPaymentRecord[]>(() => api.get("/repayments/history", { params: { loanId } }));
+  }
+
+  paymentMethods() {
+    return run<{ autoDebit: boolean; cards: SavedCard[]; virtualAccount: VirtualAccount }>(() => api.get("/repayments/methods"));
+  }
+
+  setAutoDebit(enabled: boolean) {
+    return run<{ autoDebit: boolean }>(() => api.patch("/repayments/auto-debit", { enabled }), "Could not update automatic repayments.");
+  }
+
+  removeCard(id: string) {
+    return run(() => api.delete(`/repayments/cards/${id}`), "Could not remove this card.");
+  }
+
+  virtualAccount() {
+    return run<VirtualAccount>(() => api.get("/repayments/virtual-account"));
+  }
+
+  requestVirtualAccount() {
+    return run<VirtualAccount>(() => api.post("/repayments/virtual-account"), "Could not create your repayment account.");
+  }
+
   /** The loan currently in progress, if any (only one is allowed at a time). */
   get openLoan(): LoanSummary | undefined {
-    return this.loans.find((l) => ["new", "pending_disburse", "disbursed", "overdue", "defaulted"].includes(l.status));
+    return this.loans.find((l) => ["new", "pending_disburse", "disbursed", "overdue", "unpaid", "defaulted"].includes(l.status));
   }
 
   reset() {

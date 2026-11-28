@@ -12,7 +12,7 @@ import { FormAlert } from "../onboarding/fields";
 
 const TABS = [
   { label: "All", match: () => true },
-  { label: "In progress", match: (l: LoanSummary) => ["new", "pending_disburse", "disbursed", "overdue", "defaulted"].includes(l.status) },
+  { label: "In progress", match: (l: LoanSummary) => ["new", "pending_disburse", "disbursed", "overdue", "unpaid", "defaulted"].includes(l.status) },
   { label: "Repaid", match: (l: LoanSummary) => ["paid", "closed"].includes(l.status) },
   { label: "Declined", match: (l: LoanSummary) => l.status === "rejected" },
 ];
@@ -25,9 +25,10 @@ type Props = {
   canRequest: boolean;
   onRequest: () => void;
   onRetry: () => void;
+  onRepay: (loan: LoanSummary) => void;
 };
 
-export default function LoanTable({ loans, loading, error, search, canRequest, onRequest, onRetry }: Props) {
+export default function LoanTable({ loans, loading, error, search, canRequest, onRequest, onRetry, onRepay }: Props) {
   const [activeTab, setActiveTab] = useState(0);
   const [selected, setSelected] = useState<LoanSummary | null>(null);
 
@@ -102,7 +103,14 @@ export default function LoanTable({ loans, loading, error, search, canRequest, o
         useBackgroundImage={false}
         className="bg-brand-surface"
       >
-        <LoanDetailsModal key={selected?.id ?? "none"} loan={selected} />
+        <LoanDetailsModal
+          key={selected?.id ?? "none"}
+          loan={selected}
+          onRepay={(loan) => {
+            setSelected(null);
+            onRepay(loan);
+          }}
+        />
       </Modal>
     </div>
   );

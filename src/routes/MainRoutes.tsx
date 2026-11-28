@@ -25,6 +25,7 @@ const Dashboard = lazy(() => import("@/components/_shared/Dashboard"));
 const Overview = lazy(() => import("@/pages/dashboard/Overview"));
 const Settings = lazy(() => import("@/pages/dashboard/Settings"));
 const Loans = lazy(() => import("@/pages/dashboard/Loans"));
+const RepaymentCallback = lazy(() => import("@/pages/dashboard/RepaymentCallback"));
 const Onboarding = lazy(() => import("@/pages/dashboard/Onboarding"));
 const Wallet = lazy(() => import("@/pages/dashboard/Wallet"));
 const Invest = lazy(() => import("@/pages/dashboard/Invest"));
@@ -33,6 +34,9 @@ const GuarantorDetails = lazy(() => import("@/components/dashboard/guarantor/Gua
 const AddGuarantorForm = lazy(() => import("@/components/dashboard/guarantor/AddGuarantorForm"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const VerifyEmailSuccessful = lazy(() => import("@/pages/auth/VerifyEmailSuccessful"));
+const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
+const SignupPage = lazy(() => import("@/pages/auth/SignupPage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
 
 function RouteFallback() {
   return (
@@ -59,6 +63,10 @@ export default function MainRoutes() {
     <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/verify-email" element={<VerifyEmailSuccessful />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/signup/:step" element={<SignupPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<AboutUs />} />
@@ -84,6 +92,7 @@ export default function MainRoutes() {
 
             <Route path="onboarding" element={<Onboarding />} />
             <Route path="loans" element={<Loans />} />
+            <Route path="loans/repay/callback" element={<RepaymentCallback />} />
             <Route path="guarantors" element={<Guarantors />} />
             <Route path="guarantors/:id" element={<GuarantorDetails />} />
             <Route path="guarantors/add" element={<AddGuarantorForm />} />
