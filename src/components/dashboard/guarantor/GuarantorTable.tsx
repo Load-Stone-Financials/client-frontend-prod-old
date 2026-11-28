@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import DeleteGuarantorModal from "./DeleteGuarantorModal";
 import SuccessModal from "./SuccessModal";
 import type { Guarantor } from "@/types/guarantor";
+import { devSample } from "@/lib/utils";
 
 // Mock data - replace with actual data from your API
 const mockGuarantors: Guarantor[] = [
@@ -46,7 +47,7 @@ const mockGuarantors: Guarantor[] = [
 ];
 
 export default function GuarantorTable() {
-  const [guarantors, setGuarantors] = useState<Guarantor[]>(mockGuarantors);
+  const [guarantors, setGuarantors] = useState<Guarantor[]>(() => devSample(mockGuarantors));
   const [selectedGuarantor, setSelectedGuarantor] = useState<Guarantor | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);

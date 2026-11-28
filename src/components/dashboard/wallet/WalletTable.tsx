@@ -1,6 +1,7 @@
 import type { WalletTransaction } from "@/types/wallet";
 import { DataTable } from "../table/DataTable";
 import { walletColumns } from "@/features/walletColumn";
+import { devSample } from "@/lib/utils";
 
 // Mock data - replace with actual data from your API
 const mockTransactions: WalletTransaction[] = [
@@ -45,7 +46,7 @@ export default function WalletTable() {
   return (
     <div className="py-4 text-start">
 
-      <DataTable data={mockTransactions} columns={walletColumns} pageSize={10} />
+      <DataTable data={devSample(mockTransactions)} columns={walletColumns} pageSize={10} />
     </div>
   );
 }

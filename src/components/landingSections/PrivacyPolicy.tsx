@@ -194,7 +194,7 @@ export default function PrivacyPolicy() {
         <div className="mt-3 flex flex-wrap gap-2">
           {["Google", "Microsoft", "Systemspecs", "CreditClan", "Paystack", "Flutterwave", "Nigerian Interbank Settlement System (NIBSS)"].map(
             (name) => (
-              <span key={name} className="rounded-full bg-[#F5EFF7] px-3 py-1 text-sm text-gray-700">
+              <span key={name} className="rounded-full bg-brand-surface px-3 py-1 text-sm text-gray-700">
                 {name}
               </span>
             )

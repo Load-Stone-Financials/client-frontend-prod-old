@@ -11,8 +11,9 @@ export default function SearchInput() {
         size={1}
       />
       <Input
-        className="bg-[#EFF0F7] pl-10 focus:outline-none text-brand-purple-light"
+        className="bg-brand-mist pl-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple text-brand-purple"
         placeholder="Search"
+        aria-label="Search"
       />
     </div>
   );

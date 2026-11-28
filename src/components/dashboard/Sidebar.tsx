@@ -9,13 +9,13 @@ const Sidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
     <aside className="flex flex-col  h-full mx-4 justify-between ">
       <div className="">
         <div className="">
-          <img src={`${BaseDirectories.LOGOS_DIR}/brand.png`} alt="Loadstone" />
+          <img loading="lazy" decoding="async" src={`${BaseDirectories.LOGOS_DIR}/brand.png`} alt="Loadstone" />
         </div>
         <div className="mt-2">
           {" "}
           <div className="mb-4">
             <small className="block text-start">Personal referral code:</small>
-            <span className="bg-[#F3E8FF] text-brand-purple h-10 px-4 flex justify-between rounded-md items-center">
+            <span className="bg-brand-purple-tint text-brand-purple h-10 px-4 flex justify-between rounded-md items-center">
               <span className=" font-bold">CYMKRGB</span>
               <Icon path={mdiContentCopy} className="size-4" />
             </span>

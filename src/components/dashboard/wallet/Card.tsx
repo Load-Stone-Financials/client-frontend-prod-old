@@ -63,8 +63,9 @@ export default function Card() {
     <>
       <div className="grid md:grid-cols-2 grid-cols-1 gap-6 my-4 rounded-2xl">
         {content.map((service, index) => (
-          <span
-            className="bg-white flex items-center gap-2 order-2 p-2 py-4 shadow-2xl rounded-lg hover:bg-gray-100 cursor-pointer justify-between"
+          <button
+            type="button"
+            className="bg-white flex items-center gap-2 order-2 p-2 py-4 shadow-2xl rounded-lg hover:bg-gray-100 w-full text-start justify-between"
             key={index}
             onClick={() => handleCardClick(service.title)}
           >
@@ -74,7 +75,7 @@ export default function Card() {
                 size={1}
                 className="text-brand-purple"
               />
-              <h4 className="">{service.title}</h4>
+              <span>{service.title}</span>
             </span>
             {service.Icon2 && (
               <Icon
@@ -83,7 +84,7 @@ export default function Card() {
                 className="text-brand-purple text-end"
               />
             )}
-          </span>
+          </button>
         ))}
       </div>
 

@@ -38,3 +38,6 @@ export interface LoginFormData {
 }
 
 export type AuthOption = "password" | "passkey";
+
+/** Link that opens the signup modal from any public page (handled in Navbar). */
+export const SIGNUP_LINK = "?step=account";

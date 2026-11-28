@@ -13,9 +13,9 @@ export default function Blog() {
         <section className="w-full h-[280px]  bg-blog text-white font-inter text-center overflow-hidden px-4">
 
           <div className="flex flex-col items-center justify-center text-center h-full">
-            <h2 className="text-xl md:text-[70px] font-bold md:w-full">
+            <h1 className="text-4xl md:text-[70px] font-bold md:w-full">
               Blog
-            </h2>
+            </h1>
           </div>
         </section>
 
@@ -51,7 +51,7 @@ export default function Blog() {
           </div>
 
           <div className="flex  mx-auto justify-center items-center  rounded-md mb-4">
-            <img src={`${BaseDirectories.BLOG_MAIN_DIR}/IMAGE.png`} alt="Speed" />
+            <img src={`${BaseDirectories.BLOG_MAIN_DIR}/IMAGE.webp`} alt="Hands counting banknotes" />
           </div>
 
 
@@ -64,7 +64,7 @@ export default function Blog() {
               {/* AUTHOR CARD */}
               <div className="flex pt-4 items-start gap-4">
                 <div>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={`${BaseDirectories.BLOG_MAIN_DIR}/Author.png`}
                     alt="Author"
                     className=" rounded-full object-cover"
@@ -74,25 +74,25 @@ export default function Blog() {
                 <div className="flex flex-col items-start space-y-1 mt-1">
                   <h3 className="text-lg font-semibold text-gray-900">Kehinde Stephen</h3>
                   <p className="  text-black">Creative Writer</p>
-                  <p className="text-black">Loanstone</p>
+                  <p className="text-black">Loadstone</p>
                 </div>
               </div>
 
               {/* TABLE OF CONTENTS */}
 
               <div className="flex flex-col items-start">
-                <h4 className="text-lg font-semibold text-[#612FCC] mb-3">On This Page</h4>
+                <h4 className="text-lg font-semibold text-brand-purple mb-3">On This Page</h4>
 
                 <ul className="space-y-3">
-                  <li className="flex items-center gap-2 text-gray-700 hover:text-[#612FCC] cursor-pointer">
+                  <li className="flex items-center gap-2 text-gray-700 hover:text-brand-purple cursor-pointer">
                     <span className="text-sm">›</span>
                     <span>How to mint coins</span>
                   </li>
-                  <li className="flex items-center gap-2 text-gray-700 hover:text-[#612FCC] cursor-pointer">
+                  <li className="flex items-center gap-2 text-gray-700 hover:text-brand-purple cursor-pointer">
                     <span className="text-sm">›</span>
                     <span>How to mint coins</span>
                   </li>
-                  <li className="flex items-center gap-2 text-gray-700 hover:text-[#612FCC] cursor-pointer">
+                  <li className="flex items-center gap-2 text-gray-700 hover:text-brand-purple cursor-pointer">
                     <span className="text-sm">›</span>
                     <span>How to mint coins</span>
                   </li>
@@ -166,7 +166,7 @@ export default function Blog() {
 
                     {/* LIKE */}
                     <button className="flex items-center gap-2 hover:text-black active:scale-90 transition-transform duration-150">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={`${BaseDirectories.ICONS_DIR}/LIKE.png`}
                         alt="Loadstone Logo"
                         className="h-auto w-auto"
@@ -175,7 +175,7 @@ export default function Blog() {
 
                     {/* COMMENT */}
                     <button className="flex items-center gap-2 hover:text-black active:scale-90 transition-transform duration-150">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={`${BaseDirectories.ICONS_DIR}/Comment.png`}
                         alt="Loadstone Logo"
                         className="h-auto w-auto"
@@ -185,7 +185,7 @@ export default function Blog() {
 
                     {/* SHARE */}
                     <button className="flex items-center gap-2 hover:text-black">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={`${BaseDirectories.ICONS_DIR}/bi_share.png`}
                         alt="Loadstone Logo"
                         className="h-auto w-auto"
@@ -211,7 +211,7 @@ export default function Blog() {
 
               {/* CARD 1 */}
               <div className=" md:h-[594px] space-y-3 ">
-                <img src={`${BaseDirectories.BLOG_MAIN_DIR}/wallstreet.png`} alt="Speed" />
+                <img loading="lazy" decoding="async" src={`${BaseDirectories.BLOG_MAIN_DIR}/wallstreet.webp`} alt="Wall Street sign" />
                 <div className="pl-5">
                   <div className="flex  items-center gap-3 text-sm text-gray-600">
                     <span className="font-semibold">Finance</span>
@@ -235,7 +235,7 @@ export default function Blog() {
 
               {/* CARD 2 */}
               <div className="md:h-[594px] space-y-3 ">
-                <img src={`${BaseDirectories.BLOG_MAIN_DIR}/Crypto.png`} alt="Speed" />
+                <img loading="lazy" decoding="async" src={`${BaseDirectories.BLOG_MAIN_DIR}/Crypto.webp`} alt="Rocket illustration with the Ethereum logo" />
                 <div className="pl-5">
                   <div className="flex  items-center gap-3 text-sm text-gray-600">
                     <span className="font-semibold">Finance</span>
@@ -259,7 +259,7 @@ export default function Blog() {
 
               {/* CARD 3 */}
               <div className="md:h-[594px] space-y-3 ">
-                <img src={`${BaseDirectories.BLOG_MAIN_DIR}/wallstreet2.png`} alt="Speed" />
+                <img loading="lazy" decoding="async" src={`${BaseDirectories.BLOG_MAIN_DIR}/wallstreet2.webp`} alt="Wall Street sign" />
                 <div className="pl-5">
                   <div className="flex  items-center gap-3 text-sm text-gray-600">
                     <span className="font-semibold">Finance</span>

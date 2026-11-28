@@ -67,7 +67,7 @@ function PhoneNoComponent({
   return (
     <div className="flex flex-col items-center">
       <div className="flex flex-col items-center mb-6 md:mt-12">
-        <img
+        <img loading="lazy" decoding="async"
           src={`${BaseDirectories.ICONS_DIR}/mail2.png`}
           alt="Email verified"
         />

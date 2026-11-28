@@ -3,15 +3,15 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 
 const faqs = [
   {
-    q: "What is Loanstone?",
-    a: "Loanstone is a digital financial platform that provides accessible loans and investment opportunities.",
+    q: "What is Loadstone?",
+    a: "Loadstone is a digital financial platform that provides accessible loans and investment opportunities.",
   },
   {
-    q: "What are the benefits of using Loanstone?",
+    q: "What are the benefits of using Loadstone?",
     a: "You get fast loan processing, flexible repayment, and secure investment options.",
   },
   {
-    q: "How do I qualify for a Loanstone loan?",
+    q: "How do I qualify for a Loadstone loan?",
     a: "You can qualify by meeting our basic requirements: valid ID, business verification, and good credit behavior.",
   },
   {
@@ -23,7 +23,7 @@ const faqs = [
     a: "Late payments may attract penalties. Contact support early for repayment restructuring options.",
   },
   {
-    q: "How does Insurance work on Loanstone?",
+    q: "How does Insurance work on Loadstone?",
     a: "Insurance protects your business, ensuring your loan obligations are covered in unexpected situations.",
   },
   {
@@ -31,7 +31,7 @@ const faqs = [
     a: "We offer multiple tiers of insurance depending on business size and loan type.",
   },
   {
-    q: "How do I Save on Loanstone?",
+    q: "How do I Save on Loadstone?",
     a: "You can save by joining our savings plans with competitive interest rates.",
   },
   {
@@ -39,12 +39,13 @@ const faqs = [
     a: "You can start investing with as little as ₦5,000 depending on the plan selected.",
   },
   {
-    q: "Is Loanstone a Bank?",
-    a: "No, Loanstone is a licensed financial services provider but operates digitally.",
+    q: "Is Loadstone a Bank?",
+    a: "No, Loadstone is a licensed financial services provider but operates digitally.",
   },
 ];
 
-export default function FAQSection() {
+export default function FAQSection({ asPageTitle = false }: { asPageTitle?: boolean }) {
+  const Heading = asPageTitle ? "h1" : "h2";
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -57,16 +58,16 @@ export default function FAQSection() {
         <div
           className="md:col-span-1 text-center"
           data-aos="fade-up"
-          data-aos-duration="1000"
+
         >
-          <h2 className="md:text-5xl font-bold text-purple-700 leading-tight mb-4">
-            Frequently Ask Questions
-          </h2>
+          <Heading className="text-4xl md:text-5xl font-bold text-brand-purple leading-tight mb-4">
+            Frequently Asked Questions
+          </Heading>
         </div>
         <div
           className="md:col-span-2 space-y-4  "
           data-aos="fade-left"
-          data-aos-duration="1000"
+
         >
           {" "}
           {faqs.map((item, index) => (
@@ -74,7 +75,7 @@ export default function FAQSection() {
               <div className="border-b border-gray-300 mb-6" />
               <div
                 key={index}
-                className="relative bg-purple-100 rounded-3xl px-6 py-5"
+                className="relative bg-brand-purple-tint rounded-3xl px-6 py-5"
               >
                 <button
                   className="w-full font-semibold flex justify-between items-center text-left text-gray-900"
@@ -85,7 +86,7 @@ export default function FAQSection() {
                   <span>{item.q}</span>
                   <div className="absolute -top-4 -right-1 w-12 h-10 bg-white rounded-lg "></div>
                   <ChevronDown
-                    className={`text-purple-700 transition-transform duration-300 absolute right-4 top-2 -translate-y-1/2 ${
+                    className={`text-brand-purple transition-transform duration-300 absolute right-4 top-2 -translate-y-1/2 ${
                       openIndex === index ? "rotate-180" : ""
                     }`}
                     size={18}
@@ -106,7 +107,7 @@ export default function FAQSection() {
           ))}
           <div className="mt-14 text-sm text-gray-600">
             <p>Have more questions?</p>
-            <button className="mt-2 inline-flex items-center gap-1 text-purple-600 font-medium hover:underline">
+            <button className="mt-2 inline-flex items-center gap-1 text-brand-purple font-medium hover:underline">
               Chat with us{" "}
               <ChevronRight
                 className="border-2 rounded-full border-brand-purple-light"
@@ -122,20 +123,20 @@ export default function FAQSection() {
 
 // <div id="faq" className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 py-16 px-6">
 //   {/* left */}
-//   <div className="md:col-span-1 text-start" data-aos="fade-up" data-aos-duration="1000">
-//     <h2 className="text-4xl font-bold text-purple-700 leading-tight">
+//   <div className="md:col-span-1 text-start" data-aos="fade-up">
+//     <h2 className="text-4xl font-bold text-brand-purple leading-tight">
 //       Frequently Ask Questions
 //     </h2>
 //     <div className="mt-14 text-sm text-gray-600">
 //       <p>Have more questions?</p>
-//       <button className="mt-2 inline-flex items-center gap-1 text-purple-600 font-medium hover:underline">
+//       <button className="mt-2 inline-flex items-center gap-1 text-brand-purple font-medium hover:underline">
 //         Chat with us <ChevronRight className="border-2 rounded-full border-brand-purple-light" size={16} />
 //       </button>
 //     </div>
 //   </div>
 
 //   {/* rigght faq list */}
-//   <div className="md:col-span-2 space-y-4" data-aos="fade-left" data-aos-duration="1000">
+//   <div className="md:col-span-2 space-y-4" data-aos="fade-left">
 //     {faqs.map((item, index) => (
 //       <div key={index} className="border-b border-gray-300 pb-3">
 //         <button

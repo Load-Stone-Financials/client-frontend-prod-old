@@ -12,6 +12,7 @@ import InvestmentAmountModal from "@/components/ui/modal/invest/InvestmentAmount
 import InvestmentConfirmationModal from "@/components/ui/modal/invest/InvestmentConfirmationModal";
 import InvestmentPaymentModal from "@/components/ui/modal/invest/InvestmentPaymentModal";
 import InvestmentSuccessModal from "@/components/ui/modal/invest/InvestmentSuccessModal";
+import { devValue } from "@/lib/utils";
 
 const InvestMainSkeleton = () => (
   <div className="bg-white shadow-2xl">
@@ -140,7 +141,7 @@ export default function InvestMain() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 px-4 sm:px-6 py-4">
             <StatCard
               title="Lend"
-              value="₦5,000,000.00"
+              value={devValue("₦5,000,000.00", "—")}
               titleSize="lg"
               variant="one"
               action={

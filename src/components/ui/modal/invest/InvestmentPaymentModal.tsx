@@ -40,7 +40,7 @@ export default function InvestmentPaymentModal({
       icon: mdiWallet,
       title: "Pay with Wallet",
       description: "Use your wallet balance",
-      color: "bg-purple-100 text-purple-600",
+      color: "bg-brand-purple-tint text-brand-purple",
     },
     {
       id: "card",
@@ -92,7 +92,7 @@ export default function InvestmentPaymentModal({
                   disabled={isProcessing}
                   className={`w-full p-4 border-2 rounded-lg text-left transition-all ${
                     selectedPaymentMethod === method.id
-                      ? "border-brand-purple bg-purple-50"
+                      ? "border-brand-purple bg-brand-purple-tint/60"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -129,27 +129,27 @@ export default function InvestmentPaymentModal({
         
           <div>
             <h3 className="font-semibold text-gray-900 mb-4">Payment Summary</h3>
-            <div className="bg-purple-50 rounded-lg p-4">
+            <div className="bg-brand-purple-tint/60 rounded-lg p-4">
               <div className="space-y-3">
-                <div className="flex justify-between pb-3 border-b border-purple-200">
+                <div className="flex justify-between pb-3 border-b border-brand-purple/20">
                   <span className="text-gray-600">Investment Type:</span>
                   <span className="font-semibold text-gray-900 capitalize">
                     {investmentType}
                   </span>
                 </div>
-                <div className="flex justify-between pb-3 border-b border-purple-200">
+                <div className="flex justify-between pb-3 border-b border-brand-purple/20">
                   <span className="text-gray-600">Wallet ID:</span>
                   <span className="font-semibold text-gray-900">
                     {walletId}
                   </span>
                 </div>
-                <div className="flex justify-between pb-3 border-b border-purple-200">
+                <div className="flex justify-between pb-3 border-b border-brand-purple/20">
                   <span className="text-gray-600">Investment Amount:</span>
                   <span className="font-semibold text-gray-900">
                     {formatAmount(amount)}
                   </span>
                 </div>
-                <div className="flex justify-between pb-3 border-b border-purple-200">
+                <div className="flex justify-between pb-3 border-b border-brand-purple/20">
                   <span className="text-gray-600">Transaction Fee:</span>
                   <span className="font-semibold text-gray-900">
                     {formatAmount(transactionFee)}
@@ -185,7 +185,7 @@ export default function InvestmentPaymentModal({
         </div>
 
         {isProcessing && (
-          <div className="mt-4 p-3 bg-purple-50 rounded-lg">
+          <div className="mt-4 p-3 bg-brand-purple-tint/60 rounded-lg">
             <div className="flex items-center gap-3">
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-brand-purple"></div>
               <p className="text-sm text-gray-700">

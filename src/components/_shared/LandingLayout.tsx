@@ -12,7 +12,7 @@ export default function LandingLayout({ children }: LandingLayoutProps) {
   return (
     <>
       <Navbar />
-      <main className="bg-[#F5EFF7] ">{children}</main>
+      <main className="bg-brand-surface ">{children}</main>
       <Footer />
       <CookieConsentBanner />
     </>

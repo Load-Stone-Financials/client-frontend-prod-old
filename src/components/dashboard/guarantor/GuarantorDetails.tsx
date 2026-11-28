@@ -4,6 +4,7 @@ import { StatusBadge } from "../table/StatusBadge";
 import Icon from "@mdi/react";
 import { mdiArrowLeft, mdiAccountCircle } from "@mdi/js";
 import type { Guarantor } from "@/types/guarantor";
+import { devSample } from "@/lib/utils";
 
 
 // Mock data - in a real app, fetch this based on the ID
@@ -70,7 +71,7 @@ export default function GuarantorDetails() {
   const navigate = useNavigate();
 
   // Find the guarantor by ID
-  const guarantor = mockGuarantors.find((g) => g.id === id);
+  const guarantor = devSample(mockGuarantors).find((g) => g.id === id);
 
   if (!guarantor) {
     return (
@@ -115,7 +116,7 @@ export default function GuarantorDetails() {
       <div className="p-6">
         {/* Profile Section */}
         <div className="flex items-center gap-4 mb-8 pb-6 border-b border-gray-200">
-          <div className="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center">
+          <div className="w-20 h-20 rounded-full bg-brand-purple-tint flex items-center justify-center">
             <Icon
               path={mdiAccountCircle}
               size={3}

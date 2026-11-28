@@ -1,11 +1,12 @@
 import { mdiEye, mdiEyeOff } from "@mdi/js";
 import Icon from "@mdi/react";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const variantStyles = {
   one: {
     base: "bg-white text-gray-900",
-    before: "before:bg-[#EDE9FE]",
+    before: "before:bg-brand-purple-tint",
     position: "before:translate-y-1/2 before:-translate-y-1/4",
   },
   two: {
@@ -81,14 +82,17 @@ export default function StatCard({
             </h4>
           </div>
           <button
+            type="button"
             onClick={toggleVisibility}
-            className="opacity-70 hover:opacity-100 transition-opacity"
+            aria-label={isVisible ? `Hide ${title}` : `Show ${title}`}
+            aria-pressed={!isVisible}
+            className="-m-2 inline-flex h-11 w-11 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100"
           >
-            <Icon path={isVisible ? mdiEyeOff : mdiEye} size={1} />
+            <Icon path={isVisible ? mdiEyeOff : mdiEye} size={1} aria-hidden="true" />
           </button>
         </div>
 
-        <p className="text-2xl font-extrabold mb-4">
+        <p className="text-2xl font-extrabold mb-4 tabular-nums">
           {isVisible ? value : "••••••"}
         </p>
         <div className="flex justify-between items-center">
@@ -96,10 +100,18 @@ export default function StatCard({
           <div className="flex flex-col space-y-1 items-end">
             {title2 && <span className="text-gray-600 font-semibold">{title2}</span>}
             <div className="flex items-center gap-2">
-              {value2 && <span className="">{value2}</span>}
-              {icon2 && (
-                <button className="opacity-70 hover:opacity-100 transition-opacity">
-                  <Icon path={icon2} size={0.8} className="text-brand-purple" />
+              {value2 && <span className="tabular-nums">{value2}</span>}
+              {icon2 && value2 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText(value2);
+                    toast.success("Account number copied");
+                  }}
+                  aria-label={`Copy ${title2 ?? "value"} ${value2}`}
+                  className="-m-2 inline-flex h-11 w-11 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100"
+                >
+                  <Icon path={icon2} size={0.8} className="text-brand-purple" aria-hidden="true" />
                 </button>
               )}
             </div>

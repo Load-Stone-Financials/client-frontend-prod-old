@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import BaseDirectories from "@/baseDir/baseDirectories";
 import type { Savings } from "@/types/invest";
 import { savingsColumns } from "@/features/savingsColumns";
+import { devSample } from "@/lib/utils";
 
 // Mock data - replace with actual data from your API
 const mockSavings: Savings[] = [
@@ -34,7 +35,7 @@ const mockSavings: Savings[] = [
 ];
 
 export default function SavingsTable() {
-  const [savings] = useState<Savings[]>(mockSavings);
+  const [savings] = useState<Savings[]>(() => devSample(mockSavings));
 
   const handleViewSavings = (saving: Savings) => {
     console.log("View savings:", saving);

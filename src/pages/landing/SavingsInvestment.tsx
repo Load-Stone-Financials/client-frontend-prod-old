@@ -1,6 +1,7 @@
 import Button from "@/components/ui/Button";
 import LandingLayout from "../../components/_shared/LandingLayout";
 import BaseDirectories from "@/baseDir/baseDirectories";
+import { SIGNUP_LINK } from "@/types/onboarding";
 // import { Label } from "@/components/ui/label";
 // import { Input } from "@/components/ui/input";
 
@@ -16,7 +17,7 @@ export default function SavingsInvestment() {
         <div
           className="flex"
           style={{
-            backgroundImage: "url('/images/landing/herobg3.png')",
+            backgroundImage: "url('/images/landing/herobg3.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -34,7 +35,7 @@ export default function SavingsInvestment() {
               strategically so you can achieve your business goals.
             </p>
             <div className="mt-8">
-              <Button
+              <Button route={SIGNUP_LINK}
                 content="Start Saving"
                 classes="secondary-btn btn-sm !rounded-md"
               />
@@ -42,8 +43,8 @@ export default function SavingsInvestment() {
           </div>
           <div className="flex items-center justify-center">
             <img
-              src={`${BaseDirectories.IMAGES_DIR}/landing/savings/main.png`}
-              alt="Hero"
+              src={`${BaseDirectories.IMAGES_DIR}/landing/savings/main.webp`}
+              alt="Stacks of gold coins growing in height"
               className="w-full rounded-2xl"
             />
           </div>
@@ -54,13 +55,13 @@ export default function SavingsInvestment() {
           data-aos="fade-up"
           data-aos-offset="70"
           data-aos-delay="3"
-          data-aos-mirror="true"
+
         >
           <div className="grid md:grid-cols-2 grid-cols-1 justify-center items-center gap-4">
             <div className="bg-white max-w-md rounded-3xl">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/savings/img1.jpg`}
-                alt="Hero"
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/savings/img1.webp`}
+                alt="Pen resting on a printed report with a pie chart"
                 className="w-full  rounded-2xl"
               />
               <h2 className="max-w-sm mt-6 mb-4 md:mx-10 mx-2 text-start font-bold text-2xl">
@@ -74,7 +75,7 @@ export default function SavingsInvestment() {
                 and maximize potential returns.
               </p>
 
-              <Button
+              <Button route={SIGNUP_LINK}
                 content="Diversify Now"
                 classes="primary-btn btn-sm mt-4 rounded-sm!"
               />
@@ -82,9 +83,9 @@ export default function SavingsInvestment() {
           </div>
           <div className="grid md:grid-cols-2 grid-cols-1 justify-center gap-4">
             <div className="bg-white max-w-md rounded-3xl">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/savings/Img3.png`}
-                alt="Hero"
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/savings/Img3.webp`}
+                alt="Rising stacks of coins with an upward red arrow"
                 className="w-full rounded-2xl"
               />
               <h2 className="max-w-sm mt-6 mb-4 md:mx-10 mx-2 text-start font-bold text-2xl">
@@ -92,16 +93,16 @@ export default function SavingsInvestment() {
               </h2>
             </div>
             <div className="text-start">
-              <h1 className="font-bold text-4xl mb-4 md:max-w-lg">
+              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
                 Smart Savings, Stronger Business
-              </h1>
+              </h2>
               <p className="text-start text-xl mb-6 md:max-w-md">
                 By saving strategically, you can build the financial foundation
                 your business needs to grow, invest, and achieve long-term
                 success.
               </p>
 
-              <Button
+              <Button route={SIGNUP_LINK}
                 content="Save Now"
                 classes="primary-btn btn-sm mt-4 rounded-sm!"
               />
@@ -109,9 +110,9 @@ export default function SavingsInvestment() {
           </div>
           <div className="grid md:grid-cols-2 grid-cols-1 justify-center pb-10">
             <div className="bg-white max-w-md rounded-3xl">
-              <img
-                src={`${BaseDirectories.IMAGES_DIR}/landing/savings/img2.png`}
-                alt="Hero"
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.IMAGES_DIR}/landing/savings/img2.webp`}
+                alt="Hand holding a jar of coins labelled savings"
                 className="w-full rounded-2xl"
               />
               <h2 className="max-w-sm mt-6 mb-4 md:mx-10 mx-2 text-start font-bold text-2xl">
@@ -119,9 +120,9 @@ export default function SavingsInvestment() {
               </h2>
             </div>
             <div className="text-start">
-              <h1 className="font-bold text-4xl mb-4 md:max-w-lg">
+              <h2 className="font-bold text-4xl mb-4 md:max-w-lg">
                 Fuel the 5Tr Supply Chain, Reap attractive Returns
-              </h1>
+              </h2>
               <p className="text-start text-xl mb-6 md:max-w-md">
                 By supporting a $5 trillion supply value chain, you can earn
                 attractive returns while helping businesses access capital and
@@ -142,7 +143,7 @@ export default function SavingsInvestment() {
                 </Label>{" "}
               </div> */}
 
-              <Button
+              <Button route={SIGNUP_LINK}
                 content="Invest Now"
                 classes="primary-btn btn-sm mt-4 rounded-sm!"
               />

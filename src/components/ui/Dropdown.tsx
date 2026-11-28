@@ -11,7 +11,7 @@ type Props = {
 
 const Dropdown: FC<Props> = ({ heading, links }) => {
   return (
-    <div className="absolute bg-[#E4E4E4] z-10 rounded-md shadow-lg pt-2 w-[324px] top-full left-0">
+    <div className="absolute bg-[#E4E4E4] z-10 rounded-md shadow-lg pt-2 w-full max-w-[324px] top-full left-0">
       <h5 className="flex items-center font-semibold border-b border-gray-300">
         <Icon path={mdiCircleSmall} size={2} />
         <span className="text-brand-purple">{heading}</span>

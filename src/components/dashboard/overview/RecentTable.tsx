@@ -1,7 +1,11 @@
 import { mdiChartBoxOutline, mdiDotsVertical } from "@mdi/js";
 import Icon from "@mdi/react";
-import { recentTransactions } from "../../../data/dummy";
-import { formatCurrency } from "../../../lib/utils";
+import { Link } from "react-router-dom";
+import { recentTransactions as sampleTransactions } from "../../../data/dummy";
+import { devSample, formatCurrency } from "../../../lib/utils";
+
+// Replace with the transactions endpoint once it exists; production shows the empty state.
+const recentTransactions = devSample(sampleTransactions);
 
 export default function RecentTable() {
   return (
@@ -18,14 +22,19 @@ export default function RecentTable() {
             <span className="font-bold text-brand-purple ">Recent Transactions</span>
           </div>
 
-          <Icon path={mdiDotsVertical} size={1} />
+          <Icon path={mdiDotsVertical} size={1} aria-hidden="true" />
         </div>
         {/* <div className="overflow-x-auto mt-4"></div>*/}
+        {recentTransactions.length === 0 && (
+          <p className="py-8 text-center text-sm text-gray-500">
+            No transactions yet. Wallet funding, transfers and loan repayments will show here.
+          </p>
+        )}
         <div className="space-y-4">
           {recentTransactions.map((tx, id) => (
             <div key={id} className="flex items-center justify-between gap-2 text-xs sm:text-sm flex-wrap sm:flex-nowrap">
               <div>
-                <p className="text-sm text-gray-500">Today</p>
+                <p className="text-sm text-gray-500">{tx.date}</p>
               </div>
               <div>
                 <p className="font-medium">{tx.description}</p>
@@ -45,7 +54,12 @@ export default function RecentTable() {
           ))}
         </div>
       </div>
-      <div className="border text-center p-2 cursor-pointer font-bold">See More</div>
+      <Link
+        to="/dashboard/wallet"
+        className="block border p-2 text-center font-bold hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"
+      >
+        See all transactions
+      </Link>
     </div>
   );
 }

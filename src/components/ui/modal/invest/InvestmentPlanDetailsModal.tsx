@@ -38,12 +38,9 @@ export default function InvestmentPlanDetailsModal({
       maxWidth="4xl"
       useBackgroundImage={false}
     >
-      <span
-        className="flex cursor-pointer items-start text-start"
-        onClick={onClose}
-      >
-        <Icon path={mdiArrowLeft} size={1} className="text-gray-500" /> Back
-      </span>
+      <button type="button" className="inline-flex min-h-11 items-center gap-1 text-start text-gray-700 hover:text-brand-purple" onClick={onClose}>
+        <Icon path={mdiArrowLeft} size={1} className="text-gray-500" aria-hidden="true" /> Back
+      </button>
       <div className="p-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-6">
           Investment Plan Details
@@ -52,8 +49,8 @@ export default function InvestmentPlanDetailsModal({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/*  Graph */}
           <div className="bg-gray-50 rounded-lg p-6">
-            <img
-              src={`${BaseDirectories.IMAGES_DIR}/dashboard/graph.png`}
+            <img loading="lazy" decoding="async"
+              src={`${BaseDirectories.IMAGES_DIR}/dashboard/graph.webp`}
               alt="Loadstone"
             />
           </div>
@@ -83,12 +80,12 @@ export default function InvestmentPlanDetailsModal({
                 <span> {plan.percent}</span>
               </span>
             </div>
-            <div className="bg-purple-50 rounded-lg p-4 space-y-3 text-start max-w-lg">
+            <div className="bg-brand-purple-tint/60 rounded-lg p-4 space-y-3 text-start max-w-lg">
               <span className="text-gray-600 font-medium">
                 Duration:{plan.duration}
               </span>
             </div>
-            <div className="bg-purple-50 rounded-lg p-4 space-y-3 text-start">
+            <div className="bg-brand-purple-tint/60 rounded-lg p-4 space-y-3 text-start">
               <span className="text-brand-purple font-medium">
                 Amount:{plan.priceRange}
               </span>

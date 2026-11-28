@@ -7,7 +7,7 @@ export default function ProfileHeader({ name = "Zion Dei", imageUrl }: ProfileHe
   return (
     <div className="flex flex-col items-center mb-6">
       <div className="w-24 h-24 rounded-full bg-gray-200 mb-3 overflow-hidden">
-        <img 
+        <img loading="lazy" decoding="async" 
           src={imageUrl || "/images/dashboard/profile.jpg"}
           alt="Profile" 
           className="w-full h-full object-cover"

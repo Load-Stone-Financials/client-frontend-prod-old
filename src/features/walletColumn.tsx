@@ -33,7 +33,7 @@ export const walletColumns: ColumnDef<WalletTransaction>[] = [
     header: "Action",
     cell: () => {
       return (
-        <button className="rounded-full bg-purple-100 px-4 py-2 text-xs text-purple-700 hover:bg-purple-200 transition">
+        <button className="rounded-full bg-brand-purple-tint px-4 py-2 text-xs text-brand-purple hover:bg-brand-purple/15 transition">
           View more
         </button>
       );

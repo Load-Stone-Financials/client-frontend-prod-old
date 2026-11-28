@@ -41,7 +41,7 @@ export const transactionColumns: ColumnDef<Transaction>[] = [
     header: "Action",
     cell: () => {
       return (
-        <button className="rounded-full bg-purple-100 px-4 py-2 text-xs text-purple-700">
+        <button className="rounded-full bg-brand-purple-tint px-4 py-2 text-xs text-brand-purple">
           View more
         </button>
       );

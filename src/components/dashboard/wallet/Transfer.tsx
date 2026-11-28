@@ -57,7 +57,7 @@ export default function Transfer() {
         onSubmit={bankTransferForm.handleSubmit(onBankTransferSubmit)}
         className="space-y-4"
       >
-        <div className="flex justify-center items-center"> <img src={`${BaseDirectories.ICONS_DIR}/bank.png`} alt="Loadstone" /></div>
+        <div className="flex justify-center items-center"> <img loading="lazy" decoding="async" src={`${BaseDirectories.ICONS_DIR}/bank.png`} alt="Loadstone" /></div>
 
         <h3 className="text-xl font-bold text-brand-purple">
           Transfer to Bank

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Sidebar from "./Sidebar";
 
 type Props = {
@@ -5,11 +6,21 @@ type Props = {
   onClose: () => void;
 };
 export default function MobileSidebar({ isOpen, onClose }: Props) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
+
   return (
     <>
     {/* backdrop */}
       <div
         onClick={onClose}
+        aria-hidden="true"
         className={`
           fixed inset-0 bg-black/40 z-40 lg:hidden
           transition-opacity duration-300
@@ -27,6 +38,8 @@ export default function MobileSidebar({ isOpen, onClose }: Props) {
         `}
         role="dialog"
         aria-modal="true"
+        aria-label="Dashboard navigation"
+        inert={!isOpen}
       >
         <Sidebar onNavigate={onClose} />
       </aside>

@@ -17,27 +17,27 @@ export default function AboutUs() {
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true"
           >
             {/* Left Africa image */}
             <img
-              src={`${BaseDirectories.ABOUT_US_DIR}/africa.png`}
+              src={`${BaseDirectories.ABOUT_US_DIR}/africa.webp`}
               alt="Left Africa"
               className="absolute bottom-6 left-4 w-30 opacity-40 md:200 sm:left-6 lg:w-auto md:bottom-1/6 md:left-6 md:brightness-10 md:opacity-50 z-10"
             />
 
-            {/* <img
-              src={`${BaseDirectories.ABOUT_US_DIR}/africa-big.png`}
+            {/* <img loading="lazy" decoding="async"
+              src={`${BaseDirectories.ABOUT_US_DIR}/africa-big.webp`}
               alt="Big Africa"
               className="absolute top-1/3 left-1/2 -translate-x-1/2 opacity-30 md:w-[1050px]
             md:top-20 md:left-1/2  md:brightness-75 md:opacity-50 z-20"
             /> */}
             {/*
-            <img
-              src={`${BaseDirectories.ABOUT_US_DIR}/africa.png`}
+            <img loading="lazy" decoding="async"
+              src={`${BaseDirectories.ABOUT_US_DIR}/africa.webp`}
               alt="Right Africa"
               className="absolute top-1/7 right-4
             w-30 opacity-40
@@ -45,14 +45,14 @@ export default function AboutUs() {
             /> */}
 
             <div className="absolute  inset-0 flex justify-center items-end z-20">
-              <h2
+              <h1
                 className="
                  font-inter font-black text-2xl  md:text-[60px] mb-8 tracking-[1px]
                  w-full text-center [word-spacing:0.1em] "
               >
                 Unlocking capital for SMEs across the{" "}
                 <br className="hidden md:block" /> African Continent
-              </h2>
+              </h1>
             </div>
           </section>
 
@@ -61,9 +61,9 @@ export default function AboutUs() {
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true"
           >
             {/* Text */}
@@ -72,11 +72,11 @@ export default function AboutUs() {
                 WHO WE ARE
               </h3>
 
-              <h2 className="text-2xl lg:text-4xl  font-bold text-[#14142B] mt-2">
+              <h2 className="text-2xl lg:text-4xl  font-bold text-brand-ink mt-2">
                 Supply Chain Finance Ecosystem
               </h2>
 
-              <p className="mt-4 font-medium text-[18px] md:text-[24px] text-[#4E4B66] fw-500 leading-relaxed">
+              <p className="mt-4 font-medium text-[18px] md:text-[24px] text-brand-body fw-500 leading-relaxed">
                 We are a financial services company that supports micro, small,
                 and informal retailers with access to business financing. We
                 also connect retailers to trusted distributors and
@@ -86,8 +86,8 @@ export default function AboutUs() {
 
             {/* Image */}
             <div className="md:w-1/2 lg:pl-5 w-full">
-              <img
-                src={`${BaseDirectories.ABOUT_US_DIR}/ab1.png`}
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.ABOUT_US_DIR}/ab1.webp`}
                 alt="Two ladies"
                 className="rounded-xl w-full"
               />
@@ -95,20 +95,20 @@ export default function AboutUs() {
           </section>
 
           <div
-            className="bg-[#F5EFF7]  px-5"
+            className="bg-brand-surface  px-5"
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true"
           >
             <section className="max-w-7xl mx-auto  py-16 flex flex-col md:flex-row items-center gap-14 md:gap-20">
               {/* Image */}
               <div className="md:w-1/2 w-full">
-                <img
-                  src={`${BaseDirectories.ABOUT_US_DIR}/ab2.png`}
+                <img loading="lazy" decoding="async"
+                  src={`${BaseDirectories.ABOUT_US_DIR}/ab2.webp`}
                   alt="Three men"
                   className="rounded-xl w-full"
                 />
@@ -118,12 +118,12 @@ export default function AboutUs() {
                   OUR MISSION
                 </h3>
 
-                <h2 className="text-2xl  lg:text-4xl  font-bold text-[#14142B] lg:whitespace-nowrap mt-2 ">
+                <h2 className="text-2xl  lg:text-4xl  font-bold text-brand-ink lg:whitespace-nowrap mt-2 ">
                   SMEs <span className="text-[#054B99]">•</span> Finance{" "}
                   <span className="text-[#054B99]">•</span> Growth
                 </h2>
 
-                <p className="mt-4 font-medium text-[18px] md:text-[24px] text-[#4E4B66] fw-500   leading-relaxed">
+                <p className="mt-4 font-medium text-[18px] md:text-[24px] text-brand-body fw-500   leading-relaxed">
                   We believe that every business has a higher potential to grow
                   bigger when provided financial support. And we are on a
                   mission to help SMEs accross emerging markets access financing
@@ -138,9 +138,9 @@ export default function AboutUs() {
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true"
           >
             {/* Text */}
@@ -149,11 +149,11 @@ export default function AboutUs() {
                 OUR VISION
               </h3>
 
-              <h2 className="text-2xl lg:text-4xl  font-bold text-[#14142B] mt-2">
+              <h2 className="text-2xl lg:text-4xl  font-bold text-brand-ink mt-2">
                 Fueling retail growth
               </h2>
 
-              <p className="mt-4 font-medium text-[18px] md:text-[24px] text-[#4E4B66] fw-500 leading-relaxed">
+              <p className="mt-4 font-medium text-[18px] md:text-[24px] text-brand-body fw-500 leading-relaxed">
                 Our vision is to build an inclusive ecosystem where every micro
                 and informal retailer has access to the capital and supply
                 networks needed to grow sustainably.{" "}
@@ -162,8 +162,8 @@ export default function AboutUs() {
 
             {/* Image */}
             <div className="md:w-1/2 lg:pl-5 w-full">
-              <img
-                src={`${BaseDirectories.ABOUT_US_DIR}/ab3.png`}
+              <img loading="lazy" decoding="async"
+                src={`${BaseDirectories.ABOUT_US_DIR}/ab3.webp`}
                 alt="Two ladies"
                 className="rounded-xl w-full"
               />
@@ -175,22 +175,22 @@ export default function AboutUs() {
             data-aos="fade-right"
             data-aos-offset="70"
             data-aos-delay="0"
-            data-aos-duration="1000"
-            data-aos-easing="ease-in-out"
-            data-aos-mirror="true"
+
+
+
             data-aos-once="true"
           >
             <div className="max-w-6xl mx-auto text-center">
-              <h2 className="text-3xl  md:text-4xl font-bold text-[#14142B] mb-8 whitespace-nowrap">
+              <h2 className="text-3xl  md:text-4xl font-bold text-brand-ink mb-8 whitespace-nowrap">
                 Our core values
               </h2>
 
               <div className="flex flex-wrap justify-center gap-16 md:gap-20 pb-12">
-                <div className="w-full max-w-[326px] md:w-1/4 text-[#14142B] font-semibold flex flex-col items-center">
+                <div className="w-full max-w-[326px] md:w-1/4 text-brand-ink font-semibold flex flex-col items-center">
                   <div className="flex justify-center items-center w-20 h-20 bg-gray-200 rounded-md mb-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={`${BaseDirectories.ICONS_DIR}/profession.png`}
-                      alt="Professionalism"
+                      alt=""
                     />
                   </div>
                   <h4 className="text-3xl font-semibold mb-2">
@@ -202,9 +202,9 @@ export default function AboutUs() {
                   </p>
                 </div>
 
-                <div className="w-full max-w-[326px] md:w-1/4 text-[#14142B] font-semibold flex flex-col items-center">
+                <div className="w-full max-w-[326px] md:w-1/4 text-brand-ink font-semibold flex flex-col items-center">
                   <div className="flex justify-center items-center w-20 h-20 bg-gray-200 rounded-md mb-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={`${BaseDirectories.ICONS_DIR}/bulb.png`}
                       alt="Innovation"
                     />
@@ -216,11 +216,11 @@ export default function AboutUs() {
                   </p>
                 </div>
 
-                <div className="w-full max-w-[326px] md:w-1/4 text-[#14142B] font-semibold flex flex-col items-center">
+                <div className="w-full max-w-[326px] md:w-1/4 text-brand-ink font-semibold flex flex-col items-center">
                   <div className="flex justify-center items-center w-20 h-20 bg-gray-200 rounded-md mb-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={`${BaseDirectories.ICONS_DIR}/headset.png`}
-                      alt="Service"
+                      alt=""
                     />
                   </div>
                   <h4 className="text-3xl mb-2">Service</h4>
@@ -232,9 +232,9 @@ export default function AboutUs() {
               </div>
 
               <div className="flex flex-wrap justify-center gap-12 mt-8">
-                <div className="w-full max-w-[347px] sm:w-1/2 md:w-1/3 text-[#14142B] font-semibold flex flex-col items-center">
+                <div className="w-full max-w-[347px] sm:w-1/2 md:w-1/3 text-brand-ink font-semibold flex flex-col items-center">
                   <div className="flex justify-center items-center w-20 h-20 bg-gray-200 rounded-md mb-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={`${BaseDirectories.ICONS_DIR}/diamond.png`}
                       alt="Excellence"
                     />
@@ -246,11 +246,11 @@ export default function AboutUs() {
                   </p>
                 </div>
 
-                <div className="w-full max-w-[326px] sm:w-1/2 md:w-1/3 text-[#14142B] font-semibold flex flex-col items-center">
+                <div className="w-full max-w-[326px] sm:w-1/2 md:w-1/3 text-brand-ink font-semibold flex flex-col items-center">
                   <div className="flex justify-center items-center w-20 h-20 bg-gray-200 rounded-md mb-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={`${BaseDirectories.ICONS_DIR}/speed.png`}
-                      alt="Speed"
+                      alt=""
                     />
                   </div>
                   <h4 className="text-3xl mb-2">Speed</h4>

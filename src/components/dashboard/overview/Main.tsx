@@ -7,6 +7,7 @@ import { useState } from "react";
 import Modal from "@/components/ui/modal/Modal";
 import WalletDetailsModal from "@/components/ui/modal/wallet/WalletDetailsModal";
 import { Link } from "react-router-dom";
+import { devValue } from "@/lib/utils";
 
 export default function Main() {
   const [isWalletDetailsModalOpen, setIsWalletDetailsModalOpen] = useState(false);
@@ -21,9 +22,9 @@ export default function Main() {
         <StatCard
           title="Wallet Balance"
           icon={mdiWallet}
-          value="₦5,000,000.00"
-          title2="LOANSTONE"
-          value2="01234567890"
+          value={devValue("₦5,000,000.00", "—")}
+          title2={devValue("Loadstone", undefined)}
+          value2={devValue("01234567890", undefined)}
           icon2={mdiContentCopy}
           action={
             <Button

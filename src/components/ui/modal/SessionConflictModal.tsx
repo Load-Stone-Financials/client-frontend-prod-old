@@ -17,12 +17,12 @@ export default function SessionConflictModal() {
       <X className="" size={2} onClick={closeModal} />
       <div className="">
         {" "}
-        <img src={`${BaseDirectories.ICONS_DIR}/alert.png`} alt="Alert icon" />
+        <img loading="lazy" decoding="async" src={`${BaseDirectories.ICONS_DIR}/alert.png`} alt="Alert icon" />
       </div>
 
       <div className="">
         <h4 className="text-brand-purple">
-          YOU ARE LOGGED INTO LOANSTONE ON ANOTHER DEVICE
+          YOU ARE LOGGED INTO LOADSTONE ON ANOTHER DEVICE
         </h4>
         <div className="my-4">
           <p>
@@ -35,7 +35,7 @@ export default function SessionConflictModal() {
           classes="primary-btn btn-lg"
           content="Return to Login"
         />
-        <p className="text-xl text-brand-purple-light font-medium">Continue Anyway</p>
+        <p className="text-xl text-brand-purple font-medium">Continue Anyway</p>
       </div>
     </div>
   );

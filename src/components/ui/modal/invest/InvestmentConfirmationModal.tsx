@@ -38,7 +38,7 @@ export default function InvestmentConfirmationModal({
           Please review your investment details before confirming
         </p>
 
-        <div className="bg-purple-50 rounded-lg p-4 mb-6">
+        <div className="bg-brand-purple-tint/60 rounded-lg p-4 mb-6">
           <h3 className="font-bold text-gray-900 mb-4">Investment Summary</h3>
           <div className="space-y-3">
             <div className="flex justify-between">
@@ -65,7 +65,7 @@ export default function InvestmentConfirmationModal({
                 {formatAmount(transactionFee)}
               </span>
             </div>
-            <div className="border-t border-purple-200 pt-3 mt-3">
+            <div className="border-t border-brand-purple/20 pt-3 mt-3">
               <div className="flex justify-between">
                 <span className="text-gray-900 font-semibold">Total:</span>
                 <span className="font-bold text-brand-purple text-lg">

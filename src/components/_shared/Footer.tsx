@@ -19,16 +19,18 @@ export default function Footer() {
           <div className="flex justify-center items-center gap-2 flex-wrap">
             <div className="relative">
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                <img
+                <img loading="lazy" decoding="async"
                   src={`${BaseDirectories.ICONS_DIR}/Mail.png`}
-                  alt="Mail icon"
+                  alt=""
                 />
               </span>
 
               <input
                 type="email"
                 placeholder="Email address"
-                className="bg-white pl-4 pr-3 py-2  lg:w-[393px] rounded border border-gray-300 text-black focus:outline-none"
+                aria-label="Email address for newsletter"
+                autoComplete="email"
+                className="bg-white pl-4 pr-3 py-2  lg:w-[393px] rounded border border-gray-300 text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:border-brand-purple"
               />
             </div>
             <Button
@@ -40,14 +42,14 @@ export default function Footer() {
         </div>
       </div> */}
       {/* Main Footer Content */}
-      <div className="bg-[#612FCC] w-full py-10 px-4  fw-500 text-[20px]">
+      <div className="bg-brand-purple w-full py-10 px-4  fw-500 text-[20px]">
         <div className="max-w lg:max-w-[1250px] mx-auto">
           <div className="pt-20 pb-10 mx-auto flex flex-col md:flex-row justify-between gap-8">
             {/* Left Section: Logo */}
             <div className="w-1/5 min-w-[200px]">
               <div className="mb-4 mx-6">
-                <img
-                  src={`${BaseDirectories.LOGOS_DIR}/brand3.png`}
+                <img loading="lazy" decoding="async"
+                  src={`${BaseDirectories.LOGOS_DIR}/brand3.webp`}
                   alt="Loadstone Logo"
                   className=" size-40"
                 />
@@ -75,7 +77,7 @@ export default function Footer() {
                 <h4 className=" pt-5">
                   <Link
                     to="/Saving-Investment"
-                    className="hover:text-[#9668FF] transition"
+                    className="hover:text-brand-purple-light transition"
                   >
                     Savings & Investment
                   </Link>
@@ -88,7 +90,7 @@ export default function Footer() {
                 <h4 className="pt-5">
                   <Link
                     to="/about-us"
-                    className="hover:text-[#9668FF] transition"
+                    className="hover:text-brand-purple-light transition"
                   >
                     About Us
                   </Link>
@@ -96,7 +98,7 @@ export default function Footer() {
 
                 <h4 className=" pt-5">Careers</h4>
                 <h4 className=" pt-5">
-                  <Link to="/blog" className="hover:text-[#9668FF] transition">
+                  <Link to="/blog" className="hover:text-brand-purple-light transition">
                     Blog
                   </Link>
                 </h4>
@@ -109,20 +111,20 @@ export default function Footer() {
                 </h3>
                 <h4 className="pt-5">
                   {" "}
-                  <Link to="/blog" className="hover:text-[#9668FF] transition">
+                  <Link to="/blog" className="hover:text-brand-purple-light transition">
                     Blog
                   </Link>
                 </h4>
                 <h4 className=" pt-5 ">
                   {" "}
-                  <a href="#faq" className="hover:text-[#9668FF] transition">
+                  <a href="#faq" className="hover:text-brand-purple-light transition">
                     FAQ
                   </a>
                 </h4>
                 <h4 className=" pt-5">
                   <Link
                     to="/contact-us"
-                    className="hover:text-[#9668FF] transition"
+                    className="hover:text-brand-purple-light transition"
                   >
                     Contact Us
                   </Link>
@@ -132,16 +134,16 @@ export default function Footer() {
               {/* Legal */}
               <div>
                 <h3 className="fw-700 mt-10 md:mt-0 font-semibold">LEGAL</h3>
-                <h4 className="pt-5"> <Link to="/T&C" className="hover:text-[#9668FF] transition">
+                <h4 className="pt-5"> <Link to="/T&C" className="hover:text-brand-purple-light transition">
                   Terms and Conditions
                 </Link></h4>
                 <h4 className="pt-5">
-                  <Link to="/privacy-policy" className="hover:text-[#9668FF] transition">
+                  <Link to="/privacy-policy" className="hover:text-brand-purple-light transition">
                     Privacy Policy
                   </Link>
                 </h4>
                 <h4 className=" pt-5">
-                  <Link to="/cookie-policy" className="hover:text-[#9668FF] transition">
+                  <Link to="/cookie-policy" className="hover:text-brand-purple-light transition">
                     Cookies
                   </Link>
                 </h4>
@@ -150,7 +152,7 @@ export default function Footer() {
             </div>
           </div>
           {/* Bottom Section */}
-          <div className="font-montserrat fw-500 text-[15px] md:text-[18px]  mt-10 border-t border-[#EFF0F6] pt-6 text-start">
+          <div className="font-montserrat fw-500 text-[15px] md:text-[18px]  mt-10 border-t border-brand-mist pt-6 text-start">
             <p>
               All personal data & information are confidential and protected in
               line with NDPB data privacy.

@@ -1,22 +1,23 @@
 import Icon from "@mdi/react";
 import BaseDirectories from "../../baseDir/baseDirectories";
 import { mdiArrowRight } from "@mdi/js";
-import toast from "react-hot-toast";
+import { Link } from "react-router-dom";
+import { SIGNUP_LINK } from "@/types/onboarding";
 
 export default function GetLoan() {
   return (
     <section
       className="min-h-screen py-12"
       style={{
-        backgroundImage: "url('/images/landing/bg2.png')",
+        backgroundImage: "url('/images/landing/bg2.webp')",
         backgroundSize: "center",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
     >
       {" "}
-      <div className="text-center" data-aos="fade-up" data-aos-duration="1000">
-        <h2 className="text-6xl font-extrabold font-inter max-w-3xl text-center mx-auto mb-2">
+      <div className="text-center" data-aos="fade-up">
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold font-inter max-w-3xl text-center mx-auto mb-2">
           Get Easy and Instant Loan For Your Business
         </h2>
       </div>
@@ -25,16 +26,16 @@ export default function GetLoan() {
         data-aos="fade-right"
         data-aos-offset="70"
         data-aos-delay="0"
-        data-aos-duration="1000"
-        data-aos-easing="ease-in-out"
-        data-aos-mirror="true"
+
+
+
         data-aos-once="true"
       >
         {" "}
-        <div className="flex flex-col bg-brand-white p-4 rounded-xl shadow-md items-center gap-4 w-[400px] h-[620px]">
-          <img
-            src={`${BaseDirectories.IMAGES_DIR}/landing/wwd1.png`}
-            alt="Hero"
+        <div className="flex flex-col bg-brand-white p-4 rounded-xl shadow-md items-center gap-4 w-full max-w-[400px] lg:h-[620px]">
+          <img loading="lazy" decoding="async"
+            src={`${BaseDirectories.IMAGES_DIR}/landing/wwd1.webp`}
+            alt="Market trader measuring grain at her stall"
             className=""
           />
           <div className="text-start mt-4">
@@ -45,21 +46,19 @@ export default function GetLoan() {
               We can help you get the working capital you need to succeed. Apply
               now and expand your business
             </p>
-            <span
-              className="flex text-brand-purple mt-4 font-bold cursor-pointer"
-              onClick={() => {
-                toast.success("Coming Soon");
-              }}
+            <Link
+              to={SIGNUP_LINK}
+              className="mt-4 inline-flex min-h-11 items-center font-bold text-brand-purple underline-offset-4 hover:underline"
             >
-              <span className="">Learn More </span>{" "}
-              <Icon className="ml-2" path={mdiArrowRight} size={1} />{" "}
-            </span>
+              Apply now
+              <Icon className="ml-2" path={mdiArrowRight} size={1} aria-hidden="true" />
+            </Link>
           </div>
         </div>{" "}
-        <div className="flex flex-col bg-brand-white p-4 rounded-xl shadow-md items-center gap-4 w-[400px] h-[620px]">
-          <img
-            src={`${BaseDirectories.IMAGES_DIR}/landing/wwd2.png`}
-            alt="Hero"
+        <div className="flex flex-col bg-brand-white p-4 rounded-xl shadow-md items-center gap-4 w-full max-w-[400px] lg:h-[620px]">
+          <img loading="lazy" decoding="async"
+            src={`${BaseDirectories.IMAGES_DIR}/landing/wwd2.webp`}
+            alt="Trader seated among baskets of produce at a market"
             className="rounded-xl"
           />
           <div className="text-start mt-4">
@@ -70,21 +69,19 @@ export default function GetLoan() {
               We can help you take on larger orders and grow your business.
               Apply now and see the difference
             </p>
-            <span
-              className="flex text-brand-purple mt-4 font-bold cursor-pointer"
-              onClick={() => {
-                toast.success("Coming Soon");
-              }}
+            <Link
+              to={SIGNUP_LINK}
+              className="mt-4 inline-flex min-h-11 items-center font-bold text-brand-purple underline-offset-4 hover:underline"
             >
-              <span className="">Learn More </span>{" "}
-              <Icon className="ml-2" path={mdiArrowRight} size={1} />{" "}
-            </span>
+              Apply now
+              <Icon className="ml-2" path={mdiArrowRight} size={1} aria-hidden="true" />
+            </Link>
           </div>
         </div>{" "}
-        <div className="flex flex-col bg-brand-white p-4 rounded-xl shadow-md items-center gap-4 w-[400px] h-[620px]">
-          <img
-            src={`${BaseDirectories.IMAGES_DIR}/landing/wwd3.png`}
-            alt="Hero"
+        <div className="flex flex-col bg-brand-white p-4 rounded-xl shadow-md items-center gap-4 w-full max-w-[400px] lg:h-[620px]">
+          <img loading="lazy" decoding="async"
+            src={`${BaseDirectories.IMAGES_DIR}/landing/wwd3.webp`}
+            alt="Shopkeeper in an apron standing in front of stocked shelves"
             className=""
           />
           <div className="text-start mt-4">
@@ -95,15 +92,13 @@ export default function GetLoan() {
               We can help you improve your cash flow and keep your business
               running smoothly. Apply now and grow your business
             </p>
-            <span
-              className="flex text-brand-purple mt-4 font-bold cursor-pointer"
-              onClick={() => {
-                toast.success("Coming Soon");
-              }}
+            <Link
+              to={SIGNUP_LINK}
+              className="mt-4 inline-flex min-h-11 items-center font-bold text-brand-purple underline-offset-4 hover:underline"
             >
-              <span className="">Learn More </span>{" "}
-              <Icon className="ml-2" path={mdiArrowRight} size={1} />{" "}
-            </span>
+              Apply now
+              <Icon className="ml-2" path={mdiArrowRight} size={1} aria-hidden="true" />
+            </Link>
           </div>
         </div>{" "}
       </div>

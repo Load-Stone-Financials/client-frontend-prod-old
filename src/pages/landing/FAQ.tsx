@@ -4,7 +4,7 @@ import FAQSection from "@/components/landingSections/FAQ";
 export default function FAQ() {
   return (
     <LandingLayout >
-        <FAQSection/>
+        <FAQSection asPageTitle />
     </LandingLayout>
   )
 }

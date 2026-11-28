@@ -77,7 +77,7 @@ export default function CookiePolicy() {
         <div className="mt-4 overflow-x-auto rounded-xl border border-gray-100">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm text-gray-700">
             <thead>
-              <tr className="bg-[#F5EFF7]">
+              <tr className="bg-brand-surface">
                 <th className="p-3 font-semibold text-gray-900">Category</th>
                 <th className="p-3 font-semibold text-gray-900">Purpose</th>
                 <th className="p-3 font-semibold text-gray-900">Example</th>
@@ -138,7 +138,7 @@ export default function CookiePolicy() {
         <p className={pClasses}>For more detailed guidance, refer to your browser&rsquo;s help documentation:</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {["Chrome", "Firefox", "Edge", "Safari"].map((browser) => (
-            <span key={browser} className="rounded-full bg-[#F5EFF7] px-4 py-1.5 text-sm text-gray-700">
+            <span key={browser} className="rounded-full bg-brand-surface px-4 py-1.5 text-sm text-gray-700">
               {browser}
             </span>
           ))}
