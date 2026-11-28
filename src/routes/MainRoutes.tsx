@@ -12,7 +12,7 @@ const Home = lazy(() => import("../pages/landing/Home"));
 const AboutUs = lazy(() => import("../pages/landing/AboutUs"));
 const Business = lazy(() => import("../pages/landing/Business"));
 const Finance = lazy(() => import("../pages/landing/Finance"));
-const SavingsInvestment = lazy(() => import("../pages/landing/SavingsInvestment"));
+// Savings & investment is hidden for now; the page stays in pages/landing for later.
 const ContactUs = lazy(() => import("../components/landingSections/ContactUs"));
 const Blog = lazy(() => import("../pages/landing/Blog"));
 const TermsandCondition = lazy(() => import("../components/landingSections/TermsandCondition"));
@@ -65,7 +65,7 @@ export default function MainRoutes() {
         <Route path="/business" element={<Business />} />
         <Route path="/support" element={<Navigate to="/contact-us" replace />} />
         <Route path="/finance" element={<Finance />} />
-        <Route path="/Saving-Investment" element={<SavingsInvestment />} />
+        <Route path="/Saving-Investment" element={<Navigate to="/finance" replace />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/blog" element={<Blog />} />
 

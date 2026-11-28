@@ -70,7 +70,7 @@ export default function Business() {
             </ButtonLink>
           </>
         }
-        media={{ src: `${BaseDirectories.IMAGES_DIR}/landing/Finance/img4.webp`, alt: "Business owner in a checked shirt smiling at his desk" }}
+        media={{ src: `${BaseDirectories.IMAGES_DIR}/site/business-hero.webp`, alt: "Two colleagues smiling at a laptop as they review an application" }}
       />
 
       <section className="bg-white py-24 sm:py-32" aria-labelledby="why-title">

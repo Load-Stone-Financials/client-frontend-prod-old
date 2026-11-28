@@ -10,8 +10,8 @@ const newsList = [
     excerpt:
       "Hotter-than-expected US inflation figures sent Bitcoin and Ether tumbling, pushing the crypto market back below a trillion dollars.",
     readTime: "2 min read",
-    image: "/images/landing/BlogMain/IMAGE.webp",
-    imageAlt: "Hands counting banknotes",
+    image: "/images/site/naira.webp",
+    imageAlt: "Folded naira notes",
   },
 ];
 

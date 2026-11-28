@@ -105,30 +105,6 @@ function InvoiceVisual() {
   );
 }
 
-function SavingsVisual() {
-  return (
-    <div className="flex h-full items-end gap-1.5">
-      {[30, 38, 35, 50, 58, 66, 80, 92].map((h, i) => (
-        <span
-          key={i}
-          className="flex-1 origin-bottom rounded-t-md bg-brand-purple transition-transform duration-700 group-hover:scale-y-110"
-          style={{ height: `${h}%`, opacity: 0.3 + i * 0.09, transitionDelay: `${i * 40}ms` }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function InvestVisual() {
-  return (
-    <div className="flex h-full flex-col justify-center">
-      <p className="text-[12px] text-brand-body">Start from</p>
-      <p className="font-display text-4xl font-bold text-brand-ink tabular-nums">₦5,000</p>
-      <p className="mt-2 text-[12px] font-medium text-brand-purple">Your money funds real trade</p>
-    </div>
-  );
-}
-
 export default function ProductBento() {
   return (
     <section className="bg-brand-surface py-24 sm:py-32" aria-labelledby="products-title">
@@ -137,10 +113,10 @@ export default function ProductBento() {
           id="products-title"
           title={
             <>
-              Everything the trade runs on, in <span className="marker">one account</span>.
+              Funding for every stage of the <span className="marker">trade</span>.
             </>
           }
-          intro="Three ways to fund the stock you buy and sell, and a place for your profit to keep working."
+          intro="Three ways to fund the stock you buy and sell, all collateral-free and all from your phone."
         />
         <div className="mt-14 grid gap-5 md:grid-cols-6">
           <Card
@@ -171,26 +147,6 @@ export default function ProductBento() {
             linkLabel="Get paid sooner"
           >
             <InvoiceVisual />
-          </Card>
-          <Card
-            className="md:col-span-3"
-            delay={80}
-            title="Savings plans"
-            body="Set money aside for the next season, with flexible saving and withdrawal when opportunity knocks."
-            to="/Saving-Investment"
-            linkLabel="Start saving"
-          >
-            <SavingsVisual />
-          </Card>
-          <Card
-            className="md:col-span-3"
-            delay={160}
-            title="Investment"
-            body="Lend with Loadstone and help fund the supply chain. Plans start from ₦5,000."
-            to="/Saving-Investment#invest"
-            linkLabel="See investment plans"
-          >
-            <InvestVisual />
           </Card>
         </div>
       </Container>

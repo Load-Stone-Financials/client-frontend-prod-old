@@ -32,6 +32,7 @@ Financing built around the FMCG supply chain rather than general consumer lendin
 - Products: operating/working capital financing, LPO financing, invoice discounting; savings plans with flexible saving and withdrawal; investment (lend with Loadstone) from ₦5,000 depending on plan; savings with ARM; insurance tiers by business size and loan type (FAQ only, no product page).
 - Claims allowed in copy (confirmed: only what the site already states): up to ₦10M in funding, funding in about six hours, zero collateral, B2B/FMCG focus, loans from ₦50,000, investing from ₦5,000, 24/7 support, licensed financial services provider that operates digitally (not a bank).
 - The dashboard is out of scope for the public-site redesign.
+- Savings & investment is hidden from the public site for now (user decision): no nav, footer, home or FAQ mentions, and `/Saving-Investment` redirects to `/finance`. The page component is kept for later.
 
 ## Brand Commitments
 
@@ -47,7 +48,7 @@ Financing built around the FMCG supply chain rather than general consumer lendin
 - Product imagery of Nigerian traders and market scenes in `public/images/landing/`.
 - Testimonials (previously `Testimonial.tsx`, removed in the redesign) were unverified: one photo reused for two names. Do not feature testimonials until real, consented ones exist.
 - No disbursement totals, customer counts, approval rates, ratings, partner logos or licences to cite. Do not fabricate any.
-- Open conflict: About says "We operate from Lagos"; the footer address is in Ibadan, Oyo State.
+- Location (confirmed): Loadstone is based in Ibadan, Oyo State. Address: Temidayo, Ajadi Power Line, Ologun Eru Rd., Ibadan, Ido, Oyo State.
 - Blog/news content is placeholder (a republished Nairametrics article).
 - Terms and Conditions page has no content yet.
 
@@ -64,5 +65,5 @@ WCAG 2.2 AA. Mobile-first, low-bandwidth friendly, reduced-motion respected.
 
 ## Open Questions
 
-- Contact channels: the old page showed a placeholder phone number (+234 810 000 0000) and WhatsApp/Telegram/social icons with no links. Only email is shown until real details exist.
+- Contact channels (user will supply real numbers later): the old page showed a placeholder phone number (+234 810 000 0000) and WhatsApp/Telegram/social icons with no links. Only email is shown until real details exist.
 - Mobile app: the old site had App Store / Google Play badges with no links. Removed until the apps are live.
