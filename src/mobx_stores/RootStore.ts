@@ -1,10 +1,12 @@
 import { AuthStore } from "@/mobx_stores/AuthStore";
 import { ProfileStore } from "@/mobx_stores/ProfileStore";
+import { LendingStore } from "@/mobx_stores/LendingStore";
 import { createContext } from "react";
 
 interface StoreContextInterface {
   authStore: AuthStore;
   profileStore: ProfileStore;
+  lendingStore: LendingStore;
   //   guarantorStore: GuarantorStore;
   //   walletStore: WalletStore;
   //   investStore: InvestStore;
@@ -16,6 +18,7 @@ interface StoreContextInterface {
 
 export const authStore = new AuthStore();
 export const profileStore = new ProfileStore();
+export const lendingStore = new LendingStore();
 // const loansStore = new LoansStore();
 // const guarantorStore = new GuarantorStore();
 // const walletStore = new WalletStore();
@@ -28,6 +31,7 @@ export const profileStore = new ProfileStore();
 export const StoreContext = createContext<StoreContextInterface>({
   authStore,
   profileStore,
+  lendingStore,
   //   loansStore,
   //   guarantorStore,
   //   profileStore,
