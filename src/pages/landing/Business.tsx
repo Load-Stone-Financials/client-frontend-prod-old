@@ -15,7 +15,7 @@ const reasons = [
   },
   {
     title: "Money while the opportunity is still hot",
-    body: "Once you’re approved, funds can land in about six hours, so a big order or a supplier discount doesn’t slip away.",
+    body: "Once you’re approved, funds can land within 24 hours, so a big order or a supplier discount doesn’t slip away.",
   },
   {
     title: "Sized for real businesses",

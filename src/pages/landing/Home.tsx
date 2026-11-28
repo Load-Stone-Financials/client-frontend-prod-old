@@ -14,7 +14,7 @@ export default function Home() {
       <title>Loadstone · Collateral-free financing for Nigeria’s FMCG trade</title>
       <meta
         name="description"
-        content="Working capital, LPO financing and invoice discounting for retailers and distributors. Up to ₦10M, no collateral, funds in about six hours."
+        content="Working capital, LPO financing and invoice discounting for retailers and distributors. Up to ₦10M, no collateral, funds within 24 hours."
       />
       <Hero />
       <TrustStrip />

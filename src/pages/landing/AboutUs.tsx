@@ -15,8 +15,8 @@ const promises = [
   },
   {
     title: "An answer while the order is still open.",
-    body: "Once you’re approved, funds can land in about six hours, so a good deal doesn’t expire while you wait.",
-    proof: "Funds in ~6 hours",
+    body: "Once you’re approved, funds can land within 24 hours, so a good deal doesn’t expire while you wait.",
+    proof: "Funds in 24 hours",
   },
   {
     title: "Funding that grows as you do.",

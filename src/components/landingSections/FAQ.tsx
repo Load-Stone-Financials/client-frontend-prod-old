@@ -24,7 +24,7 @@ const faqGroups: Group[] = [
       },
       {
         q: "How quickly can I get the money?",
-        a: "Once your profile is verified and your application is approved, funds can land in your account in about six hours.",
+        a: "Once your profile is verified and your application is approved, funds can land in your account within 24 hours.",
       },
       {
         q: "How do I qualify?",
