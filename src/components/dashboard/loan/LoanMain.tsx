@@ -11,6 +11,9 @@ import OnboardingBanner from "../onboarding/OnboardingBanner";
 import { lendingStore } from "@/mobx_stores/RootStore";
 import { formatCurrency } from "@/lib/utils";
 import { FormAlert } from "../onboarding/fields";
+import RepaymentPanel from "./repayment/RepaymentPanel";
+import RepayLoan from "./repayment/RepayLoan";
+import { REPAYING_STATUSES } from "@/types/lending";
 
 function LoanMainComponent() {
   const navigate = useNavigate();
@@ -20,6 +23,10 @@ function LoanMainComponent() {
   const [gateOpen, setGateOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [repayId, setRepayId] = useState<string | null>(null);
+  // Bumped when the repay dialog closes so the next-payment card reloads.
+  const [panelVersion, setPanelVersion] = useState(0);
+  const repaying = loans.find((l) => REPAYING_STATUSES.includes(l.status));
 
   useEffect(() => {
     lendingStore.fetchLoans();
@@ -27,13 +34,16 @@ function LoanMainComponent() {
   }, []);
 
   const stats = useMemo(() => {
-    const active = loans.filter((l) => ["disbursed", "overdue", "defaulted"].includes(l.status));
+    const active = loans.filter((l) => ["disbursed", "overdue", "unpaid", "defaulted"].includes(l.status));
     const review = loans.filter((l) => ["new", "pending_disburse"].includes(l.status));
     const repaid = loans.filter((l) => ["paid", "closed"].includes(l.status));
     return {
       outstanding: active.reduce((s, l) => s + Math.max(0, (l.totalRepayment ?? l.amount) - (l.totalPaidBack ?? 0)), 0),
       review: review.reduce((s, l) => s + l.amount, 0),
-      repaid: repaid.reduce((s, l) => s + (l.totalPaidBack || l.totalRepayment || l.amount), 0),
+      // Everything paid back, including installments on the loan still running.
+      repaid:
+        repaid.reduce((s, l) => s + (l.totalPaidBack || l.totalRepayment || l.amount), 0) +
+        active.reduce((s, l) => s + (l.totalPaidBack ?? 0), 0),
     };
   }, [loans]);
 
@@ -80,6 +90,12 @@ function LoanMainComponent() {
           )}
         </div>
 
+        {repaying && (
+          <div className="px-4 pt-2 sm:px-6">
+            <RepaymentPanel key={`${repaying.id}-${panelVersion}`} loan={repaying} onRepay={() => setRepayId(repaying.id)} />
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-4 px-4 py-4 sm:gap-6 sm:px-6 md:grid-cols-3">
           <StatCard title="Outstanding" value={formatCurrency(stats.outstanding)} titleSize="lg" variant="one" />
           <StatCard title="Under review" value={formatCurrency(stats.review)} titleSize="lg" variant="two" />
@@ -108,7 +124,22 @@ function LoanMainComponent() {
           canRequest={!openLoan}
           onRequest={requestLoan}
           onRetry={lendingStore.fetchLoans}
+          onRepay={(loan) => setRepayId(loan.id)}
         />
+
+        <Modal
+          isOpen={Boolean(repayId)}
+          onClose={() => {
+            setRepayId(null);
+            setPanelVersion((v) => v + 1);
+          }}
+          title=""
+          ariaLabel="Make a repayment"
+          maxWidth="lg"
+          useBackgroundImage={false}
+        >
+          {repayId && <RepayLoan key={repayId} loanId={repayId} />}
+        </Modal>
 
         <Modal isOpen={requestOpen} onClose={() => setRequestOpen(false)} title="" ariaLabel="Request a loan" maxWidth="lg" useBackgroundImage={false}>
           <RequestLoan

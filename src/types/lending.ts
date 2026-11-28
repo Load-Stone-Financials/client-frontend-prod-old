@@ -73,6 +73,7 @@ export type LoanStatus =
   | "pending_disburse"
   | "disbursed"
   | "overdue"
+  | "unpaid"
   | "defaulted"
   | "paid"
   | "rejected"
@@ -101,12 +102,65 @@ export interface LoanSummary {
 }
 
 export interface LoanRepaymentRow {
+  /** The installment's full amount. */
   amount: number;
+  /** What is still owed on it. */
+  remaining?: number;
   status: string;
   dueDate: string;
   paid: number;
   paidAt: string | null;
 }
+
+export interface SavedCard {
+  id: string;
+  brand?: string;
+  last4?: string;
+  bank?: string;
+  expMonth?: string;
+  expYear?: string;
+}
+
+export interface VirtualAccount {
+  status: "none" | "pending" | "active" | "failed";
+  accountNumber?: string | null;
+  accountName?: string | null;
+  bankName?: string | null;
+  error?: string | null;
+}
+
+export interface RepaymentSummary {
+  loanId: string;
+  status: LoanStatus;
+  repayable: boolean;
+  outstanding: number;
+  due: { amount: number; dueDate: string | null; overdue: boolean };
+  totalRepayment: number | null;
+  totalPaidBack: number;
+  autoDebit: boolean;
+  card: SavedCard | null;
+  virtualAccount: VirtualAccount;
+}
+
+export interface LoanPaymentRecord {
+  id: string;
+  reference: string;
+  loanId: string | null;
+  amount: number;
+  channel: "checkout" | "auto_debit" | "bank_transfer";
+  status: "pending" | "success" | "failed";
+  applied: boolean;
+  appliedAmount: number;
+  unappliedAmount: number;
+  payerDetail: string | null;
+  failureReason: string | null;
+  paidAt: string | null;
+  createdAt: string;
+  /** Paystack's own status, returned by verify (e.g. "abandoned"). */
+  providerStatus?: string | null;
+}
+
+export type RepaymentOption = "due" | "payoff" | "custom";
 
 export interface LoanDetail extends LoanSummary {
   repayments: LoanRepaymentRow[];
@@ -132,6 +186,7 @@ export function loanStage(loan: LoanSummary): { label: string; tone: "pending" |
     case "disbursed":
       return { label: "Active", tone: "active" };
     case "overdue":
+    case "unpaid":
     case "defaulted":
       return { label: "Overdue", tone: "unpaid" };
     case "paid":
@@ -143,3 +198,6 @@ export function loanStage(loan: LoanSummary): { label: string; tone: "pending" |
       return { label: loan.status, tone: "pending" };
   }
 }
+
+/** Loans that are paid out and still being repaid. */
+export const REPAYING_STATUSES: LoanStatus[] = ["disbursed", "overdue", "unpaid", "defaulted"];

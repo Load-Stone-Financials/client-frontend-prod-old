@@ -25,6 +25,7 @@ const Dashboard = lazy(() => import("@/components/_shared/Dashboard"));
 const Overview = lazy(() => import("@/pages/dashboard/Overview"));
 const Settings = lazy(() => import("@/pages/dashboard/Settings"));
 const Loans = lazy(() => import("@/pages/dashboard/Loans"));
+const RepaymentCallback = lazy(() => import("@/pages/dashboard/RepaymentCallback"));
 const Onboarding = lazy(() => import("@/pages/dashboard/Onboarding"));
 const Wallet = lazy(() => import("@/pages/dashboard/Wallet"));
 const Invest = lazy(() => import("@/pages/dashboard/Invest"));
@@ -91,6 +92,7 @@ export default function MainRoutes() {
 
             <Route path="onboarding" element={<Onboarding />} />
             <Route path="loans" element={<Loans />} />
+            <Route path="loans/repay/callback" element={<RepaymentCallback />} />
             <Route path="guarantors" element={<Guarantors />} />
             <Route path="guarantors/:id" element={<GuarantorDetails />} />
             <Route path="guarantors/add" element={<AddGuarantorForm />} />

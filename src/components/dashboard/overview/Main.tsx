@@ -26,7 +26,7 @@ function MainComponent() {
   const outstanding = useMemo(
     () =>
       loans
-        .filter((l) => ["disbursed", "overdue", "defaulted"].includes(l.status))
+        .filter((l) => ["disbursed", "overdue", "unpaid", "defaulted"].includes(l.status))
         .reduce((s, l) => s + Math.max(0, (l.totalRepayment ?? l.amount) - (l.totalPaidBack ?? 0)), 0),
     [loans],
   );
