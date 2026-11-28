@@ -38,10 +38,10 @@ function AfricaMap() {
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-contain p-8 opacity-90"
       />
-      {/* Nigeria, roughly where the market dots cluster */}
+      {/* Ibadan, south-west Nigeria */}
       <span className="map-ping absolute left-[33%] top-[41%] h-3.5 w-3.5 rounded-full bg-brand-orange" aria-hidden="true" />
       <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-4 backdrop-blur">
-        <p className="text-sm font-semibold text-brand-ink">Built in Nigeria, for emerging markets</p>
+        <p className="text-sm font-semibold text-brand-ink">Based in Ibadan, built for emerging markets</p>
         <p className="text-[13px] text-brand-body">Funding micro, small and informal retailers.</p>
       </div>
     </div>
@@ -60,7 +60,7 @@ export default function AboutUs() {
             We fund the shops that keep Africa’s <span className="text-brand-purple">shelves full</span>.
           </>
         }
-        intro="Loadstone is a financial services company for micro, small and informal retailers. We give them access to business financing and connect them to trusted distributors and manufacturers."
+        intro="Loadstone is an Ibadan-based financial services company for micro, small and informal retailers. We give them access to business financing and connect them to trusted distributors and manufacturers."
         actions={
           <>
             <ButtonLink to={SIGNUP_LINK} arrow>

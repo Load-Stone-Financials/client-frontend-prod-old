@@ -48,7 +48,7 @@ Financing built around the FMCG supply chain rather than general consumer lendin
 - Product imagery of Nigerian traders and market scenes in `public/images/landing/`.
 - Testimonials (previously `Testimonial.tsx`, removed in the redesign) were unverified: one photo reused for two names. Do not feature testimonials until real, consented ones exist.
 - No disbursement totals, customer counts, approval rates, ratings, partner logos or licences to cite. Do not fabricate any.
-- Open conflict: About says "We operate from Lagos"; the footer address is in Ibadan, Oyo State.
+- Location (confirmed): Loadstone is based in Ibadan, Oyo State. Address: Temidayo, Ajadi Power Line, Ologun Eru Rd., Ibadan, Ido, Oyo State.
 - Blog/news content is placeholder (a republished Nairametrics article).
 - Terms and Conditions page has no content yet.
 
@@ -65,5 +65,5 @@ WCAG 2.2 AA. Mobile-first, low-bandwidth friendly, reduced-motion respected.
 
 ## Open Questions
 
-- Contact channels: the old page showed a placeholder phone number (+234 810 000 0000) and WhatsApp/Telegram/social icons with no links. Only email is shown until real details exist.
+- Contact channels (user will supply real numbers later): the old page showed a placeholder phone number (+234 810 000 0000) and WhatsApp/Telegram/social icons with no links. Only email is shown until real details exist.
 - Mobile app: the old site had App Store / Google Play badges with no links. Removed until the apps are live.
