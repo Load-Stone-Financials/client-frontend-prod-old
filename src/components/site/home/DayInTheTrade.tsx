@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import PhoneFrame from "../PhoneFrame";
 import { Container, TextLink } from "../ui";
+import Aurora from "../Aurora";
 
 type Moment = {
   time: string;
@@ -111,7 +112,8 @@ export default function DayInTheTrade() {
   }, []);
 
   return (
-    <section className="relative bg-brand-night py-24 text-white sm:py-32" aria-labelledby="day-title">
+    <section className="relative isolate overflow-hidden bg-brand-night py-24 text-white sm:py-32" aria-labelledby="day-title">
+      <Aurora tone="dark" />
       <Container>
         <div className="max-w-3xl">
           <h2 id="day-title" className="font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.5rem] lg:text-[3rem]" data-reveal="">
@@ -142,16 +144,18 @@ export default function DayInTheTrade() {
                 className={`relative pl-10 transition-opacity duration-500 ${active === i ? "opacity-100" : "lg:opacity-70"}`}
               >
                 <span
-                  className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 transition-colors duration-500 ${
+                  className={`absolute left-0 top-8 h-[15px] w-[15px] rounded-full border-2 transition-colors duration-500 ${
                     active >= i ? "border-brand-orange bg-brand-orange" : "border-white/30 bg-brand-night"
                   }`}
                   aria-hidden="true"
                 />
-                <p className="text-sm font-semibold tabular-nums text-brand-yellow">{m.time}</p>
-                <h3 className="mt-2 font-display text-2xl font-bold leading-snug sm:text-[1.75rem]">{m.title}</h3>
-                <p className="mt-3 max-w-xl leading-relaxed text-white/70">{m.body}</p>
-                <div className="mt-2 [&_a]:text-white">
-                  <TextLink to={m.link.to}>{m.link.label}</TextLink>
+                <div className={`rounded-3xl p-6 transition-[background-color,border-color,box-shadow] duration-500 sm:p-7 ${active === i ? "glass-dark" : "border border-transparent"}`}>
+                  <p className="text-sm font-semibold tabular-nums text-brand-yellow">{m.time}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold leading-snug sm:text-[1.75rem]">{m.title}</h3>
+                  <p className="mt-3 max-w-xl leading-relaxed text-white/75">{m.body}</p>
+                  <div className="mt-2 [&_a]:text-white">
+                    <TextLink to={m.link.to}>{m.link.label}</TextLink>
+                  </div>
                 </div>
                 <div className="mt-8 lg:hidden">
                   <PhoneFrame className="scale-[0.92]">{m.screen}</PhoneFrame>

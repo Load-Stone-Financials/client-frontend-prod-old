@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Container } from "../site/ui";
 import { Logo } from "./Navbar";
+import Aurora from "../site/Aurora";
 
 const columns = [
   {
@@ -38,7 +39,8 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-brand-night text-white">
+    <footer className="relative isolate overflow-hidden bg-brand-night text-white">
+      <Aurora tone="dark" className="opacity-40" />
       <Container className="pt-20 pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div className="max-w-sm">
@@ -105,7 +107,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex min-h-10 items-center gap-2 self-start rounded-full px-4 text-white ring-1 ring-white/20 transition-colors hover:bg-white/10 sm:self-auto"
+            className="glass-dark inline-flex min-h-10 items-center gap-2 self-start rounded-full px-4 text-white transition-colors hover:bg-white/15 sm:self-auto"
           >
             Back to top
             <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">

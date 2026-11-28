@@ -46,7 +46,7 @@ export default function CookieConsentBanner() {
       aria-label="Cookie consent"
       className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-8 sm:bottom-6"
     >
-      <div className="mx-auto max-h-[70vh] max-w-[1100px] overflow-y-auto rounded-2xl border border-gray-100 bg-white p-4 shadow-[0_8px_40px_rgba(96,47,204,0.18)] sm:p-6">
+      <div className="glass-strong mx-auto max-h-[70vh] max-w-[1100px] overflow-y-auto rounded-3xl p-4 sm:p-6">
         <div className="flex items-start gap-3">
           <div className="hidden shrink-0 rounded-full bg-brand-surface p-2.5 sm:flex">
             <Cookie className="h-5 w-5 text-brand-purple" />

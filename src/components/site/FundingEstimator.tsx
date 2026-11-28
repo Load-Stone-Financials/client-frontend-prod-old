@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { SIGNUP_LINK } from "@/types/onboarding";
 import { ButtonLink, Container } from "./ui";
 import { formatNaira } from "@/lib/format";
+import Aurora from "./Aurora";
 
 const types = [
   { id: "working-capital", label: "Working capital", use: "restock and cover day-to-day costs" },
@@ -27,7 +28,8 @@ export default function FundingEstimator({ id = "estimate" }: { id?: string }) {
   const monthFill = ((months - 1) / 5) * 100;
 
   return (
-    <section id={id} className="bg-brand-night py-24 text-white sm:py-32" aria-labelledby={`${id}-title`}>
+    <section id={id} className="relative isolate overflow-hidden bg-brand-night py-24 text-white sm:py-32" aria-labelledby={`${id}-title`}>
+      <Aurora tone="dark" />
       <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 id={`${id}-title`} className="font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.5rem] lg:text-[3rem]" data-reveal="">
@@ -37,13 +39,13 @@ export default function FundingEstimator({ id = "estimate" }: { id?: string }) {
             Pick the kind of funding, the amount and how long you need it, then
             create your account to apply.
           </p>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/50">
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/65">
             Rates depend on your business and are set after a quick review, so we
             don’t show a repayment figure here.
           </p>
         </div>
 
-        <div className="rounded-[2rem] bg-white p-6 text-brand-ink shadow-2xl sm:p-8" data-reveal="">
+        <div className="glass-strong rounded-[2rem] p-6 text-brand-ink sm:p-8" data-reveal="">
           <fieldset>
             <legend className="text-sm font-semibold text-brand-body">What do you need?</legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -51,7 +53,7 @@ export default function FundingEstimator({ id = "estimate" }: { id?: string }) {
                 <label
                   key={t.id}
                   className={`flex min-h-12 cursor-pointer items-center justify-center rounded-2xl px-3 text-center text-sm font-semibold ring-1 transition-all has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-purple ${
-                    type === t.id ? "bg-brand-purple text-white ring-brand-purple" : "bg-white text-brand-ink ring-brand-line hover:ring-brand-purple"
+                    type === t.id ? "bg-brand-purple text-white ring-brand-purple" : "bg-white/80 text-brand-ink ring-brand-line hover:ring-brand-purple"
                   }`}
                 >
                   <input type="radio" name={`${id}-type`} value={t.id} checked={type === t.id} onChange={() => setType(t.id)} className="sr-only" />
@@ -115,7 +117,7 @@ export default function FundingEstimator({ id = "estimate" }: { id?: string }) {
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl bg-brand-surface p-5" aria-live="polite">
+          <div className="mt-8 border-t border-brand-line pt-6" aria-live="polite">
             <p className="text-sm text-brand-body">Your request</p>
             <p className="mt-1 text-lg font-semibold leading-snug">
               <span className="tabular-nums">{formatNaira(amount)}</span> of {active.label.toLowerCase()} for{" "}

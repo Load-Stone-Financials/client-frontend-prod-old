@@ -104,13 +104,13 @@ function DesktopMenu({ menu, open, onOpen, onClose }: { menu: Extract<Menu, { it
         hidden={!open}
         className="absolute left-1/2 top-full w-[380px] -translate-x-1/2 pt-3"
       >
-        <ul className="rounded-3xl bg-white p-2 shadow-[0_24px_60px_-20px_rgb(23_11_54/0.35)] ring-1 ring-brand-line/70">
+        <ul className="glass-strong rounded-3xl p-2">
           {menu.items.map((item) => (
             <li key={item.label}>
               <Link
                 to={item.to}
                 onClick={onClose}
-                className="group flex gap-4 rounded-2xl p-3 transition-colors hover:bg-brand-surface"
+                className="group flex gap-4 rounded-2xl p-3 transition-colors hover:bg-white/70"
               >
                 <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-purple-tint text-brand-purple transition-colors group-hover:bg-brand-purple group-hover:text-white">
                   <Glyph d={icons[item.icon]} />
@@ -213,9 +213,7 @@ export default function Navbar() {
       <nav
         aria-label="Main"
         className={`mx-auto flex h-16 max-w-[1200px] items-center justify-between rounded-full pl-5 pr-2.5 transition-[background-color,box-shadow] duration-500 ${
-          isScrolled || mobileOpen
-            ? "bg-white/95 shadow-[0_12px_40px_-16px_rgb(23_11_54/0.35)] ring-1 ring-brand-line/60 backdrop-blur"
-            : "bg-white/80 ring-1 ring-white/60 backdrop-blur"
+          isScrolled || mobileOpen ? "glass-strong" : "glass"
         }`}
       >
         <Link to="/" aria-label="Loadstone home" className="shrink-0">
@@ -288,7 +286,7 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         hidden={!mobileOpen}
-        className="fixed inset-x-3 bottom-3 top-[5.25rem] overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl ring-1 ring-brand-line/60 lg:hidden"
+        className="glass-strong fixed inset-x-3 bottom-3 top-[5.25rem] overflow-y-auto rounded-3xl p-4 lg:hidden"
       >
         <ul className="divide-y divide-brand-line/60">
           {menus.map((menu) =>

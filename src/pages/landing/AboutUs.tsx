@@ -5,6 +5,7 @@ import PageHero from "@/components/site/PageHero";
 import ChainDiagram from "@/components/site/ChainDiagram";
 import CtaBand from "@/components/site/CtaBand";
 import { ButtonLink, Container, SectionHeading } from "@/components/site/ui";
+import Aurora from "@/components/site/Aurora";
 
 const promises = [
   {
@@ -40,7 +41,7 @@ function AfricaMap() {
       />
       {/* Ibadan, south-west Nigeria */}
       <span className="map-ping absolute left-[33%] top-[41%] h-3.5 w-3.5 rounded-full bg-brand-orange" aria-hidden="true" />
-      <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 p-4 backdrop-blur">
+      <div className="glass absolute bottom-5 left-5 right-5 rounded-2xl p-4">
         <p className="text-sm font-semibold text-brand-ink">Based in Ibadan, built for emerging markets</p>
         <p className="text-[13px] text-brand-body">Funding micro, small and informal retailers.</p>
       </div>
@@ -74,7 +75,8 @@ export default function AboutUs() {
         aside={<AfricaMap />}
       />
 
-      <section className="bg-brand-surface py-24 sm:py-32" aria-labelledby="eco-title">
+      <section className="relative isolate overflow-hidden bg-brand-surface py-24 sm:py-32" aria-labelledby="eco-title">
+        <Aurora />
         <Container>
           <SectionHeading
             id="eco-title"
@@ -91,14 +93,15 @@ export default function AboutUs() {
         </Container>
       </section>
 
-      <section className="bg-white py-24 sm:py-32" aria-label="Mission and vision">
+      <section className="relative isolate overflow-hidden bg-white py-24 sm:py-32" aria-label="Mission and vision">
+        <Aurora />
         <Container className="grid gap-5 lg:grid-cols-2">
-          <article className="relative overflow-hidden rounded-[2rem] bg-brand-purple p-8 text-white sm:p-12" data-reveal="">
+          <article className="glass-purple relative overflow-hidden rounded-[2rem] p-8 text-white sm:p-12" data-reveal="">
             <h2 className="font-display text-sm font-semibold text-white/85">Our mission</h2>
             <p className="mt-4 font-display text-[1.75rem] font-bold leading-snug sm:text-[2.1rem]">
               Help SMEs across emerging markets get the financing they need to grow.
             </p>
-            <p className="mt-5 max-w-lg leading-relaxed text-white/80">
+            <p className="mt-5 max-w-lg leading-relaxed text-white/90">
               We believe every business can grow bigger with the right financial
               support behind it. That belief shapes every product we build.
             </p>
@@ -116,7 +119,8 @@ export default function AboutUs() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-brand-night py-24 text-white sm:py-32" aria-labelledby="promises-title">
+      <section className="relative isolate overflow-hidden bg-brand-night py-24 text-white sm:py-32" aria-labelledby="promises-title">
+        <Aurora tone="dark" />
         <svg className="pointer-events-none absolute -right-24 top-10 hidden h-[34rem] text-white/[0.04] lg:block" viewBox="0 0 200 400" fill="currentColor" aria-hidden="true">
           <circle cx="60" cy="110" r="52" />
           <circle cx="140" cy="110" r="52" />
@@ -139,7 +143,7 @@ export default function AboutUs() {
             {promises.map((p, i) => (
               <li
                 key={p.title}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-white/[0.06] p-7 ring-1 ring-white/10 transition-colors duration-500 hover:bg-white/[0.09] sm:p-9"
+                className="glass-dark group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-7 transition-colors duration-500 hover:bg-white/[0.11] sm:p-9"
                 data-reveal=""
                 style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
               >

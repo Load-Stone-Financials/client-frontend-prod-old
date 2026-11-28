@@ -3,6 +3,7 @@ import LandingLayout from "../_shared/LandingLayout";
 import BaseDirectories from "../../baseDir/baseDirectories";
 import FAQ from "./FAQ";
 import { Container } from "../site/ui";
+import Aurora from "../site/Aurora";
 
 const EMAIL = "info@loadstonefinancials.com";
 
@@ -25,7 +26,7 @@ export default function ContactUs() {
   }
 
   const field =
-    "mt-2 w-full rounded-2xl border border-brand-line bg-white px-4 py-3 text-brand-ink placeholder:text-brand-body transition-colors focus:border-brand-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/30";
+    "mt-2 w-full rounded-2xl border border-brand-line bg-white/85 px-4 py-3 text-brand-ink placeholder:text-brand-body transition-colors focus:border-brand-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/30";
 
   return (
     <LandingLayout>
@@ -33,6 +34,7 @@ export default function ContactUs() {
       <meta name="description" content="Questions about loans, insurance or your account? Talk to the Loadstone team, available 24/7." />
 
       <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-24 sm:pt-40">
+        <Aurora />
         <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_20%_20%,black,transparent_70%)]" aria-hidden="true" />
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
@@ -63,7 +65,7 @@ export default function ContactUs() {
             </div>
           </div>
 
-          <div className="rounded-[2rem] bg-white p-6 shadow-[0_40px_80px_-40px_rgb(23_11_54/0.35)] ring-1 ring-brand-line/70 sm:p-10" data-reveal="">
+          <div className="glass-strong rounded-[2rem] p-6 sm:p-10" data-reveal="">
             <h2 className="font-display text-2xl font-bold text-brand-ink">Send us a message</h2>
             <p className="mt-2 text-brand-body">We’ll reply to the email address you give us.</p>
 
@@ -75,7 +77,7 @@ export default function ContactUs() {
                     <label
                       key={t}
                       className={`inline-flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-medium ring-1 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-purple ${
-                        topic === t ? "bg-brand-purple text-white ring-brand-purple" : "bg-white text-brand-ink ring-brand-line hover:ring-brand-purple"
+                        topic === t ? "bg-brand-purple text-white ring-brand-purple" : "bg-white/80 text-brand-ink ring-brand-line hover:ring-brand-purple"
                       }`}
                     >
                       <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => setTopic(t)} className="sr-only" />

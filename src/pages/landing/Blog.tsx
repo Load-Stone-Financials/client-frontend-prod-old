@@ -2,6 +2,7 @@ import LandingLayout from "../../components/_shared/LandingLayout";
 import BlogPage from "../../data/BlogPage";
 import CtaBand from "@/components/site/CtaBand";
 import { Container } from "@/components/site/ui";
+import Aurora from "@/components/site/Aurora";
 
 export default function Blog() {
   return (
@@ -9,6 +10,7 @@ export default function Blog() {
       <title>News · Loadstone</title>
       <meta name="description" content="News, updates and insights from Loadstone." />
       <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-16 sm:pt-40">
+        <Aurora />
         <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_70%)]" aria-hidden="true" />
         <Container>
           <h1 className="font-display text-[2.5rem] font-bold leading-[1.05] tracking-[-0.03em] text-brand-ink sm:text-[3.25rem] lg:text-[3.75rem]" data-reveal="">

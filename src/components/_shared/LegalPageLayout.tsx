@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import LandingLayout from "./LandingLayout";
+import Aurora from "../site/Aurora";
 
 interface TocEntry {
   id: string;
@@ -27,14 +28,15 @@ export default function LegalPageLayout({
   return (
     <LandingLayout>
       <section className="relative isolate overflow-hidden bg-brand-surface pt-32 pb-16 sm:pt-40">
+        <Aurora />
         <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_70%)]" aria-hidden="true" />
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <div className="flex items-center gap-4">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-purple ring-1 ring-brand-line">
+            <span className="glass inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-brand-purple">
               <Icon className="h-6 w-6" aria-hidden="true" />
             </span>
             {lastUpdated && (
-              <span className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-brand-body ring-1 ring-brand-line">
+              <span className="glass rounded-full px-4 py-1.5 text-sm font-medium text-brand-body">
                 Last updated {lastUpdated}
               </span>
             )}
