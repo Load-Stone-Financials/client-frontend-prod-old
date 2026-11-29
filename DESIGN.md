@@ -1,6 +1,6 @@
 # Design
 
-The public Loadstone site: a clean, confident fintech system in the brand's own purple, with product UI shown working rather than described. Direction chosen by the user: classic fintech, built to sit alongside tradelenda.com and helpsend.ng without copying either.
+The public Loadstone site: a clean, confident fintech system in the brand's own purple, with product UI shown working rather than described. Direction chosen by the user: classic fintech, at the craft level of leading Nigerian fintech sites without copying any of them.
 
 ## Colour
 

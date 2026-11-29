@@ -40,7 +40,7 @@ Financing built around the FMCG supply chain rather than general consumer lendin
 - Keep the existing colours: brand purple #602fcc, light purple #9668ff, orange #f1582e, yellow #eaa942 (confirmed by the user).
 - Existing logo assets in `public/images/logos/`.
 - Voice: plain, warm, practical; speaks to business owners as peers. No jargon, no hype.
-- Design direction (chosen by the user): classic fintech, at the craft level of tradelenda.com and helpsend.ng, without copying either. Details in DESIGN.md.
+- Design direction (chosen by the user): classic fintech, at the craft level of leading Nigerian fintech sites, without copying any of them. Details in DESIGN.md.
 
 ## Evidence on Hand
 
