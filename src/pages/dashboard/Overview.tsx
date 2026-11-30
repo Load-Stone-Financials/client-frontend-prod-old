@@ -1,19 +1,10 @@
-import Header from "@/components/dashboard/overview/Header";
 import Main from "@/components/dashboard/overview/Main";
-import { useState } from "react";
-import Spinner from "@/components/ui/Spinner";
 
 export default function Overview() {
-  const [loading, ] = useState(false);
   return (
-    <>
-      {loading ? <Spinner/> : 
-        <div className="text-start">
-          {" "}
-          <Header />
-          <Main/>
-        </div>
-      }
-    </>
+    <div className="text-start">
+      <title>Dashboard - Loadstone Financial</title>
+      <Main />
+    </div>
   );
 }

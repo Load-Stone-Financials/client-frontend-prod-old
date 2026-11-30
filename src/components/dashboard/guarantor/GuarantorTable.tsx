@@ -1,110 +1,80 @@
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 import { DataTable } from "../table/DataTable";
 import { guarantorColumns } from "@/features/guarantorColumns";
-import { useState } from "react";
 import EmptyState from "../EmptyState";
 import Button from "@/components/ui/Button";
 import BaseDirectories from "@/baseDir/baseDirectories";
-import { useNavigate } from "react-router-dom";
 import DeleteGuarantorModal from "./DeleteGuarantorModal";
 import SuccessModal from "./SuccessModal";
-import type { Guarantor } from "@/types/guarantor";
-import { devSample } from "@/lib/utils";
-
-// Mock data - replace with actual data from your API
-const mockGuarantors: Guarantor[] = [
-  {
-    id: "G001",
-    fullName: "John Doe",
-    email: "john.doe@example.com",
-    phoneNumber: "08012345678",
-    status: "approved",
-    gender: "Male",
-  },
-  {
-    id: "G002",
-    fullName: "Jane Smith",
-    email: "jane.smith@example.com",
-    phoneNumber: "08087654321",
-    status: "pending",
-    gender: "Female",
-  },
-  {
-    id: "G003",
-    fullName: "Michael Johnson",
-    email: "michael.j@example.com",
-    phoneNumber: "08098765432",
-    status: "approved",
-    gender: "Male",
-  },
-  {
-    id: "G004",
-    fullName: "Sarah Williams",
-    email: "sarah.w@example.com",
-    phoneNumber: "08076543210",
-    status: "inactive",
-    gender: "Female",
-  },
-];
+import { FormAlert } from "../onboarding/fields";
+import { guarantorName, type Guarantor } from "@/types/guarantor";
+import { listGuarantors, removeGuarantor } from "@/lib/guarantors";
 
 export default function GuarantorTable() {
-  const [guarantors, setGuarantors] = useState<Guarantor[]>(() => devSample(mockGuarantors));
-  const [selectedGuarantor, setSelectedGuarantor] = useState<Guarantor | null>(null);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
   const navigate = useNavigate();
+  const [guarantors, setGuarantors] = useState<Guarantor[] | null>(null);
+  const [loadError, setLoadError] = useState("");
+  const [selected, setSelected] = useState<Guarantor | null>(null);
+  const [removing, setRemoving] = useState(false);
+  const [removeError, setRemoveError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
- const handleViewGuarantor = (guarantor: Guarantor) => {
-    navigate(`/dashboard/guarantors/${guarantor.id}`);
+  const apply = useCallback((res: Awaited<ReturnType<typeof listGuarantors>>) => {
+    if (res.ok) setGuarantors(res.data);
+    else setLoadError(res.message);
+  }, []);
+
+  useEffect(() => {
+    listGuarantors().then(apply);
+  }, [apply]);
+
+  const load = () => {
+    setLoadError("");
+    listGuarantors().then(apply);
   };
 
-  const handleDeleteGuarantor = (guarantor: Guarantor) => {
-    setSelectedGuarantor(guarantor);
-    setIsDeleteModalOpen(true);
+  const confirmRemove = async () => {
+    if (!selected) return;
+    setRemoving(true);
+    setRemoveError("");
+    const res = await removeGuarantor(selected._id);
+    setRemoving(false);
+    if (!res.ok) {
+      setRemoveError(res.message);
+      return;
+    }
+    setGuarantors((prev) => (prev ?? []).filter((g) => g._id !== selected._id));
+    setSuccessMessage(`${guarantorName(selected)} has been removed.`);
+    setSelected(null);
   };
 
-  const confirmDelete = async () => {
-    if (!selectedGuarantor) return;
+  if (loadError) {
+    return (
+      <div className="space-y-3 py-2 text-start">
+        <FormAlert>{loadError}</FormAlert>
+        <Button content="Try again" classes="primary-btn btn-md" onClick={load} />
+      </div>
+    );
+  }
 
-    setIsDeleting(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      // Remove guarantor from list
-      setGuarantors(prev => prev.filter(g => g.id !== selectedGuarantor.id));
-      
-      setIsDeleting(false);
-      setIsDeleteModalOpen(false);
-      setSuccessMessage(`${selectedGuarantor.fullName} has been successfully deleted.`);
-      setIsSuccessModalOpen(true);
-      setSelectedGuarantor(null);
-    }, 1000);
-  };
+  if (!guarantors) {
+    return (
+      <div aria-busy="true">
+        <Skeleton height={44} count={3} className="mb-2" />
+      </div>
+    );
+  }
 
-const handleAddGuarantor = () => {
-  navigate("/dashboard/guarantors/add");
-};
-
-  const closeSuccessModal = () => {
-    setIsSuccessModalOpen(false);
-    setSuccessMessage("");
-  };
-
-  // Show empty state when there are no guarantors
   if (guarantors.length === 0) {
     return (
       <EmptyState
         title="No guarantors yet"
         imageSrc={`${BaseDirectories.IMAGES_DIR}/dashboard/empty.png`}
-        message="You haven't added any guarantors. Add a guarantor to see them listed here."
-        actionButton={
-          <Button
-            content="Add Guarantor"
-            classes="primary-btn btn-md"
-            onClick={handleAddGuarantor}
-          />
-        }
+        message="Add someone who knows your business. We'll email them to confirm they agree to be your guarantor."
+        actionButton={<Button content="Add a guarantor" classes="primary-btn btn-md" onClick={() => navigate("/dashboard/guarantors/add")} />}
       />
     );
   }
@@ -113,24 +83,27 @@ const handleAddGuarantor = () => {
     <div>
       <DataTable
         data={guarantors}
-        columns={guarantorColumns(handleViewGuarantor, handleDeleteGuarantor)}
+        columns={guarantorColumns(
+          (g) => navigate(`/dashboard/guarantors/${g._id}`),
+          (g) => {
+            setRemoveError("");
+            setSelected(g);
+          },
+        )}
         pageSize={10}
       />
-       {/* Delete Confirmation Modal */}
-      {/* Delete Confirmation Modal */}
       <DeleteGuarantorModal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        onConfirm={confirmDelete}
-        guarantor={selectedGuarantor}
-        isDeleting={isDeleting}
+        isOpen={Boolean(selected)}
+        onClose={() => setSelected(null)}
+        onConfirm={confirmRemove}
+        guarantor={selected}
+        isDeleting={removing}
+        error={removeError}
       />
-
-      {/* Success Modal */}
       <SuccessModal
-        isOpen={isSuccessModalOpen}
-        onClose={closeSuccessModal}
-        title="Guarantor Deleted"
+        isOpen={Boolean(successMessage)}
+        onClose={() => setSuccessMessage("")}
+        title="Guarantor removed"
         message={successMessage}
       />
     </div>

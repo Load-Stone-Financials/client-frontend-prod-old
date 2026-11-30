@@ -1,115 +1,119 @@
-import { useForm } from "react-hook-form";
-import { motion } from "framer-motion";
-import Icon from "@mdi/react";
-import { mdiShieldLock, mdiCheck } from "@mdi/js";
-import Button from "@/components/ui/Button";
-import { FormFieldPassword } from "@/components/ui/forms/FormFieldPassword";
-import { Form } from "@/components/ui/form";
+import { useState } from "react";
+import { EmailAuthProvider, reauthenticateWithCredential, sendPasswordResetEmail, updatePassword } from "firebase/auth";
+import { auth } from "@/firebase/Firebase";
+import BaseDirectories from "@/baseDir/baseDirectories";
+import { PasswordInput } from "@/components/auth/AuthFields";
+import { PASSWORD_RULES, errorCode, firebaseMessage } from "@/lib/authFlow";
+import { FormAlert } from "../onboarding/fields";
 
-interface SecurityFormData {
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-}
+type Errors = Partial<Record<"current" | "next" | "confirm", string>>;
 
+/** Change password with Firebase: confirm the current one, then set the new one. */
 export default function SecuritySection() {
-  const form = useForm<SecurityFormData>({
-    defaultValues: {
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    },
-  });
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
+  const [formError, setFormError] = useState("");
+  const [done, setDone] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const email = auth.currentUser?.email ?? "";
 
-  // const { control, handleSubmit, watch, setError } = form;
-  const { control, handleSubmit, setError } = form;
-  // const newPassword = watch("newPassword");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const found: Errors = {};
+    if (!current) found.current = "Enter your current password.";
+    if (!PASSWORD_RULES.every((r) => r.test(next))) found.next = "Your new password needs at least 8 characters, including a letter and a number.";
+    else if (next === current) found.next = "Choose a password you haven't used here before.";
+    if (confirm !== next) found.confirm = "The passwords don't match.";
+    setErrors(found);
+    setFormError("");
+    setDone("");
+    if (Object.keys(found).length) return;
 
-  const onSubmit = (data: SecurityFormData) => {
-    // Validate that new password and confirm password match
-    if (data.newPassword !== data.confirmPassword) {
-      setError("confirmPassword", {
-        type: "manual",
-        message: "Passwords do not match",
-      });
+    const user = auth.currentUser;
+    if (!user || !email) {
+      setFormError("Your session has ended. Sign in again to change your password.");
       return;
     }
+    setSaving(true);
+    try {
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(email, current));
+      await updatePassword(user, next);
+      setCurrent("");
+      setNext("");
+      setConfirm("");
+      setDone("Password changed. Use your new password next time you sign in.");
+    } catch (err) {
+      const code = errorCode(err);
+      if (code === "auth/wrong-password" || code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") {
+        setErrors({ current: "That isn't your current password." });
+      } else {
+        setFormError(firebaseMessage(code, "We couldn't change your password. Please try again."));
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
 
-    // TODO: Save data to backend
-    console.log("Saving security data:", data);
-    // You can add success toast notification here
+  const sendReset = async () => {
+    if (!email) return;
+    try {
+      await sendPasswordResetEmail(auth, email, { url: `${BaseDirectories.BASE_URL || window.location.origin}/login` });
+    } finally {
+      // Same message either way, so this can't be used to probe accounts.
+      setResetSent(true);
+    }
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.3 }}
-    >
-      <Form form={form}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          {/* Security Icon and Title */}
-          <div className="flex flex-col items-center mb-8">
-            <div className="relative mb-4">
-              <div className="w-24 h-24 rounded-full bg-brand-purple flex items-center justify-center">
-                <Icon path={mdiShieldLock} size={2.5} className="text-white" />
-              </div>
-              <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center border-4 border-white">
-                <Icon path={mdiCheck} size={1} className="text-white" />
-              </div>
-            </div>
-            <h2 className="text-2xl font-bold text-brand-purple">Security</h2>
-          </div>
-
-          {/* Password Fields */}
-          <div className="space-y-6 mb-8">
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <FormFieldPassword
-                control={control}
-                name="currentPassword"
-                label="Current password"
-                placeholder="Current password"
-                required
-                className="text-start [&_label]:!text-gray-700"
-              />
-            </div>
-
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <FormFieldPassword
-                control={control}
-                name="newPassword"
-                label="New password"
-                placeholder="Current password"
-                required
-                className="text-start [&_label]:!text-gray-700"
-              />
-            </div>
-
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <FormFieldPassword
-                control={control}
-                name="confirmPassword"
-                label="Confirm password"
-                placeholder="Current password"
-                required
-                className="text-start [&_label]:!text-gray-700"
-              />
-            </div>
-          </div>
-
-          {/* Save Button */}
-          <div className="flex justify-center">
-            <Button
-              type="submit"
-              content="Save Changes"
-              classes="primary-btn btn-md px-8"
-            />
-          </div>
-          </div>
-        </form>
-      </Form>
-    </motion.div>
+    <form onSubmit={submit} noValidate className="max-w-md space-y-5">
+      <div>
+        <h2 className="text-base font-bold text-gray-900">Change your password</h2>
+        <p className="mt-1 text-sm text-gray-600">You'll stay signed in on this device.</p>
+      </div>
+      {formError && <FormAlert>{formError}</FormAlert>}
+      {done && <FormAlert tone="success">{done}</FormAlert>}
+      <PasswordInput
+        label="Current password"
+        value={current}
+        onChange={(v) => {
+          setCurrent(v);
+          setErrors((x) => ({ ...x, current: "" }));
+        }}
+        error={errors.current}
+        labelAction={
+          <button type="button" onClick={sendReset} className="text-sm font-semibold text-brand-purple hover:underline">
+            Forgot it?
+          </button>
+        }
+      />
+      {resetSent && <FormAlert tone="info">We've sent a reset link to {email}.</FormAlert>}
+      <PasswordInput
+        label="New password"
+        autoComplete="new-password"
+        value={next}
+        onChange={(v) => {
+          setNext(v);
+          setErrors((x) => ({ ...x, next: "" }));
+        }}
+        error={errors.next}
+        showRules
+      />
+      <PasswordInput
+        label="Confirm new password"
+        autoComplete="new-password"
+        value={confirm}
+        onChange={(v) => {
+          setConfirm(v);
+          setErrors((x) => ({ ...x, confirm: "" }));
+        }}
+        error={errors.confirm}
+      />
+      <button type="submit" disabled={saving} className="btn primary-btn btn-md disabled:opacity-60">
+        {saving ? "Changing password…" : "Change password"}
+      </button>
+    </form>
   );
 }

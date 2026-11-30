@@ -3,7 +3,8 @@ import Icon from "@mdi/react";
 import { mdiAlertCircleOutline } from "@mdi/js";
 import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/modal/Modal";
-import type { Guarantor } from "@/types/guarantor";
+import { guarantorName, type Guarantor } from "@/types/guarantor";
+import { FormAlert } from "../onboarding/fields";
 
 interface DeleteGuarantorModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface DeleteGuarantorModalProps {
   onConfirm: () => void;
   guarantor: Guarantor | null;
   isDeleting?: boolean;
+  error?: string;
 }
 
 export default function DeleteGuarantorModal({
@@ -19,6 +21,7 @@ export default function DeleteGuarantorModal({
   onConfirm,
   guarantor,
   isDeleting = false,
+  error = "",
 }: DeleteGuarantorModalProps) {
   if (!guarantor) return null;
 
@@ -35,10 +38,10 @@ export default function DeleteGuarantorModal({
         {/* Content */}
         <div className="text-center mb-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Delete Guarantor
+            Remove guarantor?
           </h2>
           <p className="text-gray-600 mb-4">
-            Are you sure you want to delete this guarantor? This action cannot be undone.
+            They haven't accepted yet. Their invitation link will stop working, and you can add them again later.
           </p>
           
           {/* Guarantor Details */}
@@ -46,7 +49,7 @@ export default function DeleteGuarantorModal({
             <div className="space-y-2">
               <div className="flex justify-between">
                 <span className="text-sm text-gray-500">Name:</span>
-                <span className="text-sm font-medium text-gray-900">{guarantor.fullName}</span>
+                <span className="text-sm font-medium text-gray-900">{guarantorName(guarantor)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-sm text-gray-500">Email:</span>
@@ -60,6 +63,11 @@ export default function DeleteGuarantorModal({
           </div>
         </div>
 
+        {error && (
+          <div className="mb-4 text-start">
+            <FormAlert>{error}</FormAlert>
+          </div>
+        )}
         {/* Action Buttons */}
         <div className="flex gap-4">
           <Button
@@ -69,7 +77,7 @@ export default function DeleteGuarantorModal({
             disabled={isDeleting}
           />
           <Button
-            content={isDeleting ? "Deleting..." : "Delete"}
+            content={isDeleting ? "Removing…" : "Remove"}
             classes="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition btn-md flex-1"
             onClick={onConfirm}
             disabled={isDeleting}

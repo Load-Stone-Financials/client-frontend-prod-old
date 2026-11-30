@@ -183,7 +183,7 @@ function RequestLoanComponent({ onClose, onSubmitted }: { onClose: () => void; o
       {account && (
         <p className="text-sm text-gray-600">
           Paid to <span className="font-semibold text-gray-900">{account.bankName} {account.accountNumber}</span> ({account.accountName}).{" "}
-          <Link to="/dashboard/onboarding" className="text-brand-purple underline" onClick={onClose}>
+          <Link to="/dashboard/onboarding?step=bankAccount" className="text-brand-purple underline" onClick={onClose}>
             Change
           </Link>
         </p>

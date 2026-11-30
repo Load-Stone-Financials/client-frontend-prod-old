@@ -137,6 +137,9 @@ export interface LoanSummary {
   disbursementChannel: "wallet" | "bank_account";
   disbursementAccount: { bankName: string; accountNumber: string; accountName: string } | null;
   disbursementStatus: "initiated" | "otp_required" | "processing" | "success" | "failed" | "reversed" | null;
+  /** An instalment is past its due date and not fully paid. */
+  overdue?: boolean;
+  overdueSince?: string | null;
   /** The key facts the borrower accepted when they applied. */
   keyFacts?: KeyFacts | null;
 }
@@ -224,7 +227,7 @@ export function loanStage(loan: LoanSummary): { label: string; tone: "pending" |
         ? { label: "Paying out", tone: "active" }
         : { label: "Approved", tone: "approved" };
     case "disbursed":
-      return { label: "Active", tone: "active" };
+      return loan.overdue ? { label: "Overdue", tone: "unpaid" } : { label: "Active", tone: "active" };
     case "overdue":
     case "unpaid":
     case "defaulted":

@@ -1,25 +1,27 @@
 import BaseDirectories from "@/baseDir/baseDirectories";
 import { sideBar } from "@/data/landing";
-import { mdiAccountVoiceOff, mdiContentCopy } from "@mdi/js";
+import { signOutUser } from "@/lib/signOut";
+import { mdiLogout } from "@mdi/js";
 import Icon from "@mdi/react";
-import { NavLink } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const Sidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
+  const navigate = useNavigate();
+  const [signingOut, setSigningOut] = useState(false);
+  const signOut = async () => {
+    setSigningOut(true);
+    onNavigate?.();
+    await signOutUser().catch(() => undefined);
+    navigate("/login", { replace: true });
+  };
   return (
     <aside className="flex flex-col  h-full mx-4 justify-between ">
       <div className="">
         <div className="">
           <img loading="lazy" decoding="async" src={`${BaseDirectories.LOGOS_DIR}/brand.png`} alt="Loadstone" />
         </div>
-        <div className="mt-2">
-          {" "}
-          <div className="mb-4">
-            <small className="block text-start">Personal referral code:</small>
-            <span className="bg-brand-purple-tint text-brand-purple h-10 px-4 flex justify-between rounded-md items-center">
-              <span className=" font-bold">CYMKRGB</span>
-              <Icon path={mdiContentCopy} className="size-4" />
-            </span>
-          </div>
+        <div className="mt-8">
           <div className="flex flex-col space-y-6">
             {sideBar.map((link) => {
               return (
@@ -46,10 +48,15 @@ const Sidebar = ({ onNavigate }: { onNavigate?: () => void }) => {
           </div>
         </div>
       </div>
-      <div className="inline-flex items-center justify-start px-4 py-2 gap-2 mb-6 cursor-pointer hover:bg-red-300 rounded-md text-bold">
-        <Icon path={mdiAccountVoiceOff} className="size-4 text-gray-800 " />
-        <span className="">Sign Out</span>
-      </div>
+      <button
+        type="button"
+        onClick={signOut}
+        disabled={signingOut}
+        className="mb-6 inline-flex items-center justify-start gap-2 rounded-md px-4 py-2 font-bold text-gray-700 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+      >
+        <Icon path={mdiLogout} className="size-4" />
+        <span>{signingOut ? "Signing out…" : "Sign out"}</span>
+      </button>
     </aside>
   );
 };
