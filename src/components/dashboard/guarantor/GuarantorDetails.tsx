@@ -1,176 +1,138 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Button from "@/components/ui/Button";
-import { StatusBadge } from "../table/StatusBadge";
 import Icon from "@mdi/react";
-import { mdiArrowLeft, mdiAccountCircle } from "@mdi/js";
-import type { Guarantor } from "@/types/guarantor";
-import { devSample } from "@/lib/utils";
+import { mdiAccountCircle, mdiArrowLeft } from "@mdi/js";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+import Button from "@/components/ui/Button";
+import DeleteGuarantorModal from "./DeleteGuarantorModal";
+import { FormAlert } from "../onboarding/fields";
+import GuarantorStatusBadge from "./GuarantorStatusBadge";
+import { formatDate } from "@/lib/format";
+import { getGuarantor, removeGuarantor } from "@/lib/guarantors";
+import { guarantorName, type Guarantor } from "@/types/guarantor";
 
-
-// Mock data - in a real app, fetch this based on the ID
-const mockGuarantors: Guarantor[] = [
-  {
-    id: "G001",
-    fullName: "John Doe",
-    gender: "Male",
-    email: "john.doe@example.com",
-    phoneNumber: "08012345678",
-    status: "approved",
-    dob: "1990-01-01",
-    address: "123 Main St, Lagos, Nigeria",
-    occupation: "Software Engineer",
-    relationship: "Friend",
-    bvn: "12345678901",
-    nin: "ABC123456D",
-    employerOrCompanyName: "Tech Solutions Ltd",
-    dateAdded: "2023-01-15",
-    lga: "Ikeja",
-    state: "Lagos",
-    country: "Nigeria",
-  },
-  {
-    id: "G002",
-    fullName: "Jane Smith",
-    email: "jane.smith@example.com",
-    phoneNumber: "08087654321",
-    status: "pending",
-    gender: "Female",
-  },
-  {
-    id: "G003",
-    fullName: "Michael Johnson",
-    email: "michael.j@example.com",
-    phoneNumber: "08098765432",
-    status: "approved",
-    gender: "Male",
-  },
-  {
-    id: "G004",
-    fullName: "Sarah Williams",
-    email: "sarah.w@example.com",
-    phoneNumber: "08076543210",
-    status: "inactive",
-    gender: "Female",
-  },
-];
-
-type DetailItemProps = {
-  label: string;
-  value: string | undefined;
-};
-
-const DetailItem = ({ label, value }: DetailItemProps) => (
-  <div className="p-4 bg-gray-50 rounded-lg">
-    <p className="text-sm text-gray-500 mb-1">{label}</p>
-    <p className="text-gray-900 font-medium">{value || "N/A"}</p>
+const DetailItem = ({ label, value }: { label: string; value?: string | null }) => (
+  <div className="rounded-lg bg-gray-50 p-4">
+    <p className="mb-1 text-sm text-gray-500">{label}</p>
+    <p className="font-medium text-gray-900">{value || "—"}</p>
   </div>
 );
 
 export default function GuarantorDetails() {
-  const { id } = useParams<{ id: string }>();
+  const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [guarantor, setGuarantor] = useState<Guarantor | null>(null);
+  const [error, setError] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [removeError, setRemoveError] = useState("");
 
-  // Find the guarantor by ID
-  const guarantor = devSample(mockGuarantors).find((g) => g.id === id);
+  useEffect(() => {
+    getGuarantor(id).then((r) => (r.ok ? setGuarantor(r.data) : setError(r.message)));
+  }, [id]);
 
-  if (!guarantor) {
+  const back = () => navigate("/dashboard/guarantors");
+
+  const remove = async () => {
+    setRemoving(true);
+    setRemoveError("");
+    const r = await removeGuarantor(id);
+    setRemoving(false);
+    if (r.ok) back();
+    else setRemoveError(r.message);
+  };
+
+  const header = (
+    <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-4 sm:px-6">
+      <div className="flex items-center gap-3">
+        <button type="button" onClick={back} className="rounded-full p-2 transition hover:bg-gray-100" aria-label="Back to guarantors">
+          <Icon path={mdiArrowLeft} size={1} className="text-gray-700" />
+        </button>
+        <h1 className="text-lg font-bold text-brand-purple">Guarantor</h1>
+      </div>
+      {guarantor && <GuarantorStatusBadge status={guarantor.status} />}
+    </div>
+  );
+
+  if (error) {
     return (
-      <div className="bg-white shadow-2xl rounded-lg p-6">
-        <div className="text-center py-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Guarantor Not Found
-          </h2>
-          <p className="text-gray-500 mb-6">
-            The guarantor you're looking for doesn't exist.
-          </p>
-          <Button
-            content="Back to Guarantors"
-            classes="primary-btn btn-md"
-            onClick={() => navigate("/dashboard/guarantors")}
-          />
+      <div className="bg-white text-start shadow-2xl">
+        {header}
+        <div className="space-y-4 p-6">
+          <FormAlert>{error}</FormAlert>
+          <Button content="Back to guarantors" classes="primary-btn btn-md" onClick={back} />
         </div>
       </div>
     );
   }
 
-  return (
-    <div className="bg-white shadow-2xl rounded-lg">
-      {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => navigate("/dashboard/guarantors")}
-            className="p-2 rounded-full hover:bg-gray-100 transition"
-            title="Back to guarantors"
-          >
-            <Icon path={mdiArrowLeft} size={1} className="text-gray-700" />
-          </button>
-          <h3 className="font-bold text-brand-purple text-lg">
-            Guarantor Details
-          </h3>
+  if (!guarantor) {
+    return (
+      <div className="bg-white text-start shadow-2xl" aria-busy="true">
+        {header}
+        <div className="p-6">
+          <Skeleton height={80} />
+          <Skeleton height={200} className="mt-4" />
         </div>
-        <StatusBadge status={guarantor.status} />
       </div>
+    );
+  }
 
-      {/* Content */}
-      <div className="p-6">
-        {/* Profile Section */}
-        <div className="flex items-center gap-4 mb-8 pb-6 border-b border-gray-200">
-          <div className="w-20 h-20 rounded-full bg-brand-purple-tint flex items-center justify-center">
-            <Icon
-              path={mdiAccountCircle}
-              size={3}
-              className="text-brand-purple"
-            />
+  const g = guarantor;
+  const name = guarantorName(g);
+  const statusNote =
+    g.status === "accepted"
+      ? "They've accepted and added their details."
+      : g.status === "rejected"
+        ? "They declined to be your guarantor."
+        : "We've emailed them. They'll show as accepted once they confirm.";
+
+  return (
+    <div className="bg-white text-start shadow-2xl">
+      <title>{`${name} - Loadstone Financial`}</title>
+      {header}
+      <div className="p-4 sm:p-6">
+        <div className="mb-6 flex items-center gap-4 border-b border-gray-200 pb-6">
+          <div className="flex size-16 items-center justify-center rounded-full bg-brand-purple-tint">
+            <Icon path={mdiAccountCircle} size={2.4} className="text-brand-purple" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">
-              {guarantor.fullName}
-            </h2>
-            <p className="text-gray-500">ID: {guarantor.id}</p>
+            <h2 className="text-xl font-bold text-gray-900">{name}</h2>
+            <p className="text-sm text-gray-600">{statusNote}</p>
           </div>
         </div>
 
-        {/* Personal Information */}
-        <div className="mb-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <DetailItem label="Full Name" value={guarantor.fullName} />
-            <DetailItem label="Gender" value={guarantor.gender} />
-            <DetailItem label="Date of Birth" value={guarantor.dob} />
-            <DetailItem label="Relationship" value={guarantor.relationship} />
-            <DetailItem label="Email Address" value={guarantor.email} />
-            <DetailItem label="Phone Number" value={guarantor.phoneNumber} />
-            <DetailItem label="Address" value={guarantor.address} />
-            <DetailItem label="LGA" value={guarantor.lga} />
-            <DetailItem label="State" value={guarantor.state} />
-            <DetailItem label="Country" value={guarantor.country} />
-            <DetailItem label="Occupation" value={guarantor.occupation} />
-            <DetailItem
-              label="Employer/Company Name"
-              value={guarantor.employerOrCompanyName}
-            />
-
-            <DetailItem label="BVN" value={guarantor.bvn} />
-            <DetailItem label="NIN" value={guarantor.nin} />
-            <DetailItem label="Status" value={guarantor.status} />
-            <DetailItem label="Date Added" value={guarantor.dateAdded} />
-          </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <DetailItem label="Email" value={g.email} />
+          <DetailItem label="Mobile number" value={g.phoneNumber} />
+          <DetailItem label="How they know you" value={g.relationship} />
+          <DetailItem label="Added" value={g.createdAt ? formatDate(g.createdAt) : null} />
+          {g.status === "accepted" && (
+            <>
+              <DetailItem label="Occupation" value={g.occupation} />
+              <DetailItem label="Company" value={[g.roleInCompany, g.company].filter(Boolean).join(", ")} />
+              <DetailItem label="Address" value={[g.address, g.city, g.state, g.country].filter(Boolean).join(", ")} />
+            </>
+          )}
         </div>
 
-        {/* Action Buttons */}
-        {/* <div className="flex flex-col sm:flex-row gap-4 mt-8">
-          <Button
-            content="Edit Guarantor"
-            classes="primary-btn btn-md flex-1"
-            onClick={() => console.log("Edit guarantor:", guarantor)}
-          />
-          <Button
-            content="Delete Guarantor"
-            classes="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition btn-md flex-1"
-            onClick={() => console.log("Delete guarantor:", guarantor)}
-          />
-        </div> */}
+        {g.status !== "accepted" && (
+          <div className="mt-8">
+            <button type="button" onClick={() => setConfirming(true)} className="text-sm font-semibold text-red-700 hover:underline">
+              Remove this guarantor
+            </button>
+          </div>
+        )}
       </div>
+      <DeleteGuarantorModal
+        isOpen={confirming}
+        onClose={() => setConfirming(false)}
+        onConfirm={remove}
+        guarantor={g}
+        isDeleting={removing}
+        error={removeError}
+      />
     </div>
   );
 }

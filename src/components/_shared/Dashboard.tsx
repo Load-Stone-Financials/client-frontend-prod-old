@@ -3,6 +3,7 @@ import Header from "../dashboard/Header";
 import Sidebar from "../dashboard/Sidebar";
 import MobileSidebar from "../dashboard/MobileSidebar";
 import { Outlet } from "react-router-dom";
+import ConsentGate from "../dashboard/ConsentGate";
 import { MotionConfig } from "framer-motion";
 import { useSidebar } from "@/lib/hooks/useSidebar";
 
@@ -32,6 +33,7 @@ const Dashboard = () => {
           <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
             <Outlet />
           </main>
+          <ConsentGate />
         </div>
       </div>
     </MotionConfig>

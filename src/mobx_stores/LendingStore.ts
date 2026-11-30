@@ -3,6 +3,8 @@ import { api, apiErrorMessage } from "@/lib/api";
 import type {
   Bank,
   BusinessDetailsForm,
+  ConsentStatus,
+  KeyFacts,
   DisbursementAccount,
   LoanApplicationForm,
   LoanConfig,
@@ -161,7 +163,7 @@ export class LendingStore {
     );
   }
 
-  async applyForLoan(form: LoanApplicationForm) {
+  async applyForLoan(form: LoanApplicationForm, keyFacts: KeyFacts) {
     const res = await run<LoanSummary>(
       () =>
         api.post("/loan-applications", {
@@ -170,6 +172,10 @@ export class LendingStore {
           loanTenor: form.loanTenor,
           reason: form.reason,
           note: form.note?.trim() || undefined,
+          // The borrower ticked "I accept" on exactly these key facts.
+          acceptKeyFacts: true,
+          keyFactsVersion: keyFacts.version,
+          quotedTotalRepayment: keyFacts.totalRepayment,
         }),
       "Could not submit your loan request.",
     );
@@ -191,6 +197,19 @@ export class LendingStore {
 
   fetchLoan(id: string) {
     return run<LoanDetail>(() => api.get(`/loan-applications/${id}`), "Could not load this loan.");
+  }
+
+  // --------------------------------------------------------------- consent
+
+  consentStatus() {
+    return run<ConsentStatus>(() => api.get("/onboarding/consent"));
+  }
+
+  recordConsent(current: ConsentStatus["current"]) {
+    return run<ConsentStatus>(
+      () => api.post("/onboarding/consent", { termsVersion: current.terms, privacyVersion: current.privacy, channel: "web" }),
+      "Could not save your acceptance. Please try again.",
+    );
   }
 
   // ------------------------------------------------------------ repayments

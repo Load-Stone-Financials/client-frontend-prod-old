@@ -1,244 +1,133 @@
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Form } from "@/components/ui/form";
-import { FormFieldText } from "@/components/ui/forms/FormFieldText";
-import { FormFieldSelect } from "@/components/ui/forms/FormFieldSelect";
-import { FormFieldDate } from "@/components/ui/forms/FormFieldDate";
-import Button from "@/components/ui/Button";
+import { useNavigate } from "react-router-dom";
 import Icon from "@mdi/react";
 import { mdiArrowLeft } from "@mdi/js";
 import SuccessModal from "./SuccessModal";
-import type { Guarantor } from "@/types/guarantor";
+import { FormAlert, SelectField, TextField } from "../onboarding/fields";
+import { toE164Nigeria } from "@/lib/authFlow";
+import { addGuarantor } from "@/lib/guarantors";
+import type { NewGuarantor } from "@/types/guarantor";
 
-type AddGuarantorFormData = Omit<Guarantor, "id" | "status" | "dateAdded">;
+const TITLES = ["Mr", "Mrs", "Ms", "Miss", "Dr", "Prof", "Chief", "Alhaji", "Alhaja"];
+const RELATIONSHIPS = ["Business partner", "Supplier", "Customer", "Family member", "Friend", "Colleague", "Other"];
 
-const nigerianStates = [
-  "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno",
-  "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT", "Gombe",
-  "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara",
-  "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau",
-  "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"
-];
+type Errors = Partial<Record<keyof NewGuarantor, string>>;
 
 export default function AddGuarantorForm() {
   const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-  const [savedGuarantorName, setSavedGuarantorName] = useState("");
+  const [form, setForm] = useState<NewGuarantor>({ title: "", firstName: "", lastName: "", email: "", phoneNumber: "", relationship: "" });
+  const [errors, setErrors] = useState<Errors>({});
+  const [serverError, setServerError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [added, setAdded] = useState("");
 
-  const form = useForm<AddGuarantorFormData>({
-    defaultValues: {
-      fullName: "",
-      gender: "Female",
-      email: "",
-      phoneNumber: "",
-      dob: "",
-      address: "",
-      lga: "",
-      state: "",
-      country: "Nigeria",
-      occupation: "",
-      relationship: "",
-      bvn: "",
-      nin: "",
-      employerOrCompanyName: "",
-    },
-  });
-
-  const { control, handleSubmit } = form;
-
-  const onSubmit = async (data: AddGuarantorFormData) => {
-    console.log("Form data:", data);
-    setIsSubmitting(true);
-    setSavedGuarantorName(data.fullName);
-
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccessModalOpen(true);
-    }, 1000);
+  const set = (k: keyof NewGuarantor, v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setErrors((e) => ({ ...e, [k]: "" }));
   };
 
-  const closeSuccessModal = () => {
-    setIsSuccessModalOpen(false);
-    navigate("/dashboard/guarantors");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const found: Errors = {};
+    if (!form.title) found.title = "Choose a title";
+    if (!form.firstName.trim()) found.firstName = "Enter their first name";
+    if (!form.lastName.trim()) found.lastName = "Enter their last name";
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) found.email = "Enter a valid email address";
+    const phone = toE164Nigeria(form.phoneNumber);
+    if (!phone) found.phoneNumber = "Enter a Nigerian mobile number, e.g. 0803 123 4567";
+    if (!form.relationship) found.relationship = "Choose how they know you";
+    setErrors(found);
+    setServerError("");
+    if (Object.values(found).some(Boolean)) return;
+
+    setSaving(true);
+    const res = await addGuarantor({
+      title: form.title,
+      firstName: form.firstName.trim(),
+      lastName: form.lastName.trim(),
+      email: form.email.trim().toLowerCase(),
+      phoneNumber: phone!,
+      relationship: form.relationship,
+    });
+    setSaving(false);
+    if (!res.ok) {
+      setServerError(res.message);
+      return;
+    }
+    setAdded(form.firstName.trim());
   };
 
   return (
     <>
-      <div className="bg-white shadow-2xl rounded-lg">
-        {/* Header */}
-        <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-200">
+      <div className="bg-white text-start shadow-2xl">
+        <title>Add a guarantor - Loadstone Financial</title>
+        <div className="flex items-center gap-3 border-b border-gray-200 px-4 py-4 sm:px-6">
           <button
+            type="button"
             onClick={() => navigate("/dashboard/guarantors")}
-            className="p-2 rounded-full hover:bg-gray-100 transition"
-            title="Back to guarantors"
+            className="rounded-full p-2 transition hover:bg-gray-100"
+            aria-label="Back to guarantors"
           >
             <Icon path={mdiArrowLeft} size={1} className="text-gray-700" />
           </button>
-          <h3 className="font-bold text-brand-purple text-lg">
-            Add New Guarantor
-          </h3>
+          <h1 className="text-lg font-bold text-brand-purple">Add a guarantor</h1>
         </div>
 
-        {/* Form */}
-        <div className="p-6">
-          <Form form={form}>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              {/* Personal Information Section */}
-              <div className="mb-6">
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormFieldText
-                    control={control}
-                    name="fullName"
-                    label="Full Name"
-                    placeholder="Enter full name" className="text-gray-500"
-                    required
-                  />
-                  <FormFieldSelect
-                    control={control}
-                    name="gender"
-                    label="Gender"
-                    options={[
-                      { value: "Male", label: "Male" },
-                      { value: "Female", label: "Female" },
-                      { value: "Other", label: "Other" },
-                    ]}
-                    placeholder="Select gender" className="text-gray-500"
-                  />
-                  <FormFieldDate
-                    control={control}
-                    name="dob"
-                    label="Date of Birth"
-                    placeholder="Select date" className="text-gray-500"
-                    max={new Date().toISOString().split("T")[0]}
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="relationship"
-                    label="Relationship"
-                    placeholder="e.g., Friend, Sibling, Colleague" className="text-gray-500"
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Contact Information */}
-              <div className="mb-6">
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormFieldText
-                    control={control}
-                    name="email"
-                    label="Email Address"
-                    type="email"
-                    placeholder="john.doe@example.com" className="text-gray-500"
-                    required
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="phoneNumber"
-                    label="Phone Number"
-                    placeholder="08012345678" className="text-gray-500"
-                    type="text"
-                    required
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="address"
-                    label="Address"
-                    placeholder="Enter address" className="text-gray-500"
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="lga"
-                    label="LGA"
-                    placeholder="Enter LGA" className="text-gray-500"
-                  />
-                  <FormFieldSelect
-                    control={control}
-                    name="state"
-                    label="State"
-                    options={nigerianStates.map(state => ({ value: state, label: state }))}
-                    placeholder="Select state" className="text-gray-500"
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="country"
-                    label="Country"
-                    placeholder="Enter country" className="text-gray-500"
-                  />
-                </div>
-              </div>
-
-              {/* Employment Information */}
-              <div className="mb-6">
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormFieldText
-                    control={control}
-                    name="occupation"
-                    label="Occupation"
-                    placeholder="Enter occupation" className="text-gray-500"
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="employerOrCompanyName"
-                    label="Employer/Company Name"
-                    placeholder="Enter employer or company name" className="text-gray-500"
-                  />
-                </div>
-              </div>
-
-              {/* Verification Details */}
-              <div className="mb-6">
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormFieldText
-                    control={control}
-                    name="bvn"
-                    label="BVN"
-                    placeholder="Enter BVN"
-                    type="text" className="text-gray-500"
-                  />
-                  <FormFieldText
-                    control={control}
-                    name="nin"
-                    label="NIN"
-                    placeholder="Enter NIN"
-                    type="text" className="text-gray-500"
-                  />
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                <Button
-                  content="Cancel"
-                  classes="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-2 rounded-lg transition btn-md flex-1"
-                  onClick={() => navigate("/dashboard/guarantors")}
-                  type="button"
-                />
-                <Button
-                  content={isSubmitting ? "Saving..." : "Save Guarantor"}
-                  classes="primary-btn btn-md flex-1"
-                  type="submit"
-                  disabled={isSubmitting}
-                />
-              </div>
-            </form>
-          </Form>
-        </div>
+        <form onSubmit={submit} noValidate className="max-w-2xl space-y-5 p-4 sm:p-6">
+          <p className="text-sm text-gray-600">
+            We'll email them a link to confirm they agree to guarantee your loans and to add their own details. They count once they accept.
+          </p>
+          {serverError && <FormAlert>{serverError}</FormAlert>}
+          <div className="grid gap-4 sm:grid-cols-[140px_1fr_1fr]">
+            <SelectField
+              label="Title"
+              value={form.title}
+              onChange={(v) => set("title", v)}
+              options={TITLES.map((t) => ({ value: t, label: t }))}
+              error={errors.title}
+              required
+            />
+            <TextField label="First name" value={form.firstName} onChange={(v) => set("firstName", v)} error={errors.firstName} required autoComplete="off" />
+            <TextField label="Last name" value={form.lastName} onChange={(v) => set("lastName", v)} error={errors.lastName} required autoComplete="off" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField label="Email address" value={form.email} onChange={(v) => set("email", v)} error={errors.email} required autoComplete="off" placeholder="name@example.com" />
+            <TextField
+              label="Mobile number"
+              value={form.phoneNumber}
+              onChange={(v) => set("phoneNumber", v)}
+              error={errors.phoneNumber}
+              required
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="0803 123 4567"
+            />
+          </div>
+          <SelectField
+            label="How do they know you?"
+            value={form.relationship ?? ""}
+            onChange={(v) => set("relationship", v)}
+            options={RELATIONSHIPS.map((r) => ({ value: r, label: r }))}
+            error={errors.relationship}
+            required
+          />
+          <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
+            <button type="button" onClick={() => navigate("/dashboard/guarantors")} className="btn secondary-btn btn-md">
+              Cancel
+            </button>
+            <button type="submit" disabled={saving} className="btn primary-btn btn-md disabled:opacity-60">
+              {saving ? "Sending invitation…" : "Send invitation"}
+            </button>
+          </div>
+        </form>
       </div>
 
-      {/* Success Modal */}
       <SuccessModal
-        isOpen={isSuccessModalOpen}
-        onClose={closeSuccessModal}
-        title="Guarantor Added Successfully"
-        message={`${savedGuarantorName} has been added as a guarantor.`}
+        isOpen={Boolean(added)}
+        onClose={() => navigate("/dashboard/guarantors")}
+        title="Invitation sent"
+        message={`We've emailed ${added} a link to confirm. You'll see their status change here once they respond.`}
+        buttonText="Back to guarantors"
       />
     </>
   );

@@ -55,6 +55,9 @@ export const LogIn = async (details: any) => {
   }
 };
 
+// Same key as CookieConsentBanner; kept across sign-outs.
+const CONSENT_STORAGE_KEY = "cookie-consent";
+
 //Signout user
 export const LogOut = async () => {
   try {
@@ -63,9 +66,12 @@ export const LogOut = async () => {
     // sign out from Firebase
     await signOut(auth);
 
-    // clears all storage to ensure complete logout
+    // clears all storage to ensure complete logout, but keeps the visitor's
+    // cookie choice (that belongs to the browser, not the account)
+    const cookieChoice = window.localStorage.getItem(CONSENT_STORAGE_KEY);
     window.sessionStorage.clear();
     window.localStorage.clear();
+    if (cookieChoice) window.localStorage.setItem(CONSENT_STORAGE_KEY, cookieChoice);
 
     // clears any cached data
     if ('caches' in window) {

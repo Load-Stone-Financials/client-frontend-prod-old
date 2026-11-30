@@ -7,6 +7,7 @@ import { formatCurrency } from "@/lib/utils";
 import { loanReasonOptions } from "@/data/lending";
 import type { LoanApplicationForm, LoanQuote } from "@/types/lending";
 import { FormAlert, SelectField, TextField } from "@/components/dashboard/onboarding/fields";
+import KeyFactsSummary from "@/components/dashboard/loan/KeyFactsSummary";
 import { formatAmountInput } from "@/lib/format";
 
 type Errors = Partial<Record<keyof LoanApplicationForm, string>>;
@@ -18,6 +19,11 @@ function RequestLoanComponent({ onClose, onSubmitted }: { onClose: () => void; o
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [quoteState, setQuoteState] = useState<{ key: string; quote: LoanQuote | null }>({ key: "", quote: null });
+  // Bumped to fetch fresh terms after the server says they changed.
+  const [quoteNonce, setQuoteNonce] = useState(0);
+  // Acceptance is tied to the exact figures shown: any change unticks it.
+  const [acceptedFor, setAcceptedFor] = useState("");
+  const [acceptError, setAcceptError] = useState("");
 
   useEffect(() => {
     lendingStore.fetchConfig();
@@ -37,9 +43,12 @@ function RequestLoanComponent({ onClose, onSubmitted }: { onClose: () => void; o
 
   // Live repayment preview, debounced while typing. Only a quote for the
   // current inputs is ever shown.
-  const quoteKey = amount && !amountError && form.loanTenor ? `${amount}|${form.loanTenor}|${loanType}` : "";
+  const quoteKey = amount && !amountError && form.loanTenor ? `${amount}|${form.loanTenor}|${loanType}|${quoteNonce}` : "";
   const quote = quoteKey && quoteState.key === quoteKey ? quoteState.quote : null;
   const quoting = Boolean(quoteKey) && quoteState.key !== quoteKey;
+  const facts = quote?.keyFacts ?? null;
+  const factsKey = facts ? `${quoteKey}|${facts.version}|${facts.totalRepayment}` : "";
+  const accepted = Boolean(factsKey) && acceptedFor === factsKey;
   useEffect(() => {
     if (!quoteKey) return;
     let stale = false;
@@ -68,16 +77,23 @@ function RequestLoanComponent({ onClose, onSubmitted }: { onClose: () => void; o
     if (!form.loanTenor) e.loanTenor = "Choose how long you need it for";
     if (!form.reason) e.reason = "Tell us what the loan is for";
     setErrors(e);
-    if (Object.keys(e).length) {
+    const needsAcceptance = !Object.keys(e).length && (!facts || !accepted);
+    setAcceptError(needsAcceptance ? (facts ? "Please read and accept the key facts" : "Wait for your repayment details to load") : "");
+    if (Object.keys(e).length || needsAcceptance) {
       // Move focus to the first problem so keyboard and screen-reader users land on it.
       requestAnimationFrame(() => (ev.target as HTMLFormElement).querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
+    if (!facts) return;
     setSubmitting(true);
     setServerError("");
-    const res = await lendingStore.applyForLoan({ ...form, loanType });
+    const res = await lendingStore.applyForLoan({ ...form, loanType }, facts);
     setSubmitting(false);
-    if (!res.ok) return setServerError(res.message);
+    if (!res.ok) {
+      // Terms changed since they were shown: load the new ones and ask again.
+      if (/terms have changed/i.test(res.message)) setQuoteNonce((n) => n + 1);
+      return setServerError(res.message);
+    }
     onSubmitted();
   };
 
@@ -124,28 +140,50 @@ function RequestLoanComponent({ onClose, onSubmitted }: { onClose: () => void; o
       <SelectField label="What is it for?" required value={form.reason} onChange={(v) => set("reason", v)} options={loanReasonOptions} error={errors.reason} />
       <TextField label="Anything else we should know?" value={form.note} onChange={(v) => set("note", v)} hint="Optional" maxLength={500} />
 
-      <div aria-live="polite" className="rounded-lg border border-gray-200 bg-gray-50 p-4">
-        {quote ? (
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-            <dt className="text-gray-600">Total to repay</dt>
-            <dd className="text-end font-bold text-gray-900">{formatCurrency(quote.totalRepayment)}</dd>
-            <dt className="text-gray-600">Interest</dt>
-            <dd className="text-end text-gray-900">
-              {formatCurrency(quote.totalInterest)}
-              {quote.monthlyInterestRate && <span className="text-gray-500"> ({quote.monthlyInterestRate} monthly)</span>}
-            </dd>
-            <dt className="text-gray-600">{quote.schedule.length > 1 ? `${quote.schedule.length} repayments of` : "One repayment of"}</dt>
-            <dd className="text-end text-gray-900">{formatCurrency(quote.installmentAmount)}</dd>
-          </dl>
+      <div aria-live="polite">
+        {facts ? (
+          <KeyFactsSummary facts={facts} />
         ) : (
-          <p className="text-sm text-gray-500">{quoting ? "Working out your repayments…" : "Enter an amount and duration to see your repayments."}</p>
+          <p className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-500">
+            {quoting ? "Working out your repayments…" : "Enter an amount and duration to see exactly what the loan costs."}
+          </p>
         )}
       </div>
+
+      {facts && (
+        <div>
+          <label className="flex items-start gap-3 text-sm text-gray-800">
+            <input
+              type="checkbox"
+              checked={accepted}
+              onChange={(e) => {
+                setAcceptedFor(e.target.checked ? factsKey : "");
+                setAcceptError("");
+              }}
+              aria-invalid={Boolean(acceptError)}
+              aria-describedby={acceptError ? "accept-key-facts-error" : undefined}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-brand-purple"
+            />
+            <span>
+              I have read the key facts above and accept these loan terms, including the{" "}
+              <Link to="/T&C" target="_blank" rel="noopener" className="text-brand-purple underline">
+                Terms and Conditions
+              </Link>
+              .
+            </span>
+          </label>
+          {acceptError && (
+            <p id="accept-key-facts-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+              {acceptError}
+            </p>
+          )}
+        </div>
+      )}
 
       {account && (
         <p className="text-sm text-gray-600">
           Paid to <span className="font-semibold text-gray-900">{account.bankName} {account.accountNumber}</span> ({account.accountName}).{" "}
-          <Link to="/dashboard/onboarding" className="text-brand-purple underline" onClick={onClose}>
+          <Link to="/dashboard/onboarding?step=bankAccount" className="text-brand-purple underline" onClick={onClose}>
             Change
           </Link>
         </p>

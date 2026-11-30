@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 import { StoreContext } from "@/mobx_stores/RootStore";
 import useIdleTimer from "@/hooks/useIdleTimer";
+import { signOutUser } from "@/lib/signOut";
 
 const SESSION_TIMEOUT_SECONDS = 60 * 15; // 15 minutes
 
@@ -17,10 +18,7 @@ function TimerComponent() {
   const { timeLeft, isIdle } = useIdleTimer({
     timeoutInSeconds: SESSION_TIMEOUT_SECONDS,
     onIdle: async () => {
-      authStore.setUserNotAuthenticated();
-      // Loaded on demand so Realtime Database stays out of the startup bundle.
-      const { LogOut } = await import("@/utils/firebase/AuthFirestore");
-      await LogOut();
+      await signOutUser().catch(() => undefined);
       navigate("/", { replace: true });
     },
     paused: authStore.loading || false,

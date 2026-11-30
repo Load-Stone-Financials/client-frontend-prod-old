@@ -1,6 +1,6 @@
 import type { FirebaseOptions } from "firebase/app";
 import  { initializeApp } from "firebase/app";
-import { getAuth, onAuthStateChanged, type Unsubscribe, type User } from "firebase/auth";
+import { connectAuthEmulator, getAuth, onAuthStateChanged, type Unsubscribe, type User } from "firebase/auth";
 import { getFunctions } from "firebase/functions";
 
 
@@ -20,6 +20,13 @@ export const firebaseConfig: FirebaseOptions = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth();
+
+// Offline demo (npm run dev:demo): sign-ins go to the local Firebase Auth
+// emulator started by "npm run demo" in the API, never to a real project.
+const authEmulator = import.meta.env.VITE_FIREBASE_AUTH_EMULATOR_HOST;
+if (authEmulator) {
+  connectAuthEmulator(auth, `http://${authEmulator}`, { disableWarnings: true });
+}
 
 export const functions = getFunctions(app)
 

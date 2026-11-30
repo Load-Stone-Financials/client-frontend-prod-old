@@ -9,6 +9,7 @@ import {
 } from "firebase/auth";
 import { auth } from "@/firebase/Firebase";
 import BaseDirectories from "@/baseDir/baseDirectories";
+import { lendingStore } from "@/mobx_stores/RootStore";
 import AuthLayout from "@/components/auth/AuthLayout";
 import { AuthAlert, AuthInput, OtpInput, PasswordInput, SubmitButton } from "@/components/auth/AuthFields";
 import { api, apiErrorMessage } from "@/lib/api";
@@ -350,6 +351,10 @@ function BvnStep({ onDone }: { onDone: () => void }) {
     setLoading(true);
     try {
       await api.post("/auth/bvn-signup", { bvn, nin, platform: "web" });
+      // They accepted the Terms and Privacy Policy on the first step; record it
+      // now that their profile exists. If this fails, the dashboard asks again.
+      const consent = await lendingStore.consentStatus();
+      if (consent.ok && consent.data.required) await lendingStore.recordConsent(consent.data.current);
       onDone();
     } catch (err) {
       setFormError(apiErrorMessage(err, "We couldn't verify these details. Check them and try again."));

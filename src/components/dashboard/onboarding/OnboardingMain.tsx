@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import Button from "@/components/ui/Button";
@@ -16,8 +16,13 @@ const EDITABLE: OnboardingStepKey[] = ["business", "bankAccount", "identity"];
 function OnboardingMainComponent() {
   const navigate = useNavigate();
   const { onboarding, onboardingLoading } = lendingStore;
+  // ?step=bankAccount (from "Change" links) opens that step directly.
+  const [params] = useSearchParams();
+  const requested = params.get("step") as OnboardingStepKey | null;
   // undefined = follow the server's next step; null = nothing open.
-  const [chosen, setChosen] = useState<OnboardingStepKey | null | undefined>(undefined);
+  const [chosen, setChosen] = useState<OnboardingStepKey | null | undefined>(
+    requested && EDITABLE.includes(requested) ? requested : undefined,
+  );
   const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
@@ -135,7 +140,7 @@ function OnboardingMainComponent() {
             </div>
           )}
           {!active && !onboarding.completed && onboarding.nextStep === "bvn" && (
-            <FormAlert tone="info">Verify your BVN first. Sign out and sign back in to continue from the BVN step.</FormAlert>
+            <FormAlert tone="info">Verify your BVN first. Sign out (top right) and sign back in to continue from the BVN step.</FormAlert>
           )}
         </div>
       </div>

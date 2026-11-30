@@ -46,6 +46,11 @@ function App() {
         } catch {
           // ignore token refresh errors
         }
+      } else if (window.sessionStorage.getItem("userStatus") && window.location.pathname.startsWith("/dashboard")) {
+        // Firebase ended the session (e.g. it expired) but this tab still
+        // thinks the borrower is signed in.
+        const { endExpiredSession } = await import("./lib/session");
+        await endExpiredSession();
       }
     });
     return () => unsubscribe();
@@ -72,6 +77,17 @@ function App() {
   return (
     <>
       <Toaster position="bottom-right" reverseOrder={false} />
+      {import.meta.env.VITE_ENV === "demo" && (
+        <a
+          href="http://localhost:4010/mail"
+          target="_blank"
+          rel="noreferrer"
+          title="Phone codes, verify-email links and emails for the demo"
+          className="fixed top-1 left-1/2 z-[9999] -translate-x-1/2 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-900 shadow"
+        >
+          Demo · no real money · inbox
+        </a>
+      )}
       <MainRoutes />
     </>
   );

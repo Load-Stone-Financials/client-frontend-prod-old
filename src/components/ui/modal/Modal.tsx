@@ -10,6 +10,8 @@ interface ModalProps {
   className?: string;
   /** Accessible name when the modal has no visible title or heading. */
   ariaLabel?: string;
+  /** When false there is no close button, and Escape / backdrop clicks do nothing. */
+  dismissible?: boolean;
 }
 
 const FOCUSABLE =
@@ -24,9 +26,14 @@ export default function Modal({
   useBackgroundImage = true,
   className,
   ariaLabel,
+  dismissible = true,
 }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
+  const dismissibleRef = useRef(dismissible);
+  useEffect(() => {
+    dismissibleRef.current = dismissible;
+  }, [dismissible]);
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
@@ -78,7 +85,7 @@ export default function Modal({
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && dismissibleRef.current) {
         e.stopPropagation();
         onCloseRef.current();
         return;
@@ -132,7 +139,7 @@ export default function Modal({
       {/* backdrop with blur */}
       <div
         className="fixed inset-0 transition-opacity duration-300 bg-black/50 backdrop-blur-md "
-        onClick={onClose}
+        onClick={dismissible ? onClose : undefined}
         aria-hidden="true"
         style={{
           minHeight: "100vh",
@@ -160,6 +167,8 @@ export default function Modal({
             : undefined
         }
       >
+        {dismissible && (
+          <>
         {/* close button */}
         <button
           type="button"
@@ -180,6 +189,8 @@ export default function Modal({
             <path d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
+          </>
+        )}
 
         {/* title */}
         {title && (

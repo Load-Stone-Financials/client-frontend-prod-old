@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:demo": "vite --mode demo --port 5173 --strictPort",
     "build": "vite build",
     "typecheck": "tsc -b",
     "lint": "eslint .",

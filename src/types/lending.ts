@@ -56,6 +56,43 @@ export interface LoanConfig {
   requiredGuarantors: number;
 }
 
+export interface KeyFacts {
+  version: string;
+  lender: string;
+  amount: number;
+  amountPaidToYou: number;
+  fees: { name: string; amount: number }[];
+  totalFees: number;
+  loanTenor: string;
+  tenorDays: number;
+  monthlyInterestRate: number;
+  totalInterestRate: number;
+  totalInterest: number;
+  costOfCredit: number;
+  totalRepayment: number;
+  installments: {
+    count: number;
+    amount: number;
+    everyDays: number;
+    schedule: { number: number; estimatedDueDate: string; amount: number }[];
+  };
+  latePenalty: { percent: number; description: string };
+  earlyRepayment: string;
+  repaymentMethods: string[];
+  disbursement: string;
+  /** Present on a loan: when the borrower accepted these terms. */
+  acceptedAt?: string;
+}
+
+export interface ConsentStatus {
+  required: boolean;
+  current: { terms: string; privacy: string };
+  accepted: {
+    terms: { version: string; acceptedAt: string } | null;
+    privacy: { version: string; acceptedAt: string } | null;
+  };
+}
+
 export interface LoanQuote {
   amount: number;
   loanTenor: string;
@@ -66,6 +103,7 @@ export interface LoanQuote {
   installmentAmount: number;
   schedule: string[];
   finalPaybackDate: string | null;
+  keyFacts: KeyFacts;
 }
 
 export type LoanStatus =
@@ -99,6 +137,11 @@ export interface LoanSummary {
   disbursementChannel: "wallet" | "bank_account";
   disbursementAccount: { bankName: string; accountNumber: string; accountName: string } | null;
   disbursementStatus: "initiated" | "otp_required" | "processing" | "success" | "failed" | "reversed" | null;
+  /** An instalment is past its due date and not fully paid. */
+  overdue?: boolean;
+  overdueSince?: string | null;
+  /** The key facts the borrower accepted when they applied. */
+  keyFacts?: KeyFacts | null;
 }
 
 export interface LoanRepaymentRow {
@@ -184,7 +227,7 @@ export function loanStage(loan: LoanSummary): { label: string; tone: "pending" |
         ? { label: "Paying out", tone: "active" }
         : { label: "Approved", tone: "approved" };
     case "disbursed":
-      return { label: "Active", tone: "active" };
+      return loan.overdue ? { label: "Overdue", tone: "unpaid" } : { label: "Active", tone: "active" };
     case "overdue":
     case "unpaid":
     case "defaulted":

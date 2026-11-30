@@ -54,7 +54,7 @@ function MainComponent() {
             title2={account?.bankName}
             value2={account?.accountName}
             action={
-              <Link to="/dashboard/onboarding" className="text-sm underline">
+              <Link to="/dashboard/onboarding?step=bankAccount" className="text-sm underline">
                 {account ? "Change" : "Add account"}
               </Link>
             }

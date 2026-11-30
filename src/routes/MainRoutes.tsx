@@ -96,7 +96,7 @@ export default function MainRoutes() {
             <Route path="guarantors" element={<Guarantors />} />
             <Route path="guarantors/:id" element={<GuarantorDetails />} />
             <Route path="guarantors/add" element={<AddGuarantorForm />} />
-            <Route path="invest" element={<Invest />} />
+            {WALLET_ENABLED && <Route path="invest" element={<Invest />} />}
             {WALLET_ENABLED && <Route path="wallet" element={<Wallet />} />}
 
             <Route path="settings" element={<Settings />} />

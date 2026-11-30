@@ -7,6 +7,7 @@ import LoanStatusBadge from "@/components/dashboard/loan/LoanStatusBadge";
 import { formatDate } from "@/lib/format";
 import { REPAYING_STATUSES, type LoanDetail, type LoanPaymentRecord, type LoanSummary } from "@/types/lending";
 import { FormAlert } from "@/components/dashboard/onboarding/fields";
+import KeyFactsSummary from "@/components/dashboard/loan/KeyFactsSummary";
 
 const TIMELINE = [
   { key: "requested", label: "Requested" },
@@ -109,7 +110,10 @@ export default function LoanDetailsModal({ loan, onRepay }: { loan: LoanSummary 
 
       <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Item label="Purpose" value={d.reason} />
-        <Item label="Total to repay" value={d.totalRepayment ? formatCurrency(d.totalRepayment) : "Set when paid out"} />
+        <Item
+          label="Total to repay"
+          value={d.totalRepayment ? formatCurrency(d.totalRepayment) : d.keyFacts ? formatCurrency(d.keyFacts.totalRepayment) : "Set when paid out"}
+        />
         <Item label="Repaid so far" value={formatCurrency(d.totalPaidBack ?? 0)} />
         <Item label="Outstanding" value={d.totalRepayment ? formatCurrency(outstanding) : "—"} />
         <Item label="Approved" value={formatDate(d.approvedAt)} />
@@ -123,6 +127,13 @@ export default function LoanDetailsModal({ loan, onRepay }: { loan: LoanSummary 
         )}
         <Item label="Final repayment date" value={formatDate(d.paybackDate)} />
       </dl>
+
+      {d.keyFacts && (
+        <KeyFactsSummary
+          facts={d.keyFacts}
+          heading={d.keyFacts.acceptedAt ? `Key facts you accepted on ${formatDate(d.keyFacts.acceptedAt)}` : "Key facts"}
+        />
+      )}
 
       <section aria-labelledby="schedule-heading">
         <h3 id="schedule-heading" className="mb-2 font-semibold text-gray-900">

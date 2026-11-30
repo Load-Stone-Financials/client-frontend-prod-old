@@ -46,7 +46,9 @@ export default function LoginPage() {
     try {
       const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
       const next = await nextRouteFor(cred.user);
-      navigate(next, { replace: true });
+      // Back to where they were when the session ended (dashboard pages only).
+      const back = params.get("next");
+      navigate(next === "/dashboard" && back?.startsWith("/dashboard/") ? back : next, { replace: true });
     } catch (err) {
       setFormError(errorCode(err) ? firebaseMessage(errorCode(err)) : apiErrorMessage(err));
       setLoading(false);
@@ -68,6 +70,7 @@ export default function LoginPage() {
     >
       <title>Log in - Loadstone Financial</title>
       {params.get("reset") === "1" && <AuthAlert tone="success">Password updated. Log in with your new password.</AuthAlert>}
+      {params.get("session") === "expired" && !formError && <AuthAlert tone="info">Your session ended. Please log in again.</AuthAlert>}
       {formError && <AuthAlert>{formError}</AuthAlert>}
       <form onSubmit={submit} noValidate className="space-y-5">
         <AuthInput
