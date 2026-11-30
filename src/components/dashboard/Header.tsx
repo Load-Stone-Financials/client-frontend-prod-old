@@ -1,6 +1,17 @@
 import BaseDirectories from "@/baseDir/baseDirectories";
 import { mdiAccount, mdiBell, mdiMenuDown } from "@mdi/js";
 import Icon from "@mdi/react";
+import { useEffect, useState } from "react";
+import { auth, onAuthStateChangedListener } from "@/firebase/Firebase";
+
+// Names from the BVN record often arrive in capitals ("ADA OBI").
+const titleCase = (s: string) => s.toLowerCase().replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+
+function useDisplayName() {
+  const [name, setName] = useState(auth.currentUser?.displayName ?? "");
+  useEffect(() => onAuthStateChangedListener((u) => setName(u?.displayName ?? "")), []);
+  return titleCase(name.trim());
+}
 
 export default function Header({
   isOpen,
@@ -9,6 +20,8 @@ export default function Header({
   isOpen: boolean;
   onClick: () => void;
 }) {
+  const name = useDisplayName();
+  const firstName = name.split(" ")[0];
   return (
     <header className="sticky top-0 z-50 h-16 sm:h-20 lg:h-24 flex justify-between items-center px-4 sm:px-6 lg:px-10 py-4">
       {/* Mobile hamburger */}
@@ -49,14 +62,14 @@ export default function Header({
       {/* Desktop header */}
       <div className="hidden lg:flex justify-between items-center w-full font-semibold">
         <div className="text-left">
-          <h2 className="text-xl font-extrabold! -mb-2">Welcome Zee!</h2>
+          <h2 className="text-xl font-extrabold! -mb-2">{firstName ? `Welcome, ${firstName}!` : "Welcome back!"}</h2>
           <p className="">let’s boost your business today</p>
         </div>
         <div className="flex gap-2 justify-end items-center">
           <Icon path={mdiBell} className="" size={.7} />
           <span className=" flex items-center  gap-2">
             <Icon path={mdiAccount} size={1} className="bg-yellow-300 rounded-full p-auto p-1" />
-            <h4 className="">Zion Imago-Dei</h4>
+            {name && <h4 className="">{name}</h4>}
           </span>
           <Icon path={mdiMenuDown} size={1} className="" />
         </div>
