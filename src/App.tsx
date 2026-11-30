@@ -46,6 +46,11 @@ function App() {
         } catch {
           // ignore token refresh errors
         }
+      } else if (window.sessionStorage.getItem("userStatus") && window.location.pathname.startsWith("/dashboard")) {
+        // Firebase ended the session (e.g. it expired) but this tab still
+        // thinks the borrower is signed in.
+        const { endExpiredSession } = await import("./lib/session");
+        await endExpiredSession();
       }
     });
     return () => unsubscribe();
